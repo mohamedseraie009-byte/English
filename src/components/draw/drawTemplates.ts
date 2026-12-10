@@ -17,9 +17,22 @@ export const DRAW_COLOR_PALETTE: DrawColorSwatch[] = [
   { id: 'orange', name: 'orange', nameAr: 'برتقالي', nameFr: 'orange', hex: '#f97316', rgb: [249, 115, 22] },
   { id: 'purple', name: 'purple', nameAr: 'بنفسجي', nameFr: 'violet', hex: '#a855f7', rgb: [168, 85, 247] },
   { id: 'pink', name: 'pink', nameAr: 'وردي', nameFr: 'rose', hex: '#ec4899', rgb: [236, 72, 153] },
+  { id: 'sky', name: 'sky blue', nameAr: 'سماوي', nameFr: 'bleu ciel', hex: '#06b6d4', rgb: [6, 182, 212] },
   { id: 'brown', name: 'brown', nameAr: 'بني', nameFr: 'marron', hex: '#92400e', rgb: [146, 64, 14] },
   { id: 'black', name: 'black', nameAr: 'أسود', nameFr: 'noir', hex: '#1e293b', rgb: [30, 41, 59] },
 ];
+
+export function hexToRgbTuple(hex: string): [number, number, number] {
+  const cleaned = hex.replace('#', '').trim();
+  if (/^[0-9a-fA-F]{6}$/.test(cleaned)) {
+    return [
+      parseInt(cleaned.slice(0, 2), 16),
+      parseInt(cleaned.slice(2, 4), 16),
+      parseInt(cleaned.slice(4, 6), 16),
+    ];
+  }
+  return [239, 68, 68];
+}
 
 export interface GuidedColorChallenge {
   id: 'apple' | 'sun' | 'bag' | 'tree' | 'cat' | 'flower';
@@ -484,8 +497,8 @@ export function floodFillCanvas(
   const y0 = Math.floor(startY);
   if (x0 < 0 || x0 >= width || y0 < 0 || y0 >= height) return false;
 
-  const targetSwatch = DRAW_COLOR_PALETTE.find((c) => c.hex === fillHex);
-  const [fillR, fillG, fillB] = targetSwatch ? targetSwatch.rgb : [239, 68, 68];
+  const targetSwatch = DRAW_COLOR_PALETTE.find((c) => c.hex.toLowerCase() === fillHex.toLowerCase());
+  const [fillR, fillG, fillB] = targetSwatch ? targetSwatch.rgb : hexToRgbTuple(fillHex);
 
   const imgData = ctx.getImageData(0, 0, width, height);
   const data = imgData.data;

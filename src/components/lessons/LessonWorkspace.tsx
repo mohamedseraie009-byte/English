@@ -432,9 +432,18 @@ export function LessonWorkspace({
       };
     } else if (step === 2 && currentPractice && practiceAnswers[currentPractice.id] !== undefined) {
       const isCorrect = practiceAnswers[currentPractice.id] === currentPractice.correctAnswer;
+      const customExplanation =
+        uiLanguage === 'ar'
+          ? currentPractice.explanationAr || currentPractice.explanationEn
+          : currentPractice.explanationEn;
       activeQuizFeedback = {
         isCorrect,
-        subtitle: isCorrect ? t.lessonCorrectEncourage : t.tryAgainFeedback,
+        subtitle: isCorrect
+          ? customExplanation || t.lessonCorrectEncourage
+          : customExplanation || t.tryAgainFeedback,
+        isLtrSubtitle: Boolean(
+          customExplanation && (uiLanguage !== 'ar' || !currentPractice.explanationAr)
+        ),
         onRetry: () => {
           onPlayTap();
           setPracticeAnswers((prev) => {
@@ -625,16 +634,20 @@ export function LessonWorkspace({
             {/* Scrollable Centered Learning Stage */}
             <div className="flex-1 min-h-0 overflow-y-auto px-4 py-2 sm:px-6 sm:py-4">
               <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center">
-                {/* Step 0: Vocabulary Flashcards */}
+                {/* Step 0: Vocabulary Flashcards + Phonics + Handwriting Trace */}
                 {step === 0 && (
-                  <div className="mx-auto w-full max-w-3xl">
+                  <div className="mx-auto w-full max-w-4xl">
                     <VocabularyFlashcardDeck
                       vocabulary={section.vocabulary}
                       phonicsFocus={section.phonicsFocus}
+                      handwritingPractice={section.handwritingPractice}
                       cycle={curriculum.cycle}
+                      uiLanguage={uiLanguage}
                       arabicSupportLevel={profile.parentalSettings.arabicSupportLevel}
                       autoReadAloud={profile.parentalSettings.autoReadAloud}
                       onSpeak={onSpeak}
+                      onPlayTap={onPlayTap}
+                      onPlaySuccess={onPlaySuccess}
                       t={t}
                     />
                   </div>
@@ -904,11 +917,17 @@ export function LessonWorkspace({
                 {/* Step 2: Guided Practice — Faithful Match to Reference Screenshot */}
                 {step === 2 && currentPractice && (
                   <div className="mx-auto w-full max-w-xl space-y-6 py-2">
-                    {/* Sub-question Progress Dots */}
+                    {/* Sub-question Progress Dots & Activity Type */}
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-tabular text-xs font-extrabold text-[#2563EB] dark:text-sky-400">
-                        {safePracticeIdx + 1} / {practiceItems.length}
-                      </span>
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-[#2563EB] dark:text-sky-400">
+                        <span className="font-mono-tabular">
+                          {safePracticeIdx + 1} / {practiceItems.length}
+                        </span>
+                        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                          ·
+                        </span>
+                        <span>{t.practiceKindLabels[currentPractice.kind]}</span>
+                      </div>
                       <div className="flex items-center gap-1.5">
                         {practiceItems.map((item, idx) => (
                           <button
@@ -943,7 +962,9 @@ export function LessonWorkspace({
 
                       <button
                         type="button"
-                        onClick={() => onSpeak(currentPractice.promptEn)}
+                        onClick={() =>
+                          onSpeak(currentPractice.audioPrompt ?? currentPractice.promptEn)
+                        }
                         aria-label={t.listenBtn}
                         className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 transition-transform active:scale-95 cursor-pointer"
                       >

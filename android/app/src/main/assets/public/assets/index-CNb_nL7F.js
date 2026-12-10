@@ -11433,47 +11433,445 @@ var CURRICULUM_BY_LEVEL = {
 		code: "3AP",
 		cefrRange: "Pre-A1",
 		globalCompetence: "Interact orally, comprehend oral messages and identify the meaning of words, decode symbols, read simple messages (~30 words) and write letters, words and simple sentences (sizing, spacing, alignment).",
-		projectTitle: "My Pictionary",
+		projectTitle: "My Book of English · Year 3 Primary",
 		officialSyllabusPlaceholder: {
 			"status": "OFFICIAL_CNP_GUIDE_2023",
-			"pasteOfficialSyllabusHere": "Aligned with the Official Didactic Guide of English Key Stage 1 (Year 3 Primary Education, CNP / Algerian Ministry of National Education, 2023).",
+			"pasteOfficialSyllabusHere": "Aligned with 'My Book of English — Year 3 Primary School' (ONPS / Algerian Ministry of National Education, Tamrabet Lounis & Chenni Abdelfetah) and Official CNP Didactic Guide Key Stage 1.",
 			"targetCompetenciesPlaceholder": [
-				"Interact orally in simple everyday situations (greetings, family, school, home, toys, pets, birthday)",
-				"Comprehend short oral messages and identify familiar word meanings",
-				"Decode letter sounds (phonemic awareness & CVC phonics) and read ~30-word simple messages",
-				"Copy and write script letters by stroke families (lowercase & uppercase) with proper sizing and spacing"
+				"Follow classroom instructions (listen, look, read, draw, colour, write, repeat, point, tick, cross, circle, match)",
+				"Interact orally in everyday situations (greetings, family, school, home, playtime toys, pets, fancy birthday)",
+				"Decode short vowel phonics (/ɪ/, /ʌ/, /æ/, /ɒ/, /e/) and consonant contrasts (/p/-/b/, /f/-/v/)",
+				"Trace and write script letters by stroke families (lowercase & uppercase) with proper sizing and spacing"
 			],
-			"officialReferenceNote": "Official Year 3 Primary sequences (Seq 1–6, 12 sections) sourced from CNP Didactic Guide Key Stage 1 (2023)."
+			"officialReferenceNote": "Official Year 3 Primary textbook curriculum: My First English Class + Units 1–6 (14 interactive sections)."
 		},
 		sequences: [
 			{
+				"id": "3ap-seq-0",
+				"number": 0,
+				"titleEn": "My First English Class",
+				"titleAr": "أول حصة إنجليزية لي",
+				"titleFr": "Ma première classe d'anglais",
+				"theme": "Classroom Commands & Alphabet",
+				"estimatedMinutes": 15,
+				"sections": [{
+					"id": "3ap-seq-0-sec-1",
+					"titleEn": "Classroom Actions & Chant",
+					"titleAr": "أوامر القسم وأنشودة البداية",
+					"titleFr": "Consignes de classe et comptine",
+					"focusSkills": ["listening", "speaking"],
+					"maxNewWords": 8,
+					"vocabulary": [
+						{
+							"id": "3ap-w-listen",
+							"word": "Listen",
+							"phonetic": "/ˈlɪsn/",
+							"arabicHint": "استمع",
+							"frenchHint": "Écouter",
+							"exampleSentence": "Listen carefully to your teacher.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "👂"
+						},
+						{
+							"id": "3ap-w-look",
+							"word": "Look",
+							"phonetic": "/lʊk/",
+							"arabicHint": "انظر",
+							"frenchHint": "Regarder",
+							"exampleSentence": "Look at the picture!",
+							"partOfSpeech": "verb",
+							"visualEmoji": "👀"
+						},
+						{
+							"id": "3ap-w-read",
+							"word": "Read",
+							"phonetic": "/riːd/",
+							"arabicHint": "اقرأ",
+							"frenchHint": "Lire",
+							"exampleSentence": "Read the word aloud.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "📖"
+						},
+						{
+							"id": "3ap-w-draw",
+							"word": "Draw",
+							"phonetic": "/drɔː/",
+							"arabicHint": "ارسم",
+							"frenchHint": "Dessiner",
+							"exampleSentence": "Draw a happy fennec fox.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "🎨"
+						},
+						{
+							"id": "3ap-w-colour",
+							"word": "Colour",
+							"phonetic": "/ˈkʌlə/",
+							"arabicHint": "لوّن",
+							"frenchHint": "Colorier",
+							"exampleSentence": "Colour the star yellow.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "🖍️"
+						},
+						{
+							"id": "3ap-w-write",
+							"word": "Write",
+							"phonetic": "/raɪt/",
+							"arabicHint": "اكتب",
+							"frenchHint": "Écrire",
+							"exampleSentence": "Write your name on the line.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "✍️"
+						},
+						{
+							"id": "3ap-w-repeat",
+							"word": "Repeat / Say",
+							"phonetic": "/rɪˈpiːt/",
+							"arabicHint": "كرّر / قل",
+							"frenchHint": "Répéter / Dire",
+							"exampleSentence": "Listen and repeat after me!",
+							"partOfSpeech": "verb",
+							"visualEmoji": "🗣️"
+						},
+						{
+							"id": "3ap-w-point",
+							"word": "Point / Show",
+							"phonetic": "/pɔɪnt/",
+							"arabicHint": "أشر / أظهر",
+							"frenchHint": "Montrer du doigt",
+							"exampleSentence": "Point to the correct letter.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "👆"
+						}
+					],
+					"grammarFocus": ["1, 2, 3. Learn English with me!", "Listen, look, read, draw, colour, write!"],
+					"communicativeFunctions": ["Understanding classroom commands", "Responding to teacher instructions"],
+					"phonicsFocus": {
+						"targetSounds": ["Opening Rhyme & Classroom Commands"],
+						"examples": [
+							"listen",
+							"look",
+							"read",
+							"draw",
+							"colour",
+							"write",
+							"tick",
+							"cross",
+							"circle",
+							"match"
+						],
+						"note": "Tap every classroom action to hear it before acting it out!"
+					},
+					"handwritingNote": "Hold your pencil gently and warm up with straight and curved lines.",
+					"listeningScript": {
+						"title": "Fennec's Welcome Chant (Book p. 6)",
+						"lines": [
+							{
+								"speaker": "Fennec",
+								"text": "1, 2, 3. Learn English with me!"
+							},
+							{
+								"speaker": "Teacher",
+								"text": "Listen and look! Read and repeat!"
+							},
+							{
+								"speaker": "Pupils",
+								"text": "Draw, colour and write! Tick, cross, circle and match!"
+							}
+						]
+					},
+					"readingText": {
+						"title": "Classroom Action Guide",
+						"text": "1, 2, 3. Learn English with me! Show and point. Listen and look. Read and repeat. Draw, colour and write neatly!",
+						"wordCount": 22
+					},
+					"learningSituations": [{
+						"id": "3ap-s0-1-sit",
+						"type": "initial",
+						"titleEn": "Classroom Commands Game",
+						"titleAr": "لعبة أوامر القسم",
+						"objectiveEn": "Listen to a command word and mime the classroom action.",
+						"promptEn": "Hear the action word (Listen, Look, Draw, Write) and do it!"
+					}],
+					"comprehensionQuestions": [{
+						"id": "3ap-s0-1-q1",
+						"skill": "main_idea",
+						"promptEn": "What is Fennec's chant in the textbook?",
+						"promptAr": "ما هي أنشودة الفنك في بداية الكتاب؟",
+						"options": [
+							"1, 2, 3. Learn English with me!",
+							"4, 5, 6. Close your book!",
+							"7, 8, 9. Go home now!"
+						],
+						"correctIndex": 0,
+						"explanationEn": "Fennec greets you with: '1, 2, 3. Learn English with me!'"
+					}],
+					"practiceItems": [
+						{
+							"id": "3ap-s0-1-p1",
+							"kind": "meaning",
+							"promptEn": "Listen to the command. Which action means 'استمع'?",
+							"promptAr": "استمع ثم اختر الفعل الذي يعني «استمع»:",
+							"audioPrompt": "Listen!",
+							"options": [
+								"Listen",
+								"Draw",
+								"Write"
+							],
+							"correctAnswer": "Listen",
+							"explanationEn": "Listen = استمع."
+						},
+						{
+							"id": "3ap-s0-1-p2",
+							"kind": "meaning",
+							"promptEn": "Which classroom command means 'لوّن'?",
+							"promptAr": "أي أمر في الكتاب المدرسي يعني «لوّن»؟",
+							"audioPrompt": "Colour!",
+							"options": [
+								"Colour",
+								"Read",
+								"Point"
+							],
+							"correctAnswer": "Colour",
+							"explanationEn": "Colour means to fill a picture with colours."
+						},
+						{
+							"id": "3ap-s0-1-p3",
+							"kind": "intruder",
+							"promptEn": "Find the odd word out: Listen · Read · Write · Apple",
+							"promptAr": "استخرج الكلمة الدخيلة التي ليست من أوامر القسم:",
+							"options": [
+								"Apple",
+								"Listen",
+								"Read",
+								"Write"
+							],
+							"correctAnswer": "Apple",
+							"explanationAr": "Apple فاكهة، أما البقية فهي أفعال وأوامر القسم."
+						}
+					],
+					"tasks": ["Chant '1, 2, 3. Learn English with me!'", "Mime Listen, Look, Read, Draw, Colour, Write"],
+					"formativeAssessment": "Teacher says a classroom instruction; pupil points to the matching icon."
+				}, {
+					"id": "3ap-seq-0-sec-2",
+					"titleEn": "The English Alphabet (a–z)",
+					"titleAr": "الأبجدية الإنجليزية (a–z)",
+					"titleFr": "L'alphabet anglais (a–z)",
+					"focusSkills": [
+						"listening",
+						"reading",
+						"writing"
+					],
+					"maxNewWords": 5,
+					"vocabulary": [
+						{
+							"id": "3ap-w-alphabet",
+							"word": "Alphabet",
+							"phonetic": "/ˈælfəbet/",
+							"arabicHint": "الحروف الأبجدية (26 حرفاً)",
+							"frenchHint": "Alphabet",
+							"exampleSentence": "The English alphabet has twenty-six letters.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🔤"
+						},
+						{
+							"id": "3ap-w-vowels",
+							"word": "Vowels (a, e, i, o, u)",
+							"phonetic": "/ˈvaʊəlz/",
+							"arabicHint": "الحروف المتحركة",
+							"frenchHint": "Voyelles",
+							"exampleSentence": "A, E, I, O and U are vowel letters.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🅰️"
+						},
+						{
+							"id": "3ap-w-capital",
+							"word": "Capital letter",
+							"phonetic": "/ˈkæpɪtl/",
+							"arabicHint": "حرف كبير (A, B, C)",
+							"frenchHint": "Majuscule",
+							"exampleSentence": "Write names with a capital letter.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🔠"
+						},
+						{
+							"id": "3ap-w-small-letter",
+							"word": "Small letter",
+							"phonetic": "/smɔːl ˈletə/",
+							"arabicHint": "حرف صغير (a, b, c)",
+							"frenchHint": "Minuscule",
+							"exampleSentence": "Match small 'c' with capital 'C'.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🔡"
+						},
+						{
+							"id": "3ap-w-match",
+							"word": "Match & Circle",
+							"phonetic": "/mætʃ/",
+							"arabicHint": "اربط وأحط بدائرة",
+							"frenchHint": "Relier et entourer",
+							"exampleSentence": "Match the small and capital letters.",
+							"partOfSpeech": "verb",
+							"visualEmoji": "⭕"
+						}
+					],
+					"grammarFocus": ["Small letters: a b c d ... z", "Capital letters: A B C D ... Z"],
+					"communicativeFunctions": ["Reciting the 26 English letters", "Matching small & capital letter shapes"],
+					"phonicsFocus": {
+						"targetSounds": ["Similar Letter Shapes (Book p. 7)"],
+						"examples": [
+							"c / C",
+							"i / I",
+							"j / J",
+							"u / U",
+							"y / Y",
+							"a e i o u"
+						],
+						"note": "In Book p. 7, spot letters that keep a similar shape in small & capital forms!"
+					},
+					"handwritingNote": "Trace lowercase & uppercase introductory letters (a, A, c, C, i, I, y, Y).",
+					"handwritingPractice": {
+						"strokeFamilyName": "Alphabet Starter Shapes (Book p. 7)",
+						"strokeFamilyNameAr": "أشكال الحروف الأولى (ص 7 من الكتاب)",
+						"letters": [
+							"a",
+							"A",
+							"c",
+							"C",
+							"i",
+							"I",
+							"j",
+							"J",
+							"u",
+							"U",
+							"y",
+							"Y"
+						],
+						"sampleWords": [
+							"apple",
+							"cat",
+							"ink",
+							"you"
+						],
+						"guideNote": "Trace each pair (c/C, i/I, j/J, u/U, y/Y) neatly between the blue rulings."
+					},
+					"listeningScript": {
+						"title": "Alphabet Song (Book p. 7)",
+						"lines": [
+							{
+								"speaker": "Song",
+								"text": "A, B, C, D, E, F, G — H, I, J, K, L, M, N, O, P!"
+							},
+							{
+								"speaker": "Song",
+								"text": "Q, R, S, T, U, V — W, X, Y and Z!"
+							},
+							{
+								"speaker": "Fennec",
+								"text": "Now I know my ABC! Look at c-C, i-I, j-J, u-U, y-Y!"
+							}
+						]
+					},
+					"readingText": {
+						"title": "Five Friendly Vowels",
+						"text": "The English alphabet has 26 letters. Five letters are special vowels: A, E, I, O and U. Can you sing them?",
+						"wordCount": 21
+					},
+					"learningSituations": [{
+						"id": "3ap-s0-2-sit",
+						"type": "installing_resources",
+						"titleEn": "Capital & Small Letter Match",
+						"titleAr": "مطابقة الحروف الكبيرة والصغيرة",
+						"objectiveEn": "Match lowercase letters (a–z) with their uppercase twins (A–Z).",
+						"promptEn": "Find the matching capital letter for c, i, j, u, and y."
+					}],
+					"comprehensionQuestions": [{
+						"id": "3ap-s0-2-q1",
+						"skill": "specific_detail",
+						"promptEn": "How many letters are in the English alphabet?",
+						"promptAr": "كم عدد حروف الأبجدية الإنجليزية؟",
+						"options": [
+							"26 letters",
+							"10 letters",
+							"5 letters"
+						],
+						"correctIndex": 0,
+						"explanationEn": "The English alphabet has 26 letters (from A to Z)."
+					}],
+					"practiceItems": [
+						{
+							"id": "3ap-s0-2-p1",
+							"kind": "spelling_puzzle",
+							"promptEn": "Match small letter 'j' with its capital letter (Book p. 7):",
+							"promptAr": "أين الحرف الكبير المطابق للحرف الصغير j؟",
+							"audioPrompt": "J",
+							"options": [
+								"J",
+								"L",
+								"I"
+							],
+							"correctAnswer": "J",
+							"explanationEn": "Small 'j' matches capital 'J'."
+						},
+						{
+							"id": "3ap-s0-2-p2",
+							"kind": "phonics",
+							"promptEn": "Which group contains ONLY vowel letters?",
+							"promptAr": "أي مجموعة تحتوي فقط على الحروف المتحركة (Vowels)؟",
+							"audioPrompt": "A, E, I, O, U",
+							"options": [
+								"a, e, i, o, u",
+								"b, c, d, f, g",
+								"x, y, z, p, t"
+							],
+							"correctAnswer": "a, e, i, o, u",
+							"explanationAr": "الحروف المتحركة الخمسة في الإنجليزية هي: a, e, i, o, u."
+						},
+						{
+							"id": "3ap-s0-2-p3",
+							"kind": "spelling_puzzle",
+							"promptEn": "Complete the alphabet sequence: G, H, ___, J, K",
+							"promptAr": "أكمل تسلسل الحروف الأبجدية:",
+							"options": [
+								"I",
+								"M",
+								"U"
+							],
+							"correctAnswer": "I",
+							"explanationEn": "The order is G, H, I, J, K."
+						}
+					],
+					"tasks": ["Sing the ABC song", "Trace c/C, i/I, j/J, u/U, y/Y on the line pad"],
+					"formativeAssessment": "Pupil identifies vowel letters and matches 5 small/capital letter pairs."
+				}]
+			},
+			{
 				"id": "3ap-seq-1",
 				"number": 1,
-				"titleEn": "Family & Friends",
-				"titleAr": "العائلة والأصدقاء",
-				"titleFr": "Famille et amis",
+				"titleEn": "Me, My Family and My Friends",
+				"titleAr": "أنا وعائلتي وأصدقائي",
+				"titleFr": "Moi, ma famille et mes amis",
 				"theme": "Family & Friends",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-1-sec-1",
-					"titleEn": "Family",
-					"titleAr": "عائلتي",
-					"titleFr": "Ma famille",
+					"titleEn": "Me & My Family",
+					"titleAr": "أنا وعائلتي",
+					"titleFr": "Moi et ma famille",
 					"focusSkills": [
 						"listening",
 						"speaking",
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 7,
+					"maxNewWords": 8,
 					"vocabulary": [
 						{
 							"id": "3ap-w-parents",
 							"word": "Parents",
 							"phonetic": "/ˈpeərənts/",
-							"arabicHint": "الوالدان",
+							"arabicHint": "الوالدان (السيد والسيدة سيدو)",
 							"frenchHint": "Parents",
-							"exampleSentence": "These are my parents.",
+							"exampleSentence": "Mr Sidou and Mrs Sidou are my parents.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👨‍👩‍👧‍👦"
 						},
@@ -11483,7 +11881,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈfɑːðə/",
 							"arabicHint": "الأب / أبي",
 							"frenchHint": "Père / Papa",
-							"exampleSentence": "It is my father.",
+							"exampleSentence": "It is my father, Mr Sidou.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👨"
 						},
@@ -11493,7 +11891,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈmʌðə/",
 							"arabicHint": "الأم / أمي",
 							"frenchHint": "Mère / Maman",
-							"exampleSentence": "It is my mother.",
+							"exampleSentence": "It is my mother, Mrs Sidou.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👩"
 						},
@@ -11501,9 +11899,9 @@ var CURRICULUM_BY_LEVEL = {
 							"id": "3ap-w-brother",
 							"word": "Brother",
 							"phonetic": "/ˈbrʌðə/",
-							"arabicHint": "الأخ",
+							"arabicHint": "الأخ (ياسين)",
 							"frenchHint": "Frère",
-							"exampleSentence": "His name is Samir. He is my brother.",
+							"exampleSentence": "His name is Yassine. He is my brother.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👦"
 						},
@@ -11511,15 +11909,15 @@ var CURRICULUM_BY_LEVEL = {
 							"id": "3ap-w-sister",
 							"word": "Sister",
 							"phonetic": "/ˈsɪstə/",
-							"arabicHint": "الأخت",
+							"arabicHint": "الأخت (مريم / ليليا)",
 							"frenchHint": "Sœur",
-							"exampleSentence": "Her name is Meriem. She is my sister.",
+							"exampleSentence": "Her name is Lilia. She is my sister.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👧"
 						},
 						{
 							"id": "3ap-w-grandfather",
-							"word": "Grandfather",
+							"word": "Grandfather / Grandpa",
 							"phonetic": "/ˈɡrænfɑːðə/",
 							"arabicHint": "الجد",
 							"frenchHint": "Grand-père",
@@ -11529,56 +11927,95 @@ var CURRICULUM_BY_LEVEL = {
 						},
 						{
 							"id": "3ap-w-grandmother",
-							"word": "Grandmother",
+							"word": "Grandmother / Grandma",
 							"phonetic": "/ˈɡrænmʌðə/",
 							"arabicHint": "الجدة",
 							"frenchHint": "Grand-mère",
 							"exampleSentence": "My grandmother loves flowers.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👵"
+						},
+						{
+							"id": "3ap-w-goodbye",
+							"word": "Good bye!",
+							"phonetic": "/ˌɡʊdˈbaɪ/",
+							"arabicHint": "إلى اللقاء / مع السلامة",
+							"frenchHint": "Au revoir",
+							"exampleSentence": "Good bye, Robotkid and Fennec!",
+							"partOfSpeech": "expression",
+							"visualEmoji": "👋"
 						}
 					],
-					"grammarFocus": ["Who is it? It's my...", "What's his / her name? His / Her name is..."],
-					"communicativeFunctions": ["Introducing family members", "Asking who someone is"],
+					"grammarFocus": [
+						"What's your name? I'm Hind / Fennec.",
+						"Who is it? It's my...",
+						"What's his / her name?"
+					],
+					"communicativeFunctions": ["Greeting (Hello / Good bye)", "Introducing yourself & family members"],
 					"phonicsFocus": {
-						"targetSounds": ["Consonant & vowel letter names"],
-						"examples": ["i, j, l, t, u"],
-						"note": "Listen and recognize initial sounds in dad, mum, sister."
+						"targetSounds": ["First Letters of Family Words"],
+						"examples": [
+							"father",
+							"mother",
+							"brother",
+							"sister",
+							"grandmother",
+							"grandfather"
+						],
+						"note": "Listen to the beginning sound of each family word in Unit 1 (Book p. 11)."
 					},
 					"handwritingNote": "Stroke Family 1 lowercase: i, j, l, t, u (script writing on lined guides).",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 1 · Lowercase (i, j, l, t, u)",
+						"strokeFamilyNameAr": "عائلة الخط 1 · الحروف الصغيرة (i, j, l, t, u)",
+						"letters": [
+							"i",
+							"j",
+							"l",
+							"t",
+							"u"
+						],
+						"sampleWords": [
+							"sister",
+							"Lilia",
+							"mum",
+							"little"
+						],
+						"guideNote": "Start from the top line straight down; add clean dots on 'i' and 'j'."
+					},
 					"listeningScript": {
-						"title": "Meet Meriem's Family",
+						"title": "Meriem's Family & Fennec (Book pp. 8–10)",
 						"lines": [
 							{
-								"speaker": "Lina",
-								"text": "Hello Meriem! Who is it?"
+								"speaker": "Hind",
+								"text": "Hello! What is your name?"
+							},
+							{
+								"speaker": "Fennec",
+								"text": "Hi! I am Fennec. And this is Robotkid."
 							},
 							{
 								"speaker": "Meriem",
-								"text": "It is my mother. Her name is Nadia."
-							},
-							{
-								"speaker": "Lina",
-								"text": "And who is that boy?"
+								"text": "Look at my family! Mr Sidou is my father and Mrs Sidou is my mother."
 							},
 							{
 								"speaker": "Meriem",
-								"text": "It is my brother. His name is Karim."
+								"text": "Yassine is my brother and Lilia is my little sister. Good bye!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "My Happy Family",
-						"text": "Hello! I am Meriem. This is my father and my mother. My brother is Karim and my sister is Lina. I love my grandparents too.",
-						"wordCount": 25
+						"title": "Meet the Sidou Family",
+						"text": "Hello! I am Meriem Sidou. This is my father and my mother. My brother is Yassine and my sister is Lilia. I love my grandfather and grandmother too!",
+						"wordCount": 28
 					},
-					"communicativeSituation": ["Who is it? It's my father.", "What's his name? His name is Karim."],
+					"communicativeSituation": ["What's your name? I'm Meriem.", "Who is it? It's my father."],
 					"learningSituations": [{
 						"id": "3ap-s1-1-sit",
 						"type": "initial",
 						"titleEn": "Family Photo Corner",
 						"titleAr": "ركن صور العائلة",
-						"objectiveEn": "Point to family members and say 'It is my...'.",
+						"objectiveEn": "Point to family members (Mr Sidou, Mrs Sidou, Yassine, Lilia) and say 'It is my...'.",
 						"promptEn": "Show a family picture and say who each person is."
 					}],
 					"comprehensionQuestions": [{
@@ -11592,80 +12029,98 @@ var CURRICULUM_BY_LEVEL = {
 							"Her pets"
 						],
 						"correctIndex": 0,
-						"explanationEn": "Meriem introduces her mother, father, brother, sister, and grandparents."
+						"explanationEn": "Meriem introduces Mr & Mrs Sidou, Yassine, Lilia, and her grandparents."
 					}, {
 						"id": "3ap-s1-1-q2",
 						"skill": "specific_detail",
-						"promptEn": "What is her brother's name?",
-						"promptAr": "ما اسم أخيها؟",
+						"promptEn": "What is Meriem's brother's name?",
+						"promptAr": "ما اسم أخ مريم في الكتاب؟",
 						"options": [
-							"Karim",
-							"Nadia",
-							"Lina"
+							"Yassine",
+							"Robotkid",
+							"Lilia"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'My brother is Karim'."
+						"explanationEn": "The story says: 'My brother is Yassine'."
 					}],
 					"practiceItems": [
 						{
 							"id": "3ap-s1-1-p1",
-							"kind": "gap_fill",
-							"promptEn": "Who is it? ___ is my mother.",
-							"promptAr": "اختر الكلمة المناسبة لإكمال الجملة:",
+							"kind": "spelling_puzzle",
+							"promptEn": "Textbook Puzzle (p. 11): Complete the missing first letter: ___randmother",
+							"promptAr": "أكمل الحرف الأول المفقود (ص 11 من الكتاب): ___randmother",
+							"audioPrompt": "grandmother",
 							"options": [
-								"It",
-								"Red",
-								"Six"
+								"g",
+								"m",
+								"b"
 							],
-							"correctAnswer": "It"
+							"correctAnswer": "g",
+							"explanationEn": "grandmother starts with the letter 'g'."
 						},
 						{
 							"id": "3ap-s1-1-p2",
-							"kind": "meaning",
-							"promptEn": "What is ___ name? His name is Karim.",
-							"promptAr": "نسأل عن اسم الولد بـ:",
+							"kind": "spelling_puzzle",
+							"promptEn": "Complete the missing first letter: ___ather / ___ister",
+							"promptAr": "اختر الحرف الأول الصحيح لكلمتي father و sister:",
+							"audioPrompt": "father, sister",
 							"options": [
-								"his",
-								"her",
-								"it"
+								"f / s",
+								"m / b",
+								"g / s"
 							],
-							"correctAnswer": "his"
+							"correctAnswer": "f / s",
+							"explanationEn": "father starts with 'f' and sister starts with 's'."
 						},
 						{
 							"id": "3ap-s1-1-p3",
-							"kind": "word_order",
-							"promptEn": "Order the words: my / It / is / sister.",
-							"promptAr": "رتّب الكلمات لتكوين جملة صحيحة:",
+							"kind": "gap_fill",
+							"promptEn": "What's ___ name? I'm Hind.",
+							"promptAr": "كيف نسأل صديقنا عن اسمه؟",
+							"audioPrompt": "What's your name? I'm Hind.",
 							"options": [
-								"It is my sister.",
-								"My is It sister.",
-								"Sister is my It."
+								"your",
+								"her",
+								"it"
 							],
-							"correctAnswer": "It is my sister."
+							"correctAnswer": "your",
+							"explanationEn": "We ask: What's your name?"
+						},
+						{
+							"id": "3ap-s1-1-p4",
+							"kind": "word_order",
+							"promptEn": "Order the words: name / is / What / your ?",
+							"promptAr": "رتّب الكلمات لتكوين سؤال صحيح:",
+							"options": [
+								"What is your name?",
+								"Your is name what?",
+								"Is name your what?"
+							],
+							"correctAnswer": "What is your name?"
 						}
 					],
-					"tasks": ["Listen and point to the family member", "Write lowercase i, j, l, t, u"],
-					"formativeAssessment": "Oral check: answer 'Who is it?' using 'It is my...'."
+					"tasks": ["Point to Mr & Mrs Sidou, Yassine, Meriem, Lilia", "Trace lowercase i, j, l, t, u"],
+					"formativeAssessment": "Oral check: say 'Hello! What's your name?' and introduce your family."
 				}, {
 					"id": "3ap-seq-1-sec-2",
-					"titleEn": "Friends",
-					"titleAr": "الأصدقاء",
-					"titleFr": "Les amis",
+					"titleEn": "Friends, Numbers (0–10) & Cities",
+					"titleAr": "الأصدقاء، الأرقام (0–10) والمدن",
+					"titleFr": "Amis, nombres (0–10) et villes",
 					"focusSkills": [
 						"listening",
 						"speaking",
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 6,
+					"maxNewWords": 7,
 					"vocabulary": [
 						{
 							"id": "3ap-w-friend",
 							"word": "Friend",
 							"phonetic": "/frend/",
-							"arabicHint": "صديق",
+							"arabicHint": "صديق (بكر، تين هينان، لطفي)",
 							"frenchHint": "Ami",
-							"exampleSentence": "Ali is my friend.",
+							"exampleSentence": "Bakir and Tin Hinan are my friends.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🤝"
 						},
@@ -11675,164 +12130,230 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/həˈləʊ/",
 							"arabicHint": "مرحباً",
 							"frenchHint": "Bonjour / Salut",
-							"exampleSentence": "Hello! My name is Ali.",
+							"exampleSentence": "Hello! I am Robotten from Algiers.",
 							"partOfSpeech": "expression",
 							"visualEmoji": "👋"
 						},
 						{
+							"id": "3ap-w-zero-five",
+							"word": "Zero – Five (0–5)",
+							"phonetic": "/ˈzɪərəʊ/ – /faɪv/",
+							"arabicHint": "صفر إلى خمسة",
+							"frenchHint": "Zéro à cinq",
+							"exampleSentence": "Zero, one, two, three, four, five!",
+							"partOfSpeech": "number",
+							"visualEmoji": "5️⃣"
+						},
+						{
 							"id": "3ap-w-six",
-							"word": "Six",
+							"word": "Six (6)",
 							"phonetic": "/sɪks/",
 							"arabicHint": "ستة (6)",
 							"frenchHint": "Six",
-							"exampleSentence": "I have six pencils.",
+							"exampleSentence": "I have six blue pencils.",
 							"partOfSpeech": "number",
 							"visualEmoji": "6️⃣"
 						},
 						{
 							"id": "3ap-w-eight",
-							"word": "Eight",
-							"phonetic": "/eɪt/",
-							"arabicHint": "ثمانية (8)",
-							"frenchHint": "Huit",
-							"exampleSentence": "I am eight years old.",
+							"word": "Seven & Eight (7–8)",
+							"phonetic": "/ˈsevn/ /eɪt/",
+							"arabicHint": "سبعة وثمانية",
+							"frenchHint": "Sept et huit",
+							"exampleSentence": "I am seven and she is eight.",
 							"partOfSpeech": "number",
 							"visualEmoji": "8️⃣"
 						},
 						{
 							"id": "3ap-w-ten",
-							"word": "Ten",
-							"phonetic": "/ten/",
-							"arabicHint": "عشرة (10)",
-							"frenchHint": "Dix",
+							"word": "Nine & Ten (9–10)",
+							"phonetic": "/naɪn/ /ten/",
+							"arabicHint": "تسعة وعشرة",
+							"frenchHint": "Neuf et dix",
 							"exampleSentence": "Count from zero to ten!",
 							"partOfSpeech": "number",
 							"visualEmoji": "🔟"
 						},
 						{
 							"id": "3ap-w-live",
-							"word": "Live",
-							"phonetic": "/lɪv/",
-							"arabicHint": "أعيش / أسكن",
-							"frenchHint": "Habiter",
-							"exampleSentence": "I live in Algiers and I speak Arabic.",
+							"word": "Live & Speak",
+							"phonetic": "/lɪv/ /spiːk/",
+							"arabicHint": "أعيش / أتحدث",
+							"frenchHint": "Habiter / Parler",
+							"exampleSentence": "I live in Algiers. I speak Arabic, English and French.",
 							"partOfSpeech": "verb",
-							"visualEmoji": "🏠"
+							"visualEmoji": "🏙️"
 						}
 					],
 					"grammarFocus": [
-						"My name's...",
-						"I am (8).",
-						"I live in... / I speak...",
-						"How old are you?"
+						"How old are you? I'm 7 / 8.",
+						"How old is she? She's 8.",
+						"I live in Algiers / London. I speak..."
 					],
-					"communicativeFunctions": ["Greeting friends", "Saying age (0–10), city, and languages"],
+					"communicativeFunctions": ["Counting 0 to 10", "Saying age, city (Algiers/London), and languages"],
 					"phonicsFocus": {
-						"targetSounds": ["/ɪ/ spelt 'i'"],
+						"targetSounds": ["/ɪ/ spelt 'i' (Book p. 16)"],
 						"examples": [
-							"in",
 							"six",
-							"live",
-							"sister"
+							"sisters",
+							"tick",
+							"ship",
+							"fish",
+							"live"
 						],
-						"note": "Short /ɪ/ sound spelt 'i'."
+						"note": "Short /ɪ/ sound: spot 'six, sisters, tick, ship, fish' (NOT seven, ear, four)."
 					},
 					"handwritingNote": "Stroke Family 1 uppercase: I, J, L, T, U. Remember: pronoun 'I' is always capital!",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 1 · Uppercase (I, J, L, T, U)",
+						"strokeFamilyNameAr": "عائلة الخط 1 · الحروف الكبيرة (I, J, L, T, U)",
+						"letters": [
+							"I",
+							"J",
+							"L",
+							"T",
+							"U"
+						],
+						"sampleWords": [
+							"I live",
+							"Lilia",
+							"Tin Hinan",
+							"Unit"
+						],
+						"guideNote": "Always write the word 'I' as a capital letter!"
+					},
 					"listeningScript": {
-						"title": "New Friends at School",
+						"title": "Robotten & Peter (Book pp. 13–15)",
 						"lines": [
 							{
-								"speaker": "Ali",
-								"text": "Hello! My name is Ali. I am eight. What is your name?"
+								"speaker": "Meriem",
+								"text": "Hello Bakir! How old are you?"
 							},
 							{
-								"speaker": "Sara",
-								"text": "Hi Ali! I am Sara. I am eight too. I live in Oran."
+								"speaker": "Bakir",
+								"text": "I am eight. And how old is Tin Hinan?"
 							},
 							{
-								"speaker": "Ali",
-								"text": "Nice to meet you, Sara! I speak Arabic and English."
+								"speaker": "Meriem",
+								"text": "She is seven. Look! Robotten lives in Algiers and speaks Arabic, English and French."
+							},
+							{
+								"speaker": "Peter",
+								"text": "Hi! My name is Peter. I live in London and I speak English!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "My Friend Ali",
-						"text": "Hello! My name is Ali. I am eight. I live in Batna. I speak Arabic and English. Sara is my mate.",
-						"wordCount": 21
+						"title": "Friends Around the World",
+						"text": "Hello! I am Robotten. I am eight. I live in Algiers and I speak Arabic, English and French. My friend Peter lives in London and speaks English.",
+						"wordCount": 27
 					},
-					"communicativeSituation": ["How old are you? I am eight.", "I live in Setif. I speak Arabic."],
+					"communicativeSituation": ["How old are you? I'm eight.", "I live in Algiers. I speak Arabic and English."],
 					"learningSituations": [{
 						"id": "3ap-s1-2-sit",
 						"type": "integration",
 						"titleEn": "Meet a New Friend",
 						"titleAr": "التعارف مع صديق جديد",
-						"objectiveEn": "Greet a friend, say your name and age (0–10).",
-						"promptEn": "Say Hello, your name, and your age!"
+						"objectiveEn": "Greet a friend, say your name, age (0–10), city and languages.",
+						"promptEn": "Say Hello, your name, your age, and where you live!"
 					}],
 					"comprehensionQuestions": [{
 						"id": "3ap-s1-2-q1",
 						"skill": "specific_detail",
-						"promptEn": "How old is Ali?",
-						"promptAr": "كم عمر علي؟",
+						"promptEn": "Where does Peter live?",
+						"promptAr": "أين يسكن بيتر (Peter)؟",
 						"options": [
-							"Eight",
-							"Six",
-							"Ten"
+							"London",
+							"Algiers",
+							"Oran"
 						],
 						"correctIndex": 0,
-						"explanationEn": "Ali says: 'I am eight.'"
+						"explanationEn": "The text says: 'My friend Peter lives in London.'"
 					}, {
 						"id": "3ap-s1-2-q2",
 						"skill": "specific_detail",
-						"promptEn": "Where does Ali live?",
-						"promptAr": "أين يسكن علي؟",
+						"promptEn": "How old is Tin Hinan?",
+						"promptAr": "كم عمر تين هينان؟",
 						"options": [
-							"Batna",
-							"Oran",
-							"Algiers"
+							"Seven",
+							"Ten",
+							"Three"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The story says: 'I live in Batna.'"
+						"explanationEn": "Meriem says: 'She is seven.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s1-2-p1",
-						"kind": "gap_fill",
-						"promptEn": "How old are you? ___ am eight.",
-						"promptAr": "تذكّر أن الضمير I يُكتب دائماً بحرف كبير:",
-						"options": [
-							"I",
-							"i",
-							"My"
-						],
-						"correctAnswer": "I"
-					}, {
-						"id": "3ap-s1-2-p2",
-						"kind": "meaning",
-						"promptEn": "Which word has the /ɪ/ sound like 'six'?",
-						"promptAr": "أي كلمة فيها نفس صوت الحرف i في كلمة six؟",
-						"options": [
-							"live",
-							"hello",
-							"dad"
-						],
-						"correctAnswer": "live"
-					}],
-					"tasks": ["Count 0 to 10 aloud", "Write uppercase I, J, L, T, U"],
-					"formativeAssessment": "Roleplay: greet a friend and say your name and age."
+					"practiceItems": [
+						{
+							"id": "3ap-s1-2-p1",
+							"kind": "phonics",
+							"promptEn": "Book p. 16 Phonics: Which word has the short /ɪ/ sound like 'six'?",
+							"promptAr": "أصوات الكتاب (ص 16): أي كلمة تحوي الصوت القصير /ɪ/ مثل six؟",
+							"audioPrompt": "six, fish",
+							"options": [
+								"fish",
+								"seven",
+								"four"
+							],
+							"correctAnswer": "fish",
+							"explanationEn": "six, sisters, tick, ship and fish all have the /ɪ/ sound."
+						},
+						{
+							"id": "3ap-s1-2-p2",
+							"kind": "intruder",
+							"promptEn": "Spot the intruder (sound /ɪ/): tick · ship · fish · ear",
+							"promptAr": "استخرج الكلمة الدخيلة التي لا تحوي نفس صوت /ɪ/:",
+							"audioPrompt": "tick, ship, fish, ear",
+							"options": [
+								"ear",
+								"tick",
+								"ship",
+								"fish"
+							],
+							"correctAnswer": "ear",
+							"explanationAr": "كلمة ear لها صوت طويل يختلف عن الصوت القصير /ɪ/."
+						},
+						{
+							"id": "3ap-s1-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "How old is Tin Hinan? ___ is seven.",
+							"promptAr": "نستعمل الضمير المناسب للفتاة:",
+							"options": [
+								"She",
+								"He",
+								"It"
+							],
+							"correctAnswer": "She",
+							"explanationEn": "We use 'She' for a girl."
+						},
+						{
+							"id": "3ap-s1-2-p4",
+							"kind": "gap_fill",
+							"promptEn": "How old are you? ___ am eight.",
+							"promptAr": "تذكّر أن الضمير I يُكتب دائماً بحرف كبير:",
+							"options": [
+								"I",
+								"i",
+								"My"
+							],
+							"correctAnswer": "I"
+						}
+					],
+					"tasks": ["Count 0 to 10 aloud", "Trace uppercase I, J, L, T, U"],
+					"formativeAssessment": "Roleplay: ask 'How old are you?' and introduce Robotten or Peter."
 				}]
 			},
 			{
 				"id": "3ap-seq-2",
 				"number": 2,
-				"titleEn": "School",
-				"titleAr": "المدرسة",
-				"titleFr": "L'école",
+				"titleEn": "My School",
+				"titleAr": "مدرستي",
+				"titleFr": "Mon école",
 				"theme": "School Objects, Colors & Subjects",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-2-sec-1",
-					"titleEn": "School Objects & Colors",
-					"titleAr": "أدوات المدرسة والألوان",
+					"titleEn": "School Objects & Colours",
+					"titleAr": "الأدوات المدرسية والألوان",
 					"titleFr": "Fournitures scolaires et couleurs",
 					"focusSkills": [
 						"listening",
@@ -11840,7 +12361,7 @@ var CURRICULUM_BY_LEVEL = {
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 7,
+					"maxNewWords": 8,
 					"vocabulary": [
 						{
 							"id": "3ap-w-bag",
@@ -11858,7 +12379,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/bʊk/",
 							"arabicHint": "كتاب",
 							"frenchHint": "Livre",
-							"exampleSentence": "It is a red book.",
+							"exampleSentence": "What colour is the book? It is brown.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "📖"
 						},
@@ -11868,17 +12389,17 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/pen/",
 							"arabicHint": "قلم حبر",
 							"frenchHint": "Stylo",
-							"exampleSentence": "The pen is on the table.",
+							"exampleSentence": "My pen is on the table.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🖊️"
 						},
 						{
 							"id": "3ap-w-pencil",
-							"word": "Pencil",
-							"phonetic": "/ˈpensl/",
-							"arabicHint": "قلم رصاص",
-							"frenchHint": "Crayon",
-							"exampleSentence": "It is a yellow pencil.",
+							"word": "Pencil & Crayon",
+							"phonetic": "/ˈpensl/ /ˈkreɪɒn/",
+							"arabicHint": "قلم رصاص وقلم تلوين",
+							"frenchHint": "Crayon et pastel",
+							"exampleSentence": "I have a yellow pencil and a coloured pencil.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "✏️"
 						},
@@ -11888,128 +12409,189 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ɪˈreɪzə/",
 							"arabicHint": "ممحاة",
 							"frenchHint": "Gomme",
-							"exampleSentence": "It is an eraser.",
+							"exampleSentence": "Where is my eraser? It is under your chair.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🩹"
 						},
 						{
 							"id": "3ap-w-table",
-							"word": "Table",
-							"phonetic": "/ˈteɪbl/",
-							"arabicHint": "طاولة",
-							"frenchHint": "Table",
-							"exampleSentence": "The book is on the table.",
+							"word": "Table & Chair",
+							"phonetic": "/ˈteɪbl/ /tʃeə/",
+							"arabicHint": "طاولة وكرسي",
+							"frenchHint": "Table et chaise",
+							"exampleSentence": "The tablet is on the table next to the chair.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🪑"
 						},
 						{
+							"id": "3ap-w-tablet",
+							"word": "Tablet",
+							"phonetic": "/ˈtæblət/",
+							"arabicHint": "لوحة إلكترونية",
+							"frenchHint": "Tablette",
+							"exampleSentence": "Look! A blue tablet is in my bag.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "📱"
+						},
+						{
 							"id": "3ap-w-green",
-							"word": "Green",
-							"phonetic": "/ɡriːn/",
-							"arabicHint": "أخضر",
-							"frenchHint": "Vert",
-							"exampleSentence": "My crayon is green.",
+							"word": "Colours (Red–Brown)",
+							"phonetic": "/ˈkʌləz/",
+							"arabicHint": "أسود، أبيض، أزرق، أخضر، أحمر، أصفر، بني",
+							"frenchHint": "Couleurs",
+							"exampleSentence": "Black, white, blue, green, red, yellow, brown!",
 							"partOfSpeech": "adjective",
-							"visualEmoji": "🟢"
+							"visualEmoji": "🌈"
 						}
 					],
 					"grammarFocus": [
-						"What's this? It's a / an...",
-						"Where's...? It's in / on / under...",
-						"What colour is...?"
+						"What's this? It's a book / an eraser.",
+						"What colour is it? It's brown.",
+						"Where's my...? It's in / on / under..."
 					],
-					"communicativeFunctions": ["Naming school objects & colors (black, white, blue, green, red, yellow, brown)", "Locating objects"],
+					"communicativeFunctions": [
+						"Naming 10 school objects",
+						"Asking & naming 7 colours",
+						"Locating items (in/on/under)"
+					],
 					"phonicsFocus": {
-						"targetSounds": ["Initial /b/, /p/, /t/"],
+						"targetSounds": ["Initial Sounds b, p, t, c, e"],
 						"examples": [
-							"bag",
 							"book",
 							"pen",
-							"table"
+							"table",
+							"chair",
+							"crayon",
+							"eraser",
+							"tablet"
 						],
-						"note": "Match school words with their first letter."
+						"note": "Tap each school item to hear its sound cleanly."
 					},
 					"handwritingNote": "Stroke Family 2 lowercase: b, h, k, m.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 2 · Lowercase (b, h, k, m)",
+						"strokeFamilyNameAr": "عائلة الخط 2 · الحروف الصغيرة (b, h, k, m)",
+						"letters": [
+							"b",
+							"h",
+							"k",
+							"m"
+						],
+						"sampleWords": [
+							"book",
+							"chair",
+							"black",
+							"mum"
+						],
+						"guideNote": "Start high at the top line, go straight down, then bounce up to form the arch."
+					},
 					"listeningScript": {
-						"title": "Where Is My Pencil?",
+						"title": "Fennec's Missing Eraser (Book pp. 21–22)",
 						"lines": [
 							{
-								"speaker": "Amine",
-								"text": "Where is my yellow pencil?"
+								"speaker": "Fennec",
+								"text": "Oh no! Where is my pen?"
 							},
 							{
-								"speaker": "Lina",
-								"text": "Look! It is under the chair."
+								"speaker": "Friend",
+								"text": "Look! It is in your school bag."
 							},
 							{
-								"speaker": "Amine",
-								"text": "And what is this?"
+								"speaker": "Fennec",
+								"text": "And where is my eraser?"
 							},
 							{
-								"speaker": "Lina",
-								"text": "It is an eraser. It is white."
+								"speaker": "Friend",
+								"text": "It is under your chair! And your book is on the table."
 							}
 						]
 					},
 					"readingText": {
-						"title": "In My Bag",
-						"text": "I have a blue bag. In my bag, there is a red book, a green crayon, a black pen and an eraser.",
-						"wordCount": 22
+						"title": "What's in My Bag?",
+						"text": "I have a blue school bag. What is this? It is a brown book, a green crayon, a tablet, a yellow pencil and an eraser.",
+						"wordCount": 25
 					},
+					"learningSituations": [{
+						"id": "3ap-s2-1-sit",
+						"type": "installing_resources",
+						"titleEn": "Find Fennec's Things",
+						"titleAr": "أين أدوات الفنك؟",
+						"objectiveEn": "Locate objects using 'in', 'on', and 'under'.",
+						"promptEn": "Ask 'Where's my eraser?' and answer with 'in / on / under'."
+					}],
 					"comprehensionQuestions": [{
 						"id": "3ap-s2-1-q1",
 						"skill": "specific_detail",
-						"promptEn": "What color is the bag?",
-						"promptAr": "ما لون المحفظة؟",
+						"promptEn": "Is Fennec's eraser on the table? (Book p. 22)",
+						"promptAr": "هل ممحاة الفنك فوق الطاولة؟ (ص 22)",
 						"options": [
-							"Blue",
-							"Red",
-							"Green"
+							"No, it is under the chair.",
+							"Yes, it is on the table.",
+							"Yes, it is in the book."
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'I have a blue bag.'"
+						"explanationEn": "The story says: 'It is under your chair!'"
 					}, {
 						"id": "3ap-s2-1-q2",
 						"skill": "specific_detail",
-						"promptEn": "Where is the yellow pencil in the dialogue?",
-						"promptAr": "أين يوجد القلم الأصفر؟",
+						"promptEn": "What colour is the school bag?",
+						"promptAr": "ما لون المحفظة؟",
 						"options": [
-							"Under the chair",
-							"In the bag",
-							"On the table"
+							"Blue",
+							"Brown",
+							"Yellow"
 						],
 						"correctIndex": 0,
-						"explanationEn": "Lina says: 'It is under the chair.'"
+						"explanationEn": "The text says: 'I have a blue school bag.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s2-1-p1",
-						"kind": "gap_fill",
-						"promptEn": "What's this? It is ___ eraser.",
-						"promptAr": "نستعمل an قبل الكلمة التي تبدأ بصوت متحرك مثل eraser:",
-						"options": [
-							"an",
-							"a",
-							"in"
-						],
-						"correctAnswer": "an"
-					}, {
-						"id": "3ap-s2-1-p2",
-						"kind": "word_order",
-						"promptEn": "Order: is / The book / on / the table.",
-						"promptAr": "رتّب الكلمات:",
-						"options": [
-							"The book is on the table.",
-							"On the book is the table.",
-							"The table on is book."
-						],
-						"correctAnswer": "The book is on the table."
-					}],
-					"tasks": ["Point and name 5 objects in your bag", "Write lowercase b, h, k, m"],
-					"formativeAssessment": "Name an object, its color, and where it is (in/on/under)."
+					"practiceItems": [
+						{
+							"id": "3ap-s2-1-p1",
+							"kind": "gap_fill",
+							"promptEn": "What's this? It is ___ eraser.",
+							"promptAr": "نستعمل an قبل الكلمة التي تبدأ بصوت متحرك مثل eraser:",
+							"audioPrompt": "It is an eraser.",
+							"options": [
+								"an",
+								"a",
+								"under"
+							],
+							"correctAnswer": "an",
+							"explanationAr": "نستعمل an لأن eraser تبدأ بحرف متحرك (e)."
+						},
+						{
+							"id": "3ap-s2-1-p2",
+							"kind": "gap_fill",
+							"promptEn": "Where's the eraser? It is ___ your chair. (Fennec's story)",
+							"promptAr": "أين كانت ممحاة الفنك؟",
+							"audioPrompt": "It is under your chair.",
+							"options": [
+								"under",
+								"in",
+								"black"
+							],
+							"correctAnswer": "under",
+							"explanationEn": "Fennec found his eraser under the chair!"
+						},
+						{
+							"id": "3ap-s2-1-p3",
+							"kind": "word_order",
+							"promptEn": "Order: is / The book / on / the table.",
+							"promptAr": "رتّب الكلمات:",
+							"options": [
+								"The book is on the table.",
+								"On the book is the table.",
+								"The table on is book."
+							],
+							"correctAnswer": "The book is on the table."
+						}
+					],
+					"tasks": ["Ask 'What's this? What colour is it?'", "Trace lowercase b, h, k, m"],
+					"formativeAssessment": "Name an object, its colour, and where it is (in / on / under)."
 				}, {
 					"id": "3ap-seq-2-sec-2",
 					"titleEn": "School Subjects & Days",
-					"titleAr": "المواد الدراسية والأيام",
+					"titleAr": "المواد الدراسية وأيام الأسبوع",
 					"titleFr": "Matières scolaires et jours",
 					"focusSkills": [
 						"listening",
@@ -12017,7 +12599,7 @@ var CURRICULUM_BY_LEVEL = {
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 6,
+					"maxNewWords": 7,
 					"vocabulary": [
 						{
 							"id": "3ap-w-arabic",
@@ -12031,99 +12613,146 @@ var CURRICULUM_BY_LEVEL = {
 						},
 						{
 							"id": "3ap-w-english",
-							"word": "English",
-							"phonetic": "/ˈɪŋɡlɪʃ/",
-							"arabicHint": "اللغة الإنجليزية",
-							"frenchHint": "Anglais",
-							"exampleSentence": "I have English on Monday.",
+							"word": "English & French",
+							"phonetic": "/ˈɪŋɡlɪʃ/ /frentʃ/",
+							"arabicHint": "الإنجليزية والفرنسية",
+							"frenchHint": "Anglais et Français",
+							"exampleSentence": "I have English on Monday and French on Tuesday.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🗣️"
 						},
 						{
 							"id": "3ap-w-maths",
-							"word": "Maths",
-							"phonetic": "/mæθs/",
-							"arabicHint": "الرياضيات",
-							"frenchHint": "Maths",
-							"exampleSentence": "We have Maths on Tuesday.",
+							"word": "Maths & Science",
+							"phonetic": "/mæθs/ /ˈsaɪəns/",
+							"arabicHint": "الرياضيات والعلوم والتكنولوجيا",
+							"frenchHint": "Maths et Sciences",
+							"exampleSentence": "We have Maths and science and technology.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "➗"
 						},
 						{
+							"id": "3ap-w-history",
+							"word": "History, Civics & Islamic Ed.",
+							"phonetic": "/ˈhɪstri/",
+							"arabicHint": "التاريخ والجغرافيا، التربية المدنية والإسلامية",
+							"frenchHint": "Histoire, Civisme",
+							"exampleSentence": "We learn history, geography, civics and Islamic education.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🌍"
+						},
+						{
 							"id": "3ap-w-sunday",
-							"word": "Sunday",
+							"word": "Sunday – Wednesday",
 							"phonetic": "/ˈsʌndeɪ/",
-							"arabicHint": "الأحد",
-							"frenchHint": "Dimanche",
-							"exampleSentence": "School starts on Sunday.",
+							"arabicHint": "الأحد، الاثنين، الثلاثاء، الأربعاء",
+							"frenchHint": "Dimanche à Mercredi",
+							"exampleSentence": "Sunday, Monday, Tuesday, Wednesday!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "📅"
 						},
 						{
 							"id": "3ap-w-monday",
-							"word": "Monday",
-							"phonetic": "/ˈmʌndeɪ/",
-							"arabicHint": "الاثنين",
-							"frenchHint": "Lundi",
-							"exampleSentence": "I have English on Monday.",
+							"word": "Thursday – Saturday",
+							"phonetic": "/ˈθɜːzdeɪ/",
+							"arabicHint": "الخميس، الجمعة، السبت",
+							"frenchHint": "Jeudi à Samedi",
+							"exampleSentence": "Thursday, Friday and Saturday!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🗓️"
 						},
 						{
 							"id": "3ap-w-under",
-							"word": "Under",
+							"word": "Under (Cup & Rug)",
 							"phonetic": "/ˈʌndə/",
-							"arabicHint": "تحت",
+							"arabicHint": "تحت (فنجان تحت السجادة)",
 							"frenchHint": "Sous",
-							"exampleSentence": "The ball is under the desk.",
+							"exampleSentence": "A cup under the rug!",
 							"partOfSpeech": "expression",
 							"visualEmoji": "⬇️"
 						}
 					],
-					"grammarFocus": ["When do you have (Maths)?", "I have (English) on (Monday)."],
-					"communicativeFunctions": ["Talking about school subjects and days of the week"],
+					"grammarFocus": [
+						"When do you have (English)?",
+						"I have (English) on (Monday).",
+						"Preposition 'on' + day"
+					],
+					"communicativeFunctions": [
+						"Saying all 7 days of the week",
+						"Reading a school timetable",
+						"Naming school books & subjects"
+					],
 					"phonicsFocus": {
-						"targetSounds": ["/ʌ/ spelt 'u'"],
+						"targetSounds": ["/ʌ/ spelt 'u' (Book p. 27)"],
 						"examples": [
-							"under",
-							"number",
-							"mum",
-							"Sunday"
+							"cup",
+							"rug",
+							"duck",
+							"bus",
+							"jug",
+							"truck",
+							"tub",
+							"under"
 						],
-						"note": "Short /ʌ/ sound spelt 'u'."
+						"note": "Text rhyme: 'A cup under the rug.' Listen to the short /ʌ/ sound in each word!"
 					},
 					"handwritingNote": "Stroke Family 2 uppercase: B, H, K, M. Days of the week always start with a capital letter.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 2 · Uppercase (B, H, K, M)",
+						"strokeFamilyNameAr": "عائلة الخط 2 · الحروف الكبيرة (B, H, K, M)",
+						"letters": [
+							"B",
+							"H",
+							"K",
+							"M"
+						],
+						"sampleWords": [
+							"Monday",
+							"History",
+							"Book",
+							"Kite"
+						],
+						"guideNote": "Remember: Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday start with capitals!"
+					},
 					"listeningScript": {
-						"title": "My Weekly Timetable",
+						"title": "Days Rhyme & Weekly Timetable (Book pp. 23–25)",
 						"lines": [
 							{
-								"speaker": "Teacher",
-								"text": "When do you have English, Yasmine?"
-							},
-							{
-								"speaker": "Yasmine",
-								"text": "I have English on Monday and Wednesday."
+								"speaker": "Chant",
+								"text": "Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday!"
 							},
 							{
 								"speaker": "Teacher",
-								"text": "And when do you have Maths?"
+								"text": "When do you have English and Arts?"
 							},
 							{
-								"speaker": "Yasmine",
-								"text": "I have Maths on Sunday and Tuesday."
+								"speaker": "Pupil",
+								"text": "I have English on Monday and Arts on Thursday!"
+							},
+							{
+								"speaker": "Phonics",
+								"text": "A cup under the rug! Duck, bus, jug, truck and tub!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "My School Week",
-						"text": "On Sunday, I have Arabic and Maths. On Monday, I have English. I love my school!",
-						"wordCount": 16
+						"title": "My Weekly Timetable",
+						"text": "On Sunday, I have Arabic, Maths and Islamic education. On Monday, I have English and physical education. On Thursday, I have arts!",
+						"wordCount": 23
 					},
+					"learningSituations": [{
+						"id": "3ap-s2-2-sit",
+						"type": "integration",
+						"titleEn": "My Class Timetable",
+						"titleAr": "جدولي الأسبوعي",
+						"objectiveEn": "Ask and answer 'When do you have...?' using school subjects and days.",
+						"promptEn": "Look at your schedule and say two subjects and their days!"
+					}],
 					"comprehensionQuestions": [{
 						"id": "3ap-s2-2-q1",
 						"skill": "specific_detail",
 						"promptEn": "When does the pupil have English?",
-						"promptAr": "متى يدرس التلميذ الإنجليزية؟",
+						"promptAr": "متى يدرس التلميذ اللغة الإنجليزية؟",
 						"options": [
 							"On Monday",
 							"On Friday",
@@ -12132,61 +12761,81 @@ var CURRICULUM_BY_LEVEL = {
 						"correctIndex": 0,
 						"explanationEn": "The text says: 'On Monday, I have English.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s2-2-p1",
-						"kind": "gap_fill",
-						"promptEn": "I have Maths ___ Sunday.",
-						"promptAr": "نستعمل حرف الجر المناسب قبل أيام الأسبوع:",
-						"options": [
-							"on",
-							"in",
-							"under"
-						],
-						"correctAnswer": "on"
-					}, {
-						"id": "3ap-s2-2-p2",
-						"kind": "meaning",
-						"promptEn": "Which word has the /ʌ/ sound like 'under'?",
-						"promptAr": "اختر الكلمة التي تحوي نفس صوت الحرف u في كلمة under:",
-						"options": [
-							"number",
-							"pen",
-							"book"
-						],
-						"correctAnswer": "number"
-					}],
-					"tasks": ["Sing the days of the week", "Write uppercase B, H, K, M"],
-					"formativeAssessment": "Pause 1 review: ask and answer 'When do you have English?'."
+					"practiceItems": [
+						{
+							"id": "3ap-s2-2-p1",
+							"kind": "intruder",
+							"promptEn": "Find the intruder (Book p. 26): English · Arabic · Maths · Chair",
+							"promptAr": "استخرج الكلمة الدخيلة (ص 26): مادة ليست من المواد الدراسية:",
+							"options": [
+								"Chair",
+								"English",
+								"Arabic",
+								"Maths"
+							],
+							"correctAnswer": "Chair",
+							"explanationAr": "Chair (كرسي) من أدوات القسم وليس مادة دراسية."
+						},
+						{
+							"id": "3ap-s2-2-p2",
+							"kind": "phonics",
+							"promptEn": "Book p. 27 Phonics (/ʌ/): Which word rhymes with 'cup' and 'rug'?",
+							"promptAr": "أي كلمة تحوي نفس الصوت /ʌ/ مثل cup و rug؟",
+							"audioPrompt": "cup, rug, duck",
+							"options": [
+								"duck",
+								"pen",
+								"book"
+							],
+							"correctAnswer": "duck",
+							"explanationEn": "cup, rug, duck, bus, jug, truck and tub all share /ʌ/."
+						},
+						{
+							"id": "3ap-s2-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "I have Maths ___ Sunday.",
+							"promptAr": "نستعمل حرف الجر المناسب قبل أيام الأسبوع:",
+							"audioPrompt": "I have Maths on Sunday.",
+							"options": [
+								"on",
+								"in",
+								"under"
+							],
+							"correctAnswer": "on"
+						}
+					],
+					"tasks": ["Chant all 7 days of the week", "Trace uppercase B, H, K, M"],
+					"formativeAssessment": "Ask and answer 'When do you have English?' and spot /ʌ/ words."
 				}]
 			},
 			{
 				"id": "3ap-seq-3",
 				"number": 3,
-				"titleEn": "Home",
-				"titleAr": "البيت",
-				"titleFr": "La maison",
+				"titleEn": "My Home",
+				"titleAr": "بيتي",
+				"titleFr": "Ma maison",
 				"theme": "Rooms & Locating Places in a House",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-3-sec-1",
-					"titleEn": "Describing a House",
-					"titleAr": "وصف البيت والغرف",
-					"titleFr": "Décrire une maison",
+					"titleEn": "Rooms in a House or Flat",
+					"titleAr": "غرف البيت والشقة",
+					"titleFr": "Pièces de la maison",
 					"focusSkills": [
 						"listening",
 						"speaking",
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 7,
+					"maxNewWords": 8,
 					"vocabulary": [
 						{
 							"id": "3ap-w-home",
-							"word": "Home / House",
-							"phonetic": "/həʊm/",
-							"arabicHint": "بيت / منزل",
-							"frenchHint": "Maison",
-							"exampleSentence": "Welcome to my home!",
+							"word": "House / Flat",
+							"phonetic": "/haʊs/ /flæt/",
+							"arabicHint": "منزل / شقة",
+							"frenchHint": "Maison / Appartement",
+							"exampleSentence": "Do you live in a house or a flat?",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🏡"
 						},
@@ -12196,7 +12845,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈbedruːm/",
 							"arabicHint": "غرفة النوم",
 							"frenchHint": "Chambre",
-							"exampleSentence": "There are two bedrooms in my flat.",
+							"exampleSentence": "There are three bedrooms in my house.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🛏️"
 						},
@@ -12206,7 +12855,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈkɪtʃɪn/",
 							"arabicHint": "مطبخ",
 							"frenchHint": "Cuisine",
-							"exampleSentence": "There is a nice kitchen.",
+							"exampleSentence": "Mum is in the kitchen.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🍳"
 						},
@@ -12226,58 +12875,90 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈdaɪnɪŋ ruːm/",
 							"arabicHint": "غرفة الطعام",
 							"frenchHint": "Salle à manger",
-							"exampleSentence": "We eat in the dining room.",
+							"exampleSentence": "We eat together in the dining room.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🍽️"
 						},
 						{
 							"id": "3ap-w-bathroom",
-							"word": "Bathroom",
-							"phonetic": "/ˈbɑːθruːm/",
-							"arabicHint": "حمّام",
-							"frenchHint": "Salle de bain",
-							"exampleSentence": "There is a bathroom.",
+							"word": "Bathroom & Toilet",
+							"phonetic": "/ˈbɑːθruːm/ /ˈtɔɪlət/",
+							"arabicHint": "حمّام ومرحاض",
+							"frenchHint": "Salle de bain et toilettes",
+							"exampleSentence": "There is a bathroom and a toilet.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🛁"
+						},
+						{
+							"id": "3ap-w-garden",
+							"word": "Garden",
+							"phonetic": "/ˈɡɑːdn/",
+							"arabicHint": "حديقة",
+							"frenchHint": "Jardin",
+							"exampleSentence": "There is one nice garden outside.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🌳"
 						}
 					],
 					"grammarFocus": [
-						"In my house/flat, there is a...",
+						"In my house/flat, there is one...",
 						"There are two bedrooms.",
-						"Is there a...? Yes, there is."
+						"Is there a garden? Yes, there is."
 					],
-					"communicativeFunctions": ["Naming rooms in a house", "Saying what is in a house"],
+					"communicativeFunctions": ["Distinguishing a flat and a house", "Naming all rooms and the garden"],
 					"phonicsFocus": {
 						"targetSounds": ["Consonants n, p, r"],
 						"examples": [
 							"room",
+							"kitchen",
+							"garden",
 							"pen",
-							"name"
+							"bedroom"
 						],
-						"note": "Hear beginning sounds in room and kitchen."
+						"note": "Notice 'room' appears in bedroom, living room, dining room, and bathroom!"
 					},
 					"handwritingNote": "Stroke Family 2 lowercase: n, p, r.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 2 · Lowercase (n, p, r)",
+						"strokeFamilyNameAr": "عائلة الخط 2 · الحروف الصغيرة (n, p, r)",
+						"letters": [
+							"n",
+							"p",
+							"r"
+						],
+						"sampleWords": [
+							"kitchen",
+							"pen",
+							"room",
+							"garden"
+						],
+						"guideNote": "Write 'p' dropping cleanly below the baseline; keep 'n' and 'r' between the middle and base lines."
+					},
 					"listeningScript": {
-						"title": "Inside Omar's Flat",
+						"title": "Our House & Flat (Book pp. 30–32)",
 						"lines": [
 							{
-								"speaker": "Omar",
+								"speaker": "Yassine",
 								"text": "In my flat, there is a living room, a kitchen and a bathroom."
 							},
 							{
-								"speaker": "Friend",
-								"text": "Is there a dining room?"
+								"speaker": "Peter",
+								"text": "Is there a garden?"
 							},
 							{
-								"speaker": "Omar",
-								"text": "Yes, there is. And there are two bedrooms."
+								"speaker": "Yassine",
+								"text": "No, in a flat there is no garden. In a house, there is one garden!"
+							},
+							{
+								"speaker": "Meriem",
+								"text": "There are three bedrooms and one dining room in our house."
 							}
 						]
 					},
 					"readingText": {
-						"title": "Our House",
-						"text": "In my house, there is one kitchen, one living room and one bathroom. There are three bedrooms. I like my bedroom.",
-						"wordCount": 22
+						"title": "Algiers & London Homes",
+						"text": "I live in a house with one kitchen, one living room, one dining room, one bathroom, one toilet and one garden. There are three bedrooms!",
+						"wordCount": 25
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s3-1-q1",
@@ -12290,38 +12971,68 @@ var CURRICULUM_BY_LEVEL = {
 							"Two"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'There are three bedrooms.'"
+						"explanationEn": "The text says: 'There are three bedrooms!'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s3-1-p1",
-						"kind": "gap_fill",
-						"promptEn": "In my house, ___ a kitchen.",
-						"promptAr": "للمفرد نستعمل:",
-						"options": [
-							"there is",
-							"there are",
-							"is it"
-						],
-						"correctAnswer": "there is"
-					}, {
-						"id": "3ap-s3-1-p2",
-						"kind": "gap_fill",
-						"promptEn": "___ two bedrooms in my flat.",
-						"promptAr": "للجمع نستعمل:",
-						"options": [
-							"There are",
-							"There is",
-							"He is"
-						],
-						"correctAnswer": "There are"
-					}],
-					"tasks": ["Point to rooms on a house plan", "Write lowercase n, p, r"],
-					"formativeAssessment": "Say two sentences about your home using 'there is' and 'there are'."
+					"practiceItems": [
+						{
+							"id": "3ap-s3-1-p1",
+							"kind": "spelling_puzzle",
+							"promptEn": "Textbook Code Puzzle (p. 35): If a=1, e=2, f=3, h=4, l=5, o=6, s=7, t=8, u=9 → What is 3-5-1-8?",
+							"promptAr": "لغز الأرقام من الكتاب (ص 35): إذا كان f=3, l=5, a=1, t=8 فما هي الكلمة 3518؟",
+							"options": [
+								"flat",
+								"house",
+								"room"
+							],
+							"correctAnswer": "flat",
+							"explanationEn": "3=f, 5=l, 1=a, 8=t → flat!"
+						},
+						{
+							"id": "3ap-s3-1-p2",
+							"kind": "spelling_puzzle",
+							"promptEn": "Unscramble the room letters (Book p. 34): O - R - D - E - B - M - O",
+							"promptAr": "رتّب الحروف للحصول على اسم غرفة (ص 34):",
+							"audioPrompt": "Bedroom",
+							"options": [
+								"BEDROOM",
+								"KITCHEN",
+								"GARDEN"
+							],
+							"correctAnswer": "BEDROOM",
+							"explanationEn": "B-E-D-R-O-O-M spells BEDROOM."
+						},
+						{
+							"id": "3ap-s3-1-p3",
+							"kind": "gap_fill",
+							"promptEn": "In my house, ___ one garden.",
+							"promptAr": "للمفرد نستعمل:",
+							"options": [
+								"there is",
+								"there are",
+								"is it"
+							],
+							"correctAnswer": "there is"
+						},
+						{
+							"id": "3ap-s3-1-p4",
+							"kind": "gap_fill",
+							"promptEn": "___ two bedrooms in my flat.",
+							"promptAr": "للجمع نستعمل:",
+							"options": [
+								"There are",
+								"There is",
+								"He is"
+							],
+							"correctAnswer": "There are"
+						}
+					],
+					"tasks": ["Point to rooms on the house plan", "Trace lowercase n, p, r"],
+					"formativeAssessment": "Say two sentences about a house or flat using 'there is' and 'there are'."
 				}, {
 					"id": "3ap-seq-3-sec-2",
-					"titleEn": "Locating Rooms in a House",
-					"titleAr": "تحديد مواقع الغرف",
-					"titleFr": "Situer les pièces de la maison",
+					"titleEn": "Where Is Everyone? (/p/ vs /b/)",
+					"titleAr": "أين الجميع؟ (الأصوات p و b)",
+					"titleFr": "Où est chacun ? (/p/ vs /b/)",
 					"focusSkills": [
 						"listening",
 						"speaking",
@@ -12336,7 +13047,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/nekst tuː/",
 							"arabicHint": "بجانب",
 							"frenchHint": "À côté de",
-							"exampleSentence": "The kitchen is next to the dining room.",
+							"exampleSentence": "He is sitting next to his sister.",
 							"partOfSpeech": "expression",
 							"visualEmoji": "➡️"
 						},
@@ -12356,7 +13067,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/weə/",
 							"arabicHint": "أين",
 							"frenchHint": "Où",
-							"exampleSentence": "Where is Ali? He is in the kitchen.",
+							"exampleSentence": "Where is Mum? She is in the kitchen.",
 							"partOfSpeech": "expression",
 							"visualEmoji": "❓"
 						},
@@ -12376,44 +13087,67 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ʃiː/",
 							"arabicHint": "هي",
 							"frenchHint": "Elle",
-							"exampleSentence": "She is in her bedroom.",
+							"exampleSentence": "She is in the kitchen.",
 							"partOfSpeech": "pronoun",
 							"visualEmoji": "👧"
 						}
 					],
-					"grammarFocus": ["Where is Ali? He is in the kitchen.", "Where's the kitchen? It's next to / opposite..."],
-					"communicativeFunctions": ["Asking and telling where a person or room is"],
+					"grammarFocus": ["Where is he/she? He/She is in the...", "Sitting next to / opposite..."],
+					"communicativeFunctions": ["Asking and telling where family members or rooms are"],
 					"phonicsFocus": {
-						"targetSounds": ["/p/ vs /b/"],
-						"examples": ["pen / Ben", "pet / bed"],
-						"note": "Hear the puff of air in /p/ (pen) versus /b/ (Ben)."
+						"targetSounds": ["/p/ vs /b/ (Book p. 36)"],
+						"examples": [
+							"pen / bed",
+							"pie / Bye",
+							"pea / bee",
+							"pear / bear",
+							"push / bush",
+							"pull / bull",
+							"pin / bin"
+						],
+						"note": "Sentence: 'A pen on the bed.' Feel the puff of air on /p/ vs gentle buzz on /b/."
 					},
 					"handwritingNote": "Stroke Family 2 uppercase: N, P, R.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 2 · Uppercase (N, P, R)",
+						"strokeFamilyNameAr": "عائلة الخط 2 · الحروف الكبيرة (N, P, R)",
+						"letters": [
+							"N",
+							"P",
+							"R"
+						],
+						"sampleWords": [
+							"Next",
+							"Peter",
+							"Room"
+						],
+						"guideNote": "Trace N, P, R boldly from top line to baseline."
+					},
 					"listeningScript": {
-						"title": "Where Is Everyone?",
+						"title": "Where Is Mum? (Book p. 33 & p. 36)",
 						"lines": [
 							{
-								"speaker": "Mum",
-								"text": "Where is Ali?"
+								"speaker": "Yassine",
+								"text": "Where is Mum?"
 							},
 							{
-								"speaker": "Sister",
-								"text": "He is in the kitchen."
+								"speaker": "Meriem",
+								"text": "She is in the kitchen."
 							},
 							{
-								"speaker": "Mum",
-								"text": "Where is the dining room?"
+								"speaker": "Dad",
+								"text": "Where is Yassine?"
 							},
 							{
-								"speaker": "Sister",
-								"text": "It is next to the kitchen, opposite the living room."
+								"speaker": "Meriem",
+								"text": "He is sitting next to Lilia, opposite the living room."
 							}
 						]
 					},
 					"readingText": {
-						"title": "Finding Rooms",
-						"text": "Where is the kitchen? It is next to the dining room. Where is the bathroom? It is opposite my bedroom.",
-						"wordCount": 20
+						"title": "Inside Our Home",
+						"text": "Where is the kitchen? It is next to the dining room. Where is the bathroom? It is opposite the bedroom. A pen is on the bed!",
+						"wordCount": 26
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s3-2-q1",
@@ -12422,59 +13156,90 @@ var CURRICULUM_BY_LEVEL = {
 						"promptAr": "أين يقع المطبخ؟",
 						"options": [
 							"Next to the dining room",
-							"Next to the bathroom",
-							"Under the table"
+							"Next to the garden",
+							"Under the bed"
 						],
 						"correctIndex": 0,
 						"explanationEn": "The text says: 'It is next to the dining room.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s3-2-p1",
-						"kind": "gap_fill",
-						"promptEn": "Where is Ali? ___ is in the living room.",
-						"promptAr": "نستعمل الضمير المناسب لعلي:",
-						"options": [
-							"He",
-							"She",
-							"It"
-						],
-						"correctAnswer": "He"
-					}, {
-						"id": "3ap-s3-2-p2",
-						"kind": "meaning",
-						"promptEn": "Which word starts with /p/ like 'pen'?",
-						"promptAr": "أي كلمة تبدأ بالصوت /p/ مثل pen؟",
-						"options": [
-							"parents",
-							"brother",
-							"bag"
-						],
-						"correctAnswer": "parents"
-					}],
-					"tasks": ["Spot /p/ vs /b/ minimal pairs", "Write uppercase N, P, R"],
+					"practiceItems": [
+						{
+							"id": "3ap-s3-2-p1",
+							"kind": "phonics",
+							"promptEn": "Book p. 36 Minimal Pairs (/p/ vs /b/): Listen and pick the word starting with /p/:",
+							"promptAr": "الثنائيات الصوتية (ص 36): أي كلمة تبدأ بالصوت /p/ مثل pen؟",
+							"audioPrompt": "pear, pen, pin",
+							"options": [
+								"pear",
+								"bear",
+								"bin"
+							],
+							"correctAnswer": "pear",
+							"explanationEn": "pear, pen, pie, pea, push, pull, pin all start with /p/."
+						},
+						{
+							"id": "3ap-s3-2-p2",
+							"kind": "phonics",
+							"promptEn": "Listen: 'A pen on the bed.' Which word starts with /b/?",
+							"promptAr": "استمع إلى جملة الكتاب: A pen on the bed. أي كلمة تبدأ بـ /b/؟",
+							"audioPrompt": "A pen on the bed",
+							"options": [
+								"bed",
+								"pen",
+								"push"
+							],
+							"correctAnswer": "bed",
+							"explanationEn": "bed, Bye, bee, bear, bush, bull, bin start with /b/."
+						},
+						{
+							"id": "3ap-s3-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "Where is Yassine? ___ is sitting next to his sister.",
+							"promptAr": "نستعمل الضمير المناسب لياسين:",
+							"options": [
+								"He",
+								"She",
+								"It"
+							],
+							"correctAnswer": "He"
+						},
+						{
+							"id": "3ap-s3-2-p4",
+							"kind": "gap_fill",
+							"promptEn": "The bathroom is ___ the bedroom.",
+							"promptAr": "اختر كلمة الموقع المناسبة (مقابل):",
+							"options": [
+								"opposite",
+								"under",
+								"six"
+							],
+							"correctAnswer": "opposite"
+						}
+					],
+					"tasks": ["Practice /p/ vs /b/ pairs (pie/Bye, pear/bear)", "Trace uppercase N, P, R"],
 					"formativeAssessment": "Ask 'Where is...?' and answer using 'next to' or 'opposite'."
 				}]
 			},
 			{
 				"id": "3ap-seq-4",
 				"number": 4,
-				"titleEn": "Playtime",
+				"titleEn": "My Playtime",
 				"titleAr": "وقت اللعب",
-				"titleFr": "Temps de jeu",
+				"titleFr": "Mon temps de jeu",
 				"theme": "Toys & Favourite Toy",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-4-sec-1",
-					"titleEn": "Toys",
-					"titleAr": "الألعاب",
-					"titleFr": "Les jouets",
+					"titleEn": "My Toys",
+					"titleAr": "ألعابي",
+					"titleFr": "Mes jouets",
 					"focusSkills": [
 						"listening",
 						"speaking",
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 7,
+					"maxNewWords": 8,
 					"vocabulary": [
 						{
 							"id": "3ap-w-ball",
@@ -12482,7 +13247,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/bɔːl/",
 							"arabicHint": "كرة",
 							"frenchHint": "Ballon",
-							"exampleSentence": "I have got a ball.",
+							"exampleSentence": "Look! I have got a yellow ball.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "⚽"
 						},
@@ -12492,7 +13257,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/baɪk/",
 							"arabicHint": "دراجة",
 							"frenchHint": "Vélo",
-							"exampleSentence": "My bike is red.",
+							"exampleSentence": "It is a red bike.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🚲"
 						},
@@ -12502,7 +13267,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/kɑː/",
 							"arabicHint": "سيارة لعبة",
 							"frenchHint": "Voiture",
-							"exampleSentence": "It is a small car.",
+							"exampleSentence": "It is a blue car.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🚗"
 						},
@@ -12512,7 +13277,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/dɒl/",
 							"arabicHint": "دمية",
 							"frenchHint": "Poupée",
-							"exampleSentence": "It is a pretty doll.",
+							"exampleSentence": "Lilia has got a pretty doll.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🪆"
 						},
@@ -12522,7 +13287,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/kaɪt/",
 							"arabicHint": "طائرة ورقية",
 							"frenchHint": "Cerf-volant",
-							"exampleSentence": "I fly my kite in the park.",
+							"exampleSentence": "I fly my green kite!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🪁"
 						},
@@ -12532,7 +13297,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈrəʊbɒt/",
 							"arabicHint": "روبوت",
 							"frenchHint": "Robot",
-							"exampleSentence": "Look at my blue robot!",
+							"exampleSentence": "My favourite toy is a robot!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🤖"
 						},
@@ -12545,89 +13310,142 @@ var CURRICULUM_BY_LEVEL = {
 							"exampleSentence": "I have got a long train.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🚂"
+						},
+						{
+							"id": "3ap-w-computer",
+							"word": "Computer",
+							"phonetic": "/kəmˈpjuːtə/",
+							"arabicHint": "حاسوب",
+							"frenchHint": "Ordinateur",
+							"exampleSentence": "I play games on my computer.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "💻"
 						}
 					],
-					"grammarFocus": ["What's this toy? It is a doll.", "Have you got toys? Yes, I have got a/an..."],
-					"communicativeFunctions": ["Naming toys", "Saying which toys you have got"],
+					"grammarFocus": ["What's this toy? It is a doll.", "Have you got toys? Yes, I have got a..."],
+					"communicativeFunctions": ["Naming 8 toys from Unit 4", "Asking and saying what toys you have got"],
 					"phonicsFocus": {
-						"targetSounds": ["Curved strokes c, a, d, e, g"],
+						"targetSounds": ["Curved Letters c, a, d, e, g"],
 						"examples": [
 							"car",
+							"computer",
 							"doll",
-							"bag"
+							"ball",
+							"bike",
+							"train"
 						],
-						"note": "Recognize initial letters in toy words."
+						"note": "Listen to each toy name and check its first letter."
 					},
 					"handwritingNote": "Stroke Family 3 lowercase: c, a, d, e, g.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 3 · Lowercase (c, a, d, e, g)",
+						"strokeFamilyNameAr": "عائلة الخط 3 · الحروف الصغيرة (c, a, d, e, g)",
+						"letters": [
+							"c",
+							"a",
+							"d",
+							"e",
+							"g"
+						],
+						"sampleWords": [
+							"car",
+							"ball",
+							"doll",
+							"game"
+						],
+						"guideNote": "All five letters begin with the same curved 'c' stroke!"
+					},
 					"listeningScript": {
-						"title": "Toy Box Surprise",
+						"title": "Playtime Dialogue (Book pp. 38–40)",
 						"lines": [
 							{
-								"speaker": "Rami",
-								"text": "Have you got toys, Maya?"
+								"speaker": "Yassine",
+								"text": "Have you got toys, Meriem?"
 							},
 							{
-								"speaker": "Maya",
-								"text": "Yes, I have got a doll, a kite and a yellow ball."
+								"speaker": "Meriem",
+								"text": "Yes! I have got a doll, a computer and a yellow ball."
 							},
 							{
-								"speaker": "Rami",
-								"text": "What is this toy?"
+								"speaker": "Yassine",
+								"text": "What is your favourite toy?"
 							},
 							{
-								"speaker": "Maya",
-								"text": "It is a robot!"
+								"speaker": "Meriem",
+								"text": "My favourite toy is a kite! And yours?"
+							},
+							{
+								"speaker": "Yassine",
+								"text": "My favourite toy is a robot!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "My Toy Box",
-						"text": "I have got many toys. I have got a ball, a bike, a car and a train. Toys are fun!",
-						"wordCount": 20
+						"title": "In the Playroom",
+						"text": "I have got many toys: a computer, a doll, a robot, a car, a ball, a bike, a train and a kite. Playtime is fun!",
+						"wordCount": 25
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s4-1-q1",
 						"skill": "main_idea",
-						"promptEn": "What is this short text about?",
-						"promptAr": "عمّ يتحدث هذا النص القصير؟",
+						"promptEn": "What is Yassine's favourite toy?",
+						"promptAr": "ما هي لعبة ياسين المفضلة؟",
 						"options": [
-							"Toys",
-							"School subjects",
-							"Rooms in a house"
+							"A robot",
+							"A doll",
+							"A computer"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text names toys: ball, bike, car, and train."
+						"explanationEn": "Yassine says: 'My favourite toy is a robot!'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s4-1-p1",
-						"kind": "gap_fill",
-						"promptEn": "Have you got toys? Yes, ___ have got a kite.",
-						"promptAr": "أكمل الإجابة:",
-						"options": [
-							"I",
-							"It",
-							"She"
-						],
-						"correctAnswer": "I"
-					}, {
-						"id": "3ap-s4-1-p2",
-						"kind": "word_order",
-						"promptEn": "Order: is / a / It / robot.",
-						"promptAr": "رتّب الكلمات:",
-						"options": [
-							"It is a robot.",
-							"A robot is It.",
-							"Is it robot a."
-						],
-						"correctAnswer": "It is a robot."
-					}],
-					"tasks": ["Ask 'What is this toy?'", "Write lowercase c, a, d, e, g"],
-					"formativeAssessment": "Name 4 toys and say 'I have got a...'."
+					"practiceItems": [
+						{
+							"id": "3ap-s4-1-p1",
+							"kind": "gap_fill",
+							"promptEn": "What's your favourite toy? My favourite ___ is a robot.",
+							"promptAr": "أكمل الجملة من الكتاب (ص 40):",
+							"audioPrompt": "My favourite toy is a robot.",
+							"options": [
+								"toy",
+								"room",
+								"day"
+							],
+							"correctAnswer": "toy"
+						},
+						{
+							"id": "3ap-s4-1-p2",
+							"kind": "intruder",
+							"promptEn": "Find the intruder: computer · doll · kite · kitchen",
+							"promptAr": "استخرج الكلمة الدخيلة التي ليست لعبة:",
+							"options": [
+								"kitchen",
+								"computer",
+								"doll",
+								"kite"
+							],
+							"correctAnswer": "kitchen",
+							"explanationAr": "kitchen (مطبخ) غرفة في البيت وليس لعبة."
+						},
+						{
+							"id": "3ap-s4-1-p3",
+							"kind": "word_order",
+							"promptEn": "Order: is / a / It / robot.",
+							"promptAr": "رتّب الكلمات:",
+							"options": [
+								"It is a robot.",
+								"A robot is It.",
+								"Is it robot a."
+							],
+							"correctAnswer": "It is a robot."
+						}
+					],
+					"tasks": ["Point to all 8 toys", "Trace lowercase c, a, d, e, g"],
+					"formativeAssessment": "Ask 'What is this toy?' and say 'I have got a...'."
 				}, {
 					"id": "3ap-seq-4-sec-2",
-					"titleEn": "Favourite Toy",
-					"titleAr": "لعبتي المفضلة",
-					"titleFr": "Mon jouet préféré",
+					"titleEn": "Favourite Toy & Colour Check",
+					"titleAr": "لعبتي المفضلة والألوان",
+					"titleFr": "Jouet préféré et couleurs",
 					"focusSkills": [
 						"listening",
 						"speaking",
@@ -12642,19 +13460,9 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈfeɪvərɪt/",
 							"arabicHint": "المفضل",
 							"frenchHint": "Préféré",
-							"exampleSentence": "My favourite toy is my bike.",
+							"exampleSentence": "My favourite colour is blue.",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "⭐"
-						},
-						{
-							"id": "3ap-w-computer",
-							"word": "Computer",
-							"phonetic": "/kəmˈpjuːtə/",
-							"arabicHint": "حاسوب",
-							"frenchHint": "Ordinateur",
-							"exampleSentence": "I play learning games on my computer.",
-							"partOfSpeech": "noun",
-							"visualEmoji": "💻"
 						},
 						{
 							"id": "3ap-w-black",
@@ -12662,7 +13470,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/blæk/",
 							"arabicHint": "أسود",
 							"frenchHint": "Noir",
-							"exampleSentence": "Its colour is black.",
+							"exampleSentence": "A black cat in a black bag!",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "⬛"
 						},
@@ -12672,7 +13480,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/waɪt/",
 							"arabicHint": "أبيض",
 							"frenchHint": "Blanc",
-							"exampleSentence": "My kite is white and blue.",
+							"exampleSentence": "No, it is not a white ball. It is yellow!",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "⬜"
 						},
@@ -12682,101 +13490,156 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈjeləʊ/",
 							"arabicHint": "أصفر",
 							"frenchHint": "Jaune",
-							"exampleSentence": "The ball is yellow.",
+							"exampleSentence": "My favourite toy is a yellow ball.",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "🟡"
+						},
+						{
+							"id": "3ap-w-cat-bag",
+							"word": "Cat & Hat",
+							"phonetic": "/kæt/ /hæt/",
+							"arabicHint": "قط وقبعة",
+							"frenchHint": "Chat et chapeau",
+							"exampleSentence": "A black cat in a black bag.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🎩"
 						}
 					],
-					"grammarFocus": ["What's your favourite toy? My favourite toy's...", "What's its colour? Its colour's..."],
-					"communicativeFunctions": ["Asking and talking about favourite toys and colors"],
+					"grammarFocus": ["Is it a black car? No, it's a blue car.", "What's your favourite colour?"],
+					"communicativeFunctions": ["Correcting toy colour mistakes", "Saying your favourite toy and colour"],
 					"phonicsFocus": {
-						"targetSounds": ["/æ/ spelt 'a'"],
+						"targetSounds": ["/æ/ spelt 'a' (Book p. 43)"],
 						"examples": [
 							"black",
+							"cat",
 							"bag",
+							"hat",
+							"bat",
 							"dad",
-							"hat"
+							"apple",
+							"rat"
 						],
-						"note": "Short /æ/ sound spelt 'a'."
+						"note": "Rhyme: 'A black cat in a black bag.' Listen to the short /æ/ sound!"
 					},
 					"handwritingNote": "Stroke Family 3 uppercase: C, A, D, E, G.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 3 · Uppercase (C, A, D, E, G)",
+						"strokeFamilyNameAr": "عائلة الخط 3 · الحروف الكبيرة (C, A, D, E, G)",
+						"letters": [
+							"C",
+							"A",
+							"D",
+							"E",
+							"G"
+						],
+						"sampleWords": [
+							"Car",
+							"Apple",
+							"Doll",
+							"Green"
+						],
+						"guideNote": "Trace C, A, D, E, G cleanly between top and baseline."
+					},
 					"listeningScript": {
-						"title": "Favourite Colour",
+						"title": "Guess the Toy Colour (Book pp. 41–43)",
 						"lines": [
 							{
-								"speaker": "Lina",
-								"text": "What is your favourite toy?"
+								"speaker": "Lilia",
+								"text": "Is it a black car?"
 							},
 							{
-								"speaker": "Anes",
-								"text": "My favourite toy is my car."
+								"speaker": "Yassine",
+								"text": "No, it is a blue car! And it is a yellow ball."
 							},
 							{
-								"speaker": "Lina",
-								"text": "What is its colour?"
+								"speaker": "Lilia",
+								"text": "Is it a blue bike?"
 							},
 							{
-								"speaker": "Anes",
-								"text": "Its colour is black and red!"
+								"speaker": "Yassine",
+								"text": "No, it is a red bike and a green kite!"
+							},
+							{
+								"speaker": "Phonics",
+								"text": "A black cat in a black bag! Hat, bat, dad, apple and rat!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "Anes and His Bike",
-						"text": "Hello! I am Anes. My favourite toy is my bike. Its colour is black and yellow. I ride it on Saturday.",
-						"wordCount": 21
+						"title": "My Coloured Toys",
+						"text": "Look at my toys: a blue car, a yellow ball, a red bike and a green kite! My favourite colour is red.",
+						"wordCount": 22
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s4-2-q1",
 						"skill": "specific_detail",
-						"promptEn": "What is Anes's favourite toy?",
-						"promptAr": "ما هي لعبة أنس المفضلة؟",
+						"promptEn": "What colour is the car in the story?",
+						"promptAr": "ما لون السيارة الصحيح في الدرس؟",
 						"options": [
-							"His bike",
-							"His doll",
-							"His train"
+							"Blue car",
+							"Black car",
+							"White car"
 						],
 						"correctIndex": 0,
-						"explanationEn": "Anes says: 'My favourite toy is my bike.'"
+						"explanationEn": "Yassine corrects it: 'No, it is a blue car!'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s4-2-p1",
-						"kind": "meaning",
-						"promptEn": "Which word has the /æ/ sound like 'bag'?",
-						"promptAr": "أي كلمة تحوي نفس صوت الحرف a في كلمة bag؟",
-						"options": [
-							"black",
-							"kite",
-							"blue"
-						],
-						"correctAnswer": "black"
-					}, {
-						"id": "3ap-s4-2-p2",
-						"kind": "gap_fill",
-						"promptEn": "What's its colour? ___ colour is yellow.",
-						"promptAr": "أكمل الجملة:",
-						"options": [
-							"Its",
-							"His",
-							"Her"
-						],
-						"correctAnswer": "Its"
-					}],
-					"tasks": ["Play Pictionary with toys & colors", "Write uppercase C, A, D, E, G"],
-					"formativeAssessment": "Pause 2 review: tell a friend your favourite toy and its color."
+					"practiceItems": [
+						{
+							"id": "3ap-s4-2-p1",
+							"kind": "true_false",
+							"promptEn": "Textbook Colour Check (p. 42): 'The kite is red.' → Fix it!",
+							"promptAr": "صح أم خطأ (ص 42 من الكتاب): «الطائرة الورقية حمراء». اختر التصحيح الصحيح:",
+							"audioPrompt": "No, it is a green kite.",
+							"options": [
+								"False — It's a green kite.",
+								"True — It's a red kite.",
+								"False — It's a black ball."
+							],
+							"correctAnswer": "False — It's a green kite.",
+							"explanationEn": "In Unit 4, it's a blue car, yellow ball, red bike, and green kite."
+						},
+						{
+							"id": "3ap-s4-2-p2",
+							"kind": "phonics",
+							"promptEn": "Book p. 43 Phonics (/æ/): 'A black cat in a black bag.' Which word ALSO has /æ/?",
+							"promptAr": "أصوات الكتاب (ص 43): أي كلمة تحوي نفس صوت /æ/ في black و cat و bag؟",
+							"audioPrompt": "black cat, bag, hat",
+							"options": [
+								"hat",
+								"kite",
+								"blue"
+							],
+							"correctAnswer": "hat",
+							"explanationEn": "black, cat, bag, hat, bat, dad, apple, rat all share /æ/."
+						},
+						{
+							"id": "3ap-s4-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "What's its colour? ___ colour is yellow.",
+							"promptAr": "أكمل الجملة:",
+							"options": [
+								"Its",
+								"His",
+								"Her"
+							],
+							"correctAnswer": "Its"
+						}
+					],
+					"tasks": ["Correct toy colours (No, it's a...)", "Trace uppercase C, A, D, E, G"],
+					"formativeAssessment": "Tell a friend your favourite toy, its colour, and read 'A black cat in a black bag'."
 				}]
 			},
 			{
 				"id": "3ap-seq-5",
 				"number": 5,
-				"titleEn": "Pets",
-				"titleAr": "الحيوانات الأليفة",
-				"titleFr": "Les animaux domestiques",
+				"titleEn": "My Pets",
+				"titleAr": "حيواناتي الأليفة",
+				"titleFr": "Mes animaux domestiques",
 				"theme": "Pets & Body Parts",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-5-sec-1",
-					"titleEn": "Pets",
+					"titleEn": "My Pets",
 					"titleAr": "حيواناتي الأليفة",
 					"titleFr": "Mes animaux",
 					"focusSkills": [
@@ -12803,7 +13666,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/kæt/",
 							"arabicHint": "قط",
 							"frenchHint": "Chat",
-							"exampleSentence": "It is a white cat.",
+							"exampleSentence": "The cat has got a long tail.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐱"
 						},
@@ -12813,7 +13676,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/dɒɡ/",
 							"arabicHint": "كلب",
 							"frenchHint": "Chien",
-							"exampleSentence": "Its name is Rex. It is a dog.",
+							"exampleSentence": "My dog has got brown hair.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐶"
 						},
@@ -12823,7 +13686,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/kəˈneəri/",
 							"arabicHint": "عصفور الكناري",
 							"frenchHint": "Canari",
-							"exampleSentence": "My canary is yellow.",
+							"exampleSentence": "No, he hasn't. He has got a canary.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐦"
 						},
@@ -12833,19 +13696,19 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/tʃɪk/",
 							"arabicHint": "كتكوت",
 							"frenchHint": "Poussin",
-							"exampleSentence": "Look at the little chick!",
+							"exampleSentence": "Look at the small yellow chick!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐥"
 						},
 						{
-							"id": "3ap-w-lamb",
-							"word": "Lamb",
-							"phonetic": "/læm/",
-							"arabicHint": "خروف صغير",
-							"frenchHint": "Agneau",
-							"exampleSentence": "The lamb is white.",
+							"id": "3ap-w-rabbit",
+							"word": "Rabbit & Lamb",
+							"phonetic": "/ˈræbɪt/ /læm/",
+							"arabicHint": "أرنب وخروف صغير",
+							"frenchHint": "Lapin et agneau",
+							"exampleSentence": "A rabbit has got a short tail.",
 							"partOfSpeech": "noun",
-							"visualEmoji": "🐑"
+							"visualEmoji": "🐇"
 						},
 						{
 							"id": "3ap-w-goldfish",
@@ -12853,96 +13716,130 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/ˈɡəʊldfɪʃ/",
 							"arabicHint": "سمكة ذهبية",
 							"frenchHint": "Poisson rouge",
-							"exampleSentence": "I have got a goldfish.",
+							"exampleSentence": "A goldfish is small.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐠"
 						}
 					],
-					"grammarFocus": [
-						"Have you got a pet? Yes, I have.",
-						"What is it? It's a cat.",
-						"What is its name?"
-					],
-					"communicativeFunctions": ["Asking about and naming pets"],
+					"grammarFocus": ["Have you got a pet? Yes, I have. / No, I haven't.", "Has he got a dog? No, he hasn't. He's got a canary."],
+					"communicativeFunctions": ["Naming 7 pets", "Asking and answering about pets (have got / has got)"],
 					"phonicsFocus": {
-						"targetSounds": ["Oval letters o, q, f, s"],
+						"targetSounds": ["Oval Letters o, q, f, s"],
 						"examples": [
 							"dog",
 							"fish",
-							"six"
+							"goldfish",
+							"rabbit",
+							"canary",
+							"chick",
+							"lamb"
 						],
-						"note": "Blend CVC pet words: c-a-t, d-o-g."
+						"note": "Tap each animal to hear its English name."
 					},
 					"handwritingNote": "Stroke Family 3 lowercase: o, q, f, s.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 3 · Lowercase (o, q, f, s)",
+						"strokeFamilyNameAr": "عائلة الخط 3 · الحروف الصغيرة (o, q, f, s)",
+						"letters": [
+							"o",
+							"q",
+							"f",
+							"s"
+						],
+						"sampleWords": [
+							"dog",
+							"fish",
+							"short",
+							"quiet"
+						],
+						"guideNote": "Trace oval shapes cleanly; 'q' drops below the line and 'f' stretches up high."
+					},
 					"listeningScript": {
-						"title": "Have You Got a Pet?",
+						"title": "Have You Got a Pet? (Book pp. 45–47)",
 						"lines": [
 							{
-								"speaker": "Salma",
-								"text": "Have you got a pet, Adam?"
+								"speaker": "Meriem",
+								"text": "Have you got a pet, Bakir?"
 							},
 							{
-								"speaker": "Adam",
-								"text": "Yes, I have. It is a cat."
+								"speaker": "Bakir",
+								"text": "Yes, I have got a rabbit and a goldfish."
 							},
 							{
-								"speaker": "Salma",
-								"text": "What is its name?"
+								"speaker": "Meriem",
+								"text": "Has Yassine got a dog?"
 							},
 							{
-								"speaker": "Adam",
-								"text": "Its name is Mimi!"
+								"speaker": "Bakir",
+								"text": "No, he hasn't. He has got a yellow canary!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "Mimi the Cat",
-						"text": "I have got a pet. It is a cat. Its name is Mimi. Mimi is white and friendly.",
-						"wordCount": 18
+						"title": "Pets at Home",
+						"text": "I have got a rabbit. It is white. My brother has got a canary. It is yellow. My friend has got a little goldfish!",
+						"wordCount": 24
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s5-1-q1",
 						"skill": "specific_detail",
-						"promptEn": "What is the cat's name?",
-						"promptAr": "ما اسم القطة؟",
+						"promptEn": "Has Yassine got a dog? (Book dialogue)",
+						"promptAr": "هل يملك ياسين كلباً حسب الحوار؟",
 						"options": [
-							"Mimi",
-							"Rex",
-							"Bibo"
+							"No, he hasn't. He's got a canary.",
+							"Yes, he has got a dog.",
+							"No, he's got a lamb."
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'Its name is Mimi.'"
+						"explanationEn": "Bakir answers: 'No, he hasn't. He has got a yellow canary!'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s5-1-p1",
-						"kind": "gap_fill",
-						"promptEn": "Have you got a pet? Yes, I ___.",
-						"promptAr": "أكمل الإجابة القصيرة:",
-						"options": [
-							"have",
-							"am",
-							"is"
-						],
-						"correctAnswer": "have"
-					}, {
-						"id": "3ap-s5-1-p2",
-						"kind": "word_order",
-						"promptEn": "Order: is / name / Its / Mimi.",
-						"promptAr": "رتّب الكلمات:",
-						"options": [
-							"Its name is Mimi.",
-							"Name is Its Mimi.",
-							"Mimi is name Its."
-						],
-						"correctAnswer": "Its name is Mimi."
-					}],
-					"tasks": ["Read CVC words: cat, dog", "Write lowercase o, q, f, s"],
-					"formativeAssessment": "Ask a friend 'Have you got a pet?' and answer."
+					"practiceItems": [
+						{
+							"id": "3ap-s5-1-p1",
+							"kind": "gap_fill",
+							"promptEn": "Have you got a pet? Yes, I ___.",
+							"promptAr": "أكمل الإجابة القصيرة:",
+							"options": [
+								"have",
+								"am",
+								"is"
+							],
+							"correctAnswer": "have"
+						},
+						{
+							"id": "3ap-s5-1-p2",
+							"kind": "intruder",
+							"promptEn": "Find the intruder: canary · rabbit · goldfish · eraser",
+							"promptAr": "استخرج الكلمة الدخيلة التي ليست حيواناً أليفاً:",
+							"options": [
+								"eraser",
+								"canary",
+								"rabbit",
+								"goldfish"
+							],
+							"correctAnswer": "eraser",
+							"explanationAr": "eraser (ممحاة) أداة مدرسية وليست حيواناً أليفاً."
+						},
+						{
+							"id": "3ap-s5-1-p3",
+							"kind": "word_order",
+							"promptEn": "Order: got / canary / He / has / a.",
+							"promptAr": "رتّب الكلمات لتكوين جملة صحيحة:",
+							"options": [
+								"He has got a canary.",
+								"Canary has he a got.",
+								"Got has a canary he."
+							],
+							"correctAnswer": "He has got a canary."
+						}
+					],
+					"tasks": ["Match 7 pets with their pictures", "Trace lowercase o, q, f, s"],
+					"formativeAssessment": "Ask 'Have you got a pet?' and answer truthfully."
 				}, {
 					"id": "3ap-seq-5-sec-2",
-					"titleEn": "Pet's Body Parts",
-					"titleAr": "أجزاء جسم الحيوان الأليف",
-					"titleFr": "Parties du corps de l'animal",
+					"titleEn": "Pet's Body Parts & /ɒ/",
+					"titleAr": "أجزاء جسم الحيوان والصوت /ɒ/",
+					"titleFr": "Corps de l'animal et son /ɒ/",
 					"focusSkills": [
 						"listening",
 						"speaking",
@@ -12957,7 +13854,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/teɪl/",
 							"arabicHint": "ذيل",
 							"frenchHint": "Queue",
-							"exampleSentence": "The cat has got a long tail.",
+							"exampleSentence": "A cat has got a long tail, and a rabbit has got a short tail.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐈"
 						},
@@ -12973,11 +13870,11 @@ var CURRICULUM_BY_LEVEL = {
 						},
 						{
 							"id": "3ap-w-bill",
-							"word": "Bill / Beak",
+							"word": "Bill",
 							"phonetic": "/bɪl/",
 							"arabicHint": "منقار",
 							"frenchHint": "Bec",
-							"exampleSentence": "The chick has got a small bill.",
+							"exampleSentence": "A canary has got a short bill.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐤"
 						},
@@ -12997,7 +13894,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/heə/",
 							"arabicHint": "شعر / وبر",
 							"frenchHint": "Poil",
-							"exampleSentence": "My dog has got brown hair.",
+							"exampleSentence": "My dog has got long brown hair.",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🐕"
 						},
@@ -13007,7 +13904,7 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/bɪɡ/ /smɔːl/",
 							"arabicHint": "كبير / صغير",
 							"frenchHint": "Grand / Petit",
-							"exampleSentence": "It has got small ears.",
+							"exampleSentence": "A goldfish is small.",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "📏"
 						},
@@ -13017,248 +13914,353 @@ var CURRICULUM_BY_LEVEL = {
 							"phonetic": "/lɒŋ/ /ʃɔːt/",
 							"arabicHint": "طويل / قصير",
 							"frenchHint": "Long / Court",
-							"exampleSentence": "It has got a long tail.",
+							"exampleSentence": "Compare: long tail vs short tail!",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "↔️"
 						}
 					],
-					"grammarFocus": ["It has got a tail / feathers / fins."],
-					"communicativeFunctions": ["Describing a pet's body parts and size"],
+					"grammarFocus": [
+						"A cat has got a long tail.",
+						"A canary has got a short bill.",
+						"A goldfish is small."
+					],
+					"communicativeFunctions": ["Describing pets using big/small, long/short + body parts"],
 					"phonicsFocus": {
-						"targetSounds": ["/ɒ/ spelt 'o'"],
+						"targetSounds": ["/ɒ/ spelt 'o' (Book pp. 49–50)"],
 						"examples": [
-							"on",
 							"dog",
 							"doll",
-							"box"
+							"frog",
+							"fox",
+							"box",
+							"pot",
+							"stop",
+							"hot dog",
+							"rock"
 						],
-						"note": "Short /ɒ/ sound spelt 'o'."
+						"note": "Tongue twister: 'A fox pops out of a box. He stops two frogs from eating two hot dogs on top of the rocks.'"
 					},
 					"handwritingNote": "Stroke Family 3 uppercase: O, Q, F, S.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 3 · Uppercase (O, Q, F, S)",
+						"strokeFamilyNameAr": "عائلة الخط 3 · الحروف الكبيرة (O, Q, F, S)",
+						"letters": [
+							"O",
+							"Q",
+							"F",
+							"S"
+						],
+						"sampleWords": [
+							"Fox",
+							"Short",
+							"Orange",
+							"Queen"
+						],
+						"guideNote": "Trace big O, Q, F, S cleanly."
+					},
 					"listeningScript": {
-						"title": "Guess My Pet",
+						"title": "Describe the Pet & Fox Tongue Twister (Book pp. 48–50)",
 						"lines": [
 							{
-								"speaker": "Yanis",
-								"text": "My pet is yellow and small. It has got feathers and a small bill."
+								"speaker": "Meriem",
+								"text": "A canary has got a short bill. A rabbit has got a short tail."
 							},
 							{
-								"speaker": "Lina",
-								"text": "Is it a canary?"
+								"speaker": "Yassine",
+								"text": "A cat has got a long tail, and a goldfish is small!"
 							},
 							{
-								"speaker": "Yanis",
-								"text": "Yes! It is my canary!"
+								"speaker": "Twister",
+								"text": "A fox pops out of a box. He stops two frogs from eating two hot dogs on top of the rocks!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "My Goldfish",
-						"text": "I have got a goldfish. It is small and orange. It has got a big tail and two fins.",
-						"wordCount": 19
+						"title": "Comparing Our Pets",
+						"text": "My canary is small and yellow. It has got feathers and a short bill. My rabbit is white and has got a short tail. My cat has got a long tail!",
+						"wordCount": 30
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s5-2-q1",
 						"skill": "specific_detail",
-						"promptEn": "What has the goldfish got?",
-						"promptAr": "ماذا تملك السمكة الذهبية؟",
+						"promptEn": "What kind of tail has the rabbit got?",
+						"promptAr": "كيف هو ذيل الأرنب في النص؟",
 						"options": [
-							"A big tail and two fins",
-							"Feathers and a bill",
-							"Long hair"
+							"A short tail",
+							"A long tail",
+							"A blue fin"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'It has got a big tail and two fins.'"
+						"explanationEn": "The text says: 'My rabbit is white and has got a short tail.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s5-2-p1",
-						"kind": "gap_fill",
-						"promptEn": "The canary has got yellow ___.",
-						"promptAr": "الكناري يملك:",
-						"options": [
-							"feathers",
-							"fins",
-							"tables"
-						],
-						"correctAnswer": "feathers"
-					}, {
-						"id": "3ap-s5-2-p2",
-						"kind": "meaning",
-						"promptEn": "Which word has the /ɒ/ sound like 'dog'?",
-						"promptAr": "أي كلمة تحوي نفس صوت الحرف o في dog؟",
-						"options": [
-							"on",
-							"cat",
-							"fin"
-						],
-						"correctAnswer": "on"
-					}],
-					"tasks": ["Match pets to body parts", "Write uppercase O, Q, F, S"],
-					"formativeAssessment": "Describe your pet or favourite animal in two short sentences."
+					"practiceItems": [
+						{
+							"id": "3ap-s5-2-p1",
+							"kind": "true_false",
+							"promptEn": "True or False: 'A canary has got a short bill.'",
+							"promptAr": "صح أم خطأ حسب الكتاب: «للعصفور الكناري منقار قصير»:",
+							"audioPrompt": "A canary has got a short bill.",
+							"options": ["True", "False"],
+							"correctAnswer": "True",
+							"explanationEn": "Yes! A canary has got feathers and a short bill."
+						},
+						{
+							"id": "3ap-s5-2-p2",
+							"kind": "phonics",
+							"promptEn": "Book p. 50 Tongue Twister (/ɒ/): Which word rhymes with 'fox' and 'box'?",
+							"promptAr": "أي كلمة فيها نفس الصوت /ɒ/ مثل fox و box؟",
+							"audioPrompt": "A fox pops out of a box",
+							"options": [
+								"frog",
+								"cat",
+								"fin"
+							],
+							"correctAnswer": "frog",
+							"explanationEn": "fox, box, frog, dog, doll, stop, pot, hot dog all have /ɒ/."
+						},
+						{
+							"id": "3ap-s5-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "A cat has got a ___ tail, while a rabbit has got a short tail.",
+							"promptAr": "اختر الصفة المناسبة لذيل القط:",
+							"options": [
+								"long",
+								"bill",
+								"fin"
+							],
+							"correctAnswer": "long"
+						}
+					],
+					"tasks": ["Say the Fox & Box tongue twister", "Trace uppercase O, Q, F, S"],
+					"formativeAssessment": "Describe one pet using big/small, long/short and body parts."
 				}]
 			},
 			{
 				"id": "3ap-seq-6",
 				"number": 6,
-				"titleEn": "Fancy Birthday",
-				"titleAr": "حفلة عيد الميلاد",
-				"titleFr": "Un joyeux anniversaire",
-				"theme": "Birthday Invitation & Celebration",
+				"titleEn": "My Fancy Birthday",
+				"titleAr": "حفلة عيد ميلادي",
+				"titleFr": "Mon joyeux anniversaire",
+				"theme": "Birthday Party, Food & Face Parts",
 				"estimatedMinutes": 20,
 				"sections": [{
 					"id": "3ap-seq-6-sec-1",
-					"titleEn": "Party Invitation",
-					"titleAr": "دعوة عيد الميلاد",
-					"titleFr": "Invitation d'anniversaire",
+					"titleEn": "Party Invitation, Table & Sweets",
+					"titleAr": "دعوة الحفلة ومائدة العيد",
+					"titleFr": "Invitation et goûter d'anniversaire",
 					"focusSkills": [
 						"listening",
 						"speaking",
 						"reading",
 						"writing"
 					],
-					"maxNewWords": 6,
+					"maxNewWords": 8,
 					"vocabulary": [
 						{
 							"id": "3ap-w-birthday",
-							"word": "Birthday",
-							"phonetic": "/ˈbɜːθdeɪ/",
-							"arabicHint": "عيد ميلاد",
-							"frenchHint": "Anniversaire",
-							"exampleSentence": "My birthday is on Saturday.",
-							"partOfSpeech": "noun",
-							"visualEmoji": "🎂"
-						},
-						{
-							"id": "3ap-w-party",
-							"word": "Party",
-							"phonetic": "/ˈpɑːti/",
-							"arabicHint": "حفلة",
-							"frenchHint": "Fête",
-							"exampleSentence": "The party is at two.",
+							"word": "Birthday & Party",
+							"phonetic": "/ˈbɜːθdeɪ/ /ˈpɑːti/",
+							"arabicHint": "عيد الميلاد والحفلة",
+							"frenchHint": "Anniversaire et fête",
+							"exampleSentence": "My birthday is on Saturday. Come to my party!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "🎉"
 						},
 						{
-							"id": "3ap-w-guests",
-							"word": "Guests",
-							"phonetic": "/ɡests/",
-							"arabicHint": "ضيوف",
-							"frenchHint": "Invités",
-							"exampleSentence": "My friends are the guests.",
+							"id": "3ap-w-cake",
+							"word": "Cake & Candle",
+							"phonetic": "/keɪk/ /ˈkændl/",
+							"arabicHint": "كعكة وشمعة",
+							"frenchHint": "Gâteau et bougie",
+							"exampleSentence": "There are eight candles on the birthday cake.",
 							"partOfSpeech": "noun",
-							"visualEmoji": "🥳"
+							"visualEmoji": "🎂"
+						},
+						{
+							"id": "3ap-w-sweets",
+							"word": "Sweet, Biscuit & Ice cream",
+							"phonetic": "/swiːt/ /ˈbɪskɪt/",
+							"arabicHint": "حلوى، بسكويت ومثلّجات",
+							"frenchHint": "Bonbon, biscuit et glace",
+							"exampleSentence": "Have a sweet or a biscuit, please!",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🍬"
+						},
+						{
+							"id": "3ap-w-juice",
+							"word": "Juice, Soda & Apple",
+							"phonetic": "/dʒuːs/ /ˈsəʊdə/",
+							"arabicHint": "عصير، مشروب غازي وتفاحة",
+							"frenchHint": "Jus, soda et pomme",
+							"exampleSentence": "Have a glass of apple juice, please.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🧃"
+						},
+						{
+							"id": "3ap-w-tableware",
+							"word": "Plate, Glass, Spoon, Fork & Knife",
+							"phonetic": "/pleɪt/ /spuːn/",
+							"arabicHint": "صحن، كأس، ملعقة، شوكة وسكين",
+							"frenchHint": "Assiette, verre, cuillère, fourchette",
+							"exampleSentence": "Put a plate, a spoon and a fork on the table.",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🍽️"
 						},
 						{
 							"id": "3ap-w-saturday",
-							"word": "Saturday",
+							"word": "Saturday at three",
 							"phonetic": "/ˈsætədeɪ/",
-							"arabicHint": "السبت",
-							"frenchHint": "Samedi",
-							"exampleSentence": "Come on Saturday at two!",
-							"partOfSpeech": "noun",
-							"visualEmoji": "📅"
+							"arabicHint": "يوم السبت على الساعة الثالثة",
+							"frenchHint": "Samedi à trois heures",
+							"exampleSentence": "What time is the party? It's at three!",
+							"partOfSpeech": "expression",
+							"visualEmoji": "🕒"
 						},
 						{
 							"id": "3ap-w-thankyou",
-							"word": "Thank you",
-							"phonetic": "/θæŋk juː/",
-							"arabicHint": "شكراً لك",
-							"frenchHint": "Merci",
-							"exampleSentence": "Ok, thank you! My pleasure.",
+							"word": "Thanks / My pleasure",
+							"phonetic": "/θæŋks/",
+							"arabicHint": "شكراً / بكل سرور / تفضّل",
+							"frenchHint": "Merci / Avec plaisir",
+							"exampleSentence": "Please, help yourself. — Thanks! My pleasure.",
 							"partOfSpeech": "expression",
 							"visualEmoji": "🙏"
 						}
 					],
 					"grammarFocus": [
-						"My birthday is on (Saturday).",
-						"What time is the party? It's at (two).",
-						"Thank you. / My pleasure."
+						"My birthday is on Saturday.",
+						"What time is the party? It's at three.",
+						"Have a sweet, please. / Thanks. / My pleasure. / Please, help yourself."
 					],
-					"communicativeFunctions": [
-						"Inviting friends",
-						"Asking about the day and time of a party",
-						"Responding politely"
-					],
+					"communicativeFunctions": ["Inviting friends (day & time)", "Offering party treats & replying politely"],
 					"phonicsFocus": {
-						"targetSounds": ["/e/ spelt 'e'"],
+						"targetSounds": ["/e/ spelt 'e' (Book p. 59)"],
 						"examples": [
 							"ten",
+							"red",
 							"pen",
 							"pet",
-							"red"
+							"hen",
+							"bed",
+							"jet",
+							"gem",
+							"net",
+							"tent"
 						],
-						"note": "Short /e/ sound spelt 'e'."
+						"note": "Phrase: 'Ten red pens.' Listen to short /e/ across all 10 words!"
 					},
 					"handwritingNote": "Stroke Family 4 lowercase: v, w, x, y, z.",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 4 · Lowercase (v, w, x, y, z)",
+						"strokeFamilyNameAr": "عائلة الخط 4 · الحروف الصغيرة (v, w, x, y, z)",
+						"letters": [
+							"v",
+							"w",
+							"x",
+							"y",
+							"z"
+						],
+						"sampleWords": [
+							"van",
+							"sweet",
+							"box",
+							"yellow",
+							"zero"
+						],
+						"guideNote": "Use crisp diagonal strokes for v, w, x, y, z!"
+					},
 					"listeningScript": {
-						"title": "Come to My Party!",
+						"title": "Come to My Birthday Party! (Book pp. 52–55)",
 						"lines": [
 							{
-								"speaker": "Ines",
+								"speaker": "Meriem",
 								"text": "Hi! My birthday is on Saturday. Come to my party!"
 							},
 							{
-								"speaker": "Nour",
+								"speaker": "Friend",
 								"text": "What time is the party?"
 							},
 							{
-								"speaker": "Ines",
-								"text": "It is at two."
+								"speaker": "Meriem",
+								"text": "It is at three!"
 							},
 							{
-								"speaker": "Nour",
-								"text": "Ok, thank you! See you on Saturday!"
+								"speaker": "Meriem",
+								"text": "Have a sweet, please. Please, help yourself to cake and juice!"
+							},
+							{
+								"speaker": "Guests",
+								"text": "Thanks! — My pleasure!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "Birthday Card",
-						"text": "Dear friend, my birthday party is on Saturday at two. I am nine! Please come.",
-						"wordCount": 15
+						"title": "On the Birthday Table",
+						"text": "My birthday party is on Saturday at three! On the table there is a cake with candles, plates, glasses, spoons, forks, knives, sweets, biscuits and apple juice.",
+						"wordCount": 28
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s6-1-q1",
 						"skill": "specific_detail",
-						"promptEn": "What time is the birthday party?",
-						"promptAr": "في أي ساعة تبدأ الحفلة؟",
+						"promptEn": "What day and time is Meriem's birthday party?",
+						"promptAr": "في أي يوم وساعة تقام حفلة عيد الميلاد؟",
 						"options": [
-							"At two",
-							"At ten",
-							"At six"
+							"On Saturday at three",
+							"On Monday at six",
+							"On Friday at ten"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The invitation says: 'on Saturday at two'."
+						"explanationEn": "The dialogue says: 'My birthday is on Saturday... It is at three!'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s6-1-p1",
-						"kind": "gap_fill",
-						"promptEn": "What time is the party? It is ___ two.",
-						"promptAr": "نستعمل قبل الساعة:",
-						"options": [
-							"at",
-							"on",
-							"under"
-						],
-						"correctAnswer": "at"
-					}, {
-						"id": "3ap-s6-1-p2",
-						"kind": "meaning",
-						"promptEn": "Which word has the /e/ sound like 'ten'?",
-						"promptAr": "أي كلمة تحوي نفس الصوت /e/ مثل ten؟",
-						"options": [
-							"red",
-							"six",
-							"bag"
-						],
-						"correctAnswer": "red"
-					}],
-					"tasks": ["Read a birthday card", "Write lowercase v, w, x, y, z"],
-					"formativeAssessment": "Invite a friend to your party and tell the day and time."
+					"practiceItems": [
+						{
+							"id": "3ap-s6-1-p1",
+							"kind": "dialogue_order",
+							"promptEn": "Textbook Dialogue Check (p. 55): Your friend says 'Have a sweet, please.' What do you reply?",
+							"promptAr": "ماذا ترد بأدب عندما يقول لك صديقك: Have a sweet, please؟",
+							"audioPrompt": "Have a sweet, please. Thanks!",
+							"options": [
+								"Thanks!",
+								"What time is it?",
+								"Under the chair!"
+							],
+							"correctAnswer": "Thanks!",
+							"explanationEn": "A: Have a sweet, please. → B: Thanks! → A: My pleasure."
+						},
+						{
+							"id": "3ap-s6-1-p2",
+							"kind": "phonics",
+							"promptEn": "Book p. 59 Phonics (/e/): 'Ten red pens.' Which word ALSO has /e/?",
+							"promptAr": "أصوات الكتاب (ص 59): أي كلمة تحوي نفس الصوت /e/ مثل ten و red و pen؟",
+							"audioPrompt": "Ten red pens, tent, net",
+							"options": [
+								"tent",
+								"cat",
+								"cake"
+							],
+							"correctAnswer": "tent",
+							"explanationEn": "ten, red, pen, pet, hen, bed, jet, gem, net, tent all share /e/."
+						},
+						{
+							"id": "3ap-s6-1-p3",
+							"kind": "gap_fill",
+							"promptEn": "What time is the party? It is ___ three.",
+							"promptAr": "نستعمل قبل الساعة:",
+							"options": [
+								"at",
+								"on",
+								"in"
+							],
+							"correctAnswer": "at"
+						}
+					],
+					"tasks": ["Roleplay offering cake, juice & sweets", "Trace lowercase v, w, x, y, z"],
+					"formativeAssessment": "Invite a friend (day + time) and offer a sweet politely."
 				}, {
 					"id": "3ap-seq-6-sec-2",
-					"titleEn": "Party Celebration",
-					"titleAr": "الاحتفال بعيد الميلاد",
-					"titleFr": "Célébration d'anniversaire",
+					"titleEn": "My Face, 'a / an' & /f/ vs /v/",
+					"titleAr": "الوجه، أداة (a / an) والأصوات f و v",
+					"titleFr": "Visage, a/an et /f/ vs /v/",
 					"focusSkills": [
 						"listening",
 						"speaking",
@@ -13268,42 +14270,22 @@ var CURRICULUM_BY_LEVEL = {
 					"maxNewWords": 7,
 					"vocabulary": [
 						{
-							"id": "3ap-w-cake",
-							"word": "Cake & Candles",
-							"phonetic": "/keɪk/",
-							"arabicHint": "كعكة وشموع",
-							"frenchHint": "Gâteau et bougies",
-							"exampleSentence": "There are nine candles on the cake.",
+							"id": "3ap-w-face",
+							"word": "Face",
+							"phonetic": "/feɪs/",
+							"arabicHint": "وجه (a face)",
+							"frenchHint": "Visage",
+							"exampleSentence": "Wash your face and smile!",
 							"partOfSpeech": "noun",
-							"visualEmoji": "🎂"
-						},
-						{
-							"id": "3ap-w-juice",
-							"word": "Juice / Drinks",
-							"phonetic": "/dʒuːs/",
-							"arabicHint": "عصير / مشروبات",
-							"frenchHint": "Jus / Boissons",
-							"exampleSentence": "Have a drink, please.",
-							"partOfSpeech": "noun",
-							"visualEmoji": "🧃"
-						},
-						{
-							"id": "3ap-w-sweets",
-							"word": "Candies / Sweets",
-							"phonetic": "/swiːts/",
-							"arabicHint": "حلويات",
-							"frenchHint": "Bonbons",
-							"exampleSentence": "Please, help yourself to sweets!",
-							"partOfSpeech": "noun",
-							"visualEmoji": "🍬"
+							"visualEmoji": "😊"
 						},
 						{
 							"id": "3ap-w-eyes",
-							"word": "Eyes & Ears",
-							"phonetic": "/aɪz/ /ɪəz/",
-							"arabicHint": "عيون وآذان",
-							"frenchHint": "Yeux et oreilles",
-							"exampleSentence": "Close your eyes and make a wish!",
+							"word": "Eye & Ear",
+							"phonetic": "/aɪ/ /ɪə/",
+							"arabicHint": "عين وأذن (an eye / an ear)",
+							"frenchHint": "Œil et oreille",
+							"exampleSentence": "Touch an eye and an ear!",
 							"partOfSpeech": "noun",
 							"visualEmoji": "👀"
 						},
@@ -13311,68 +14293,105 @@ var CURRICULUM_BY_LEVEL = {
 							"id": "3ap-w-mouth",
 							"word": "Nose & Mouth",
 							"phonetic": "/nəʊz/ /maʊθ/",
-							"arabicHint": "أنف وفم",
+							"arabicHint": "أنف وفم (a nose / a mouth)",
 							"frenchHint": "Nez et bouche",
-							"exampleSentence": "Smile with your mouth and cheeks!",
+							"exampleSentence": "Point to a nose and a mouth.",
 							"partOfSpeech": "noun",
-							"visualEmoji": "😊"
+							"visualEmoji": "👃"
+						},
+						{
+							"id": "3ap-w-cheek-lip",
+							"word": "Cheek & Lip",
+							"phonetic": "/tʃiːk/ /lɪp/",
+							"arabicHint": "خدّ وشفة",
+							"frenchHint": "Joue et lèvre",
+							"exampleSentence": "Rosy cheeks and smiling lips!",
+							"partOfSpeech": "noun",
+							"visualEmoji": "👄"
 						},
 						{
 							"id": "3ap-w-happy",
-							"word": "Happy / Glad",
-							"phonetic": "/ˈhæpi/",
-							"arabicHint": "سعيد / مسرور",
-							"frenchHint": "Heureux / Content",
-							"exampleSentence": "Happy birthday! I am so glad!",
+							"word": "Happy & Sad",
+							"phonetic": "/ˈhæpi/ /sæd/",
+							"arabicHint": "سعيد وحزين",
+							"frenchHint": "Heureux et triste",
+							"exampleSentence": "At the birthday party I am happy, not sad!",
 							"partOfSpeech": "adjective",
 							"visualEmoji": "😄"
+						},
+						{
+							"id": "3ap-w-fan-van",
+							"word": "Fan & Van",
+							"phonetic": "/fæn/ /væn/",
+							"arabicHint": "مروحة وشاحنة صغيرة",
+							"frenchHint": "Ventilateur et camionnette",
+							"exampleSentence": "A fan on a van!",
+							"partOfSpeech": "noun",
+							"visualEmoji": "🚐"
 						}
 					],
-					"grammarFocus": [
-						"Happy birthday!",
-						"Please, help yourself.",
-						"Have a drink, please. Thanks. My pleasure."
-					],
+					"grammarFocus": ["a + consonant: a face, a nose, a mouth, a tree", "an + vowel (a,e,i,o,u): an eye, an ear, an ant, an orange, an umbrella, an iron"],
 					"communicativeFunctions": [
-						"Wishing someone a happy birthday",
-						"Offering food and drinks politely",
-						"Naming parts of the face"
+						"Naming 7 parts of the face",
+						"Using 'a' vs 'an' correctly",
+						"Expressing feelings (happy / sad)"
 					],
 					"phonicsFocus": {
-						"targetSounds": ["/f/ vs /v/"],
+						"targetSounds": ["/f/ vs /v/ (Book p. 60)"],
 						"examples": [
 							"fan / van",
-							"five",
-							"fork"
+							"fast / vest",
+							"fin / vet",
+							"fat / vat",
+							"ferry / very",
+							"fine / vine"
 						],
-						"note": "Gentle air for /f/ (fork), voice buzz for /v/ (van)."
+						"note": "Twister: 'A fan on a van.' · 'A fat vet felt fine under the vine.' · 'A ferry sails very fast on the vast sea.'"
 					},
-					"handwritingNote": "Stroke Family 4 uppercase: V, W, X, Y, Z. You now know all 26 letters!",
+					"handwritingNote": "Stroke Family 4 uppercase: V, W, X, Y, Z. You have mastered all 26 letters!",
+					"handwritingPractice": {
+						"strokeFamilyName": "Stroke Family 4 · Uppercase (V, W, X, Y, Z)",
+						"strokeFamilyNameAr": "عائلة الخط 4 · الحروف الكبيرة (V, W, X, Y, Z)",
+						"letters": [
+							"V",
+							"W",
+							"X",
+							"Y",
+							"Z"
+						],
+						"sampleWords": [
+							"Van",
+							"Vast",
+							"Very",
+							"Zero"
+						],
+						"guideNote": "Congratulations! After V, W, X, Y, Z you know all 26 script letters!"
+					},
 					"listeningScript": {
-						"title": "Happy Birthday Song & Wishes",
+						"title": "Face Rhyme & /f/–/v/ Sound Fun (Book pp. 57–60)",
 						"lines": [
 							{
+								"speaker": "Teacher",
+								"text": "Point to your face: eye, ear, nose, mouth, cheek and lip!"
+							},
+							{
 								"speaker": "Friends",
-								"text": "Happy birthday, Ines! Look at the cake and candles!"
+								"text": "Happy birthday! Are you happy or sad? We are very happy!"
 							},
 							{
-								"speaker": "Ines",
-								"text": "Thank you! I am very happy! Please, help yourself."
+								"speaker": "Phonics",
+								"text": "A fan on a van! A fat vet felt fine under the vine!"
 							},
 							{
-								"speaker": "Mum",
-								"text": "Have a glass of juice, please."
-							},
-							{
-								"speaker": "Guests",
-								"text": "Thanks! My pleasure!"
+								"speaker": "Phonics",
+								"text": "A ferry sails very fast on the vast sea!"
 							}
 						]
 					},
 					"readingText": {
-						"title": "A Joyful Party",
-						"text": "Today is my birthday party. I am happy and excited! There is a big cake with candles, juice and sweets. My friends say Happy Birthday!",
-						"wordCount": 26
+						"title": "Happy Birthday Celebration",
+						"text": "Today is my birthday party! I am happy, not sad. I have an apple, an orange and a sweet. Look! A fan is on a van outside!",
+						"wordCount": 27
 					},
 					"comprehensionQuestions": [{
 						"id": "3ap-s6-2-q1",
@@ -13380,38 +14399,65 @@ var CURRICULUM_BY_LEVEL = {
 						"promptEn": "How does the birthday child feel?",
 						"promptAr": "بماذا يشعر صاحب عيد الميلاد؟",
 						"options": [
-							"Happy and excited",
+							"Happy",
 							"Sad",
-							"Tired"
+							"Angry"
 						],
 						"correctIndex": 0,
-						"explanationEn": "The text says: 'I am happy and excited!'"
+						"explanationEn": "The text says: 'I am happy, not sad.'"
 					}],
-					"practiceItems": [{
-						"id": "3ap-s6-2-p1",
-						"kind": "gap_fill",
-						"promptEn": "Have a drink, please! — ___. My pleasure.",
-						"promptAr": "كيف نرد بأدب على من يقدم لنا عصيراً؟",
-						"options": [
-							"Thanks",
-							"Under",
-							"Two"
-						],
-						"correctAnswer": "Thanks"
-					}, {
-						"id": "3ap-s6-2-p2",
-						"kind": "meaning",
-						"promptEn": "Which word starts with /f/ like 'fork'?",
-						"promptAr": "أي كلمة تبدأ بالصوت /f/ مثل fork؟",
-						"options": [
-							"fan",
-							"van",
-							"cake"
-						],
-						"correctAnswer": "fan"
-					}],
-					"tasks": ["Point to eyes, nose, ears, mouth, lips, cheeks", "Write uppercase V, W, X, Y, Z"],
-					"formativeAssessment": "Pause 3 final check: sing Happy Birthday and offer a drink politely."
+					"practiceItems": [
+						{
+							"id": "3ap-s6-2-p1",
+							"kind": "gap_fill",
+							"promptEn": "Textbook Grammar (p. 58): Choose 'a' or 'an': ___ eye / ___ ear",
+							"promptAr": "قواعد الكتاب (ص 58): ماذا نضع قبل eye و ear؟",
+							"audioPrompt": "an eye, an ear",
+							"options": ["an", "a"],
+							"correctAnswer": "an",
+							"explanationAr": "نستعمل an لأن eye و ear تبدآن بحروف متحركة (e)."
+						},
+						{
+							"id": "3ap-s6-2-p2",
+							"kind": "gap_fill",
+							"promptEn": "Textbook Grammar (p. 58): Choose 'a' or 'an': ___ umbrella / ___ orange / ___ iron",
+							"promptAr": "ماذا نضع قبل umbrella و orange و iron؟",
+							"audioPrompt": "an umbrella, an orange, an iron",
+							"options": ["an", "a"],
+							"correctAnswer": "an",
+							"explanationEn": "All three start with vowel sounds (u, o, i), so we use 'an'!"
+						},
+						{
+							"id": "3ap-s6-2-p3",
+							"kind": "gap_fill",
+							"promptEn": "Choose 'a' or 'an': ___ mouth / ___ nose / ___ tree",
+							"promptAr": "ماذا نضع قبل mouth و nose و tree؟",
+							"audioPrompt": "a mouth, a nose, a tree",
+							"options": ["a", "an"],
+							"correctAnswer": "a",
+							"explanationEn": "m, n, t are consonants, so we use 'a'."
+						},
+						{
+							"id": "3ap-s6-2-p4",
+							"kind": "phonics",
+							"promptEn": "Book p. 60 Sounds (/f/ vs /v/): 'A fat vet felt fine under the vine.' Which word starts with /v/?",
+							"promptAr": "أصوات الكتاب (ص 60): أي كلمة تبدأ بالصوت الاهتزازي /v/؟",
+							"audioPrompt": "A fat vet felt fine under the vine",
+							"options": [
+								"vine",
+								"fat",
+								"fine"
+							],
+							"correctAnswer": "vine",
+							"explanationEn": "van, vest, vet, vat, vine, very, vast all start with /v/."
+						}
+					],
+					"tasks": [
+						"Point to all 7 face parts",
+						"Use a/an with face & textbook words",
+						"Trace uppercase V, W, X, Y, Z"
+					],
+					"formativeAssessment": "Final 3AP check: name face parts, pick a/an, and read 'A fan on a van'!"
 				}]
 			}
 		]
@@ -21975,6 +23021,30 @@ var Eraser = createLucideIcon("eraser", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var EyeOff = createLucideIcon("eye-off", [
+	["path", {
+		d: "M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49",
+		key: "ct8e1f"
+	}],
+	["path", {
+		d: "M14.084 14.158a3 3 0 0 1-4.242-4.242",
+		key: "151rxh"
+	}],
+	["path", {
+		d: "M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143",
+		key: "13bj9a"
+	}],
+	["path", {
+		d: "m2 2 20 20",
+		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Eye = createLucideIcon("eye", [["path", {
 	d: "M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0",
 	key: "1nclc0"
@@ -22686,6 +23756,46 @@ var Send = createLucideIcon("send", [["path", {
 	d: "m21.854 2.147-10.94 10.939",
 	key: "12cjpa"
 }]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Server = createLucideIcon("server", [
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "2",
+		rx: "2",
+		ry: "2",
+		key: "ngkwjq"
+	}],
+	["rect", {
+		width: "20",
+		height: "8",
+		x: "2",
+		y: "14",
+		rx: "2",
+		ry: "2",
+		key: "iecqi9"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "6",
+		y2: "6",
+		key: "16zg32"
+	}],
+	["line", {
+		x1: "6",
+		x2: "6.01",
+		y1: "18",
+		y2: "18",
+		key: "nzw8ys"
+	}]
+]);
 /**
 * @license lucide-react v0.546.0 - ISC
 *
@@ -24229,10 +25339,58 @@ var OfflineOrAiError = class extends Error {
 		this.code = code;
 	}
 };
-var NORMALIZED_API_BASE = "".replace(/\/+$/, "");
+var DEFAULT_API_BASE = "".replace(/\/+$/, "");
+var API_BASE_STORAGE_KEY = "linguakids_api_base_url";
+function normalizeApiBaseUrl(rawUrl) {
+	const trimmed = rawUrl.trim().replace(/\/+$/, "");
+	if (!trimmed) return "";
+	try {
+		const parsed = new URL(trimmed);
+		if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+		return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
+	} catch {
+		return "";
+	}
+}
+function getStoredApiBaseUrl() {
+	if (typeof window === "undefined") return "";
+	try {
+		return normalizeApiBaseUrl(window.localStorage.getItem(API_BASE_STORAGE_KEY) ?? "");
+	} catch {
+		return "";
+	}
+}
+function getEffectiveApiBaseUrl() {
+	return getStoredApiBaseUrl() || DEFAULT_API_BASE;
+}
+function setStoredApiBaseUrl(rawUrl) {
+	const trimmed = rawUrl.trim();
+	if (!trimmed) {
+		if (typeof window !== "undefined") try {
+			window.localStorage.removeItem(API_BASE_STORAGE_KEY);
+		} catch {}
+		return {
+			ok: true,
+			normalized: ""
+		};
+	}
+	const normalized = normalizeApiBaseUrl(trimmed);
+	if (!normalized) return {
+		ok: false,
+		normalized: ""
+	};
+	if (typeof window !== "undefined") try {
+		window.localStorage.setItem(API_BASE_STORAGE_KEY, normalized);
+	} catch {}
+	return {
+		ok: true,
+		normalized
+	};
+}
 function buildApiUrl(route) {
 	const normalizedRoute = route.startsWith("/") ? route : `/${route}`;
-	return NORMALIZED_API_BASE ? `${NORMALIZED_API_BASE}${normalizedRoute}` : normalizedRoute;
+	const base = getEffectiveApiBaseUrl();
+	return base ? `${base}${normalizedRoute}` : normalizedRoute;
 }
 function classifyErrorCode(status, errorField) {
 	if (status === 503 || errorField === "AI_UNAVAILABLE") return "AI_UNAVAILABLE";
@@ -24240,7 +25398,7 @@ function classifyErrorCode(status, errorField) {
 	return "REQUEST_FAILED";
 }
 function isNativeWebViewWithoutApiBase() {
-	if (NORMALIZED_API_BASE || typeof window === "undefined") return false;
+	if (getEffectiveApiBaseUrl() || typeof window === "undefined") return false;
 	const { protocol, hostname, port } = window.location;
 	return protocol === "capacitor:" || protocol === "ionic:" || protocol === "https:" && hostname === "localhost" && !port;
 }
@@ -25197,6 +26355,18 @@ var DRAW_COLOR_PALETTE = [
 		]
 	},
 	{
+		id: "sky",
+		name: "sky blue",
+		nameAr: "سماوي",
+		nameFr: "bleu ciel",
+		hex: "#06b6d4",
+		rgb: [
+			6,
+			182,
+			212
+		]
+	},
+	{
 		id: "brown",
 		name: "brown",
 		nameAr: "بني",
@@ -25221,6 +26391,19 @@ var DRAW_COLOR_PALETTE = [
 		]
 	}
 ];
+function hexToRgbTuple(hex) {
+	const cleaned = hex.replace("#", "").trim();
+	if (/^[0-9a-fA-F]{6}$/.test(cleaned)) return [
+		parseInt(cleaned.slice(0, 2), 16),
+		parseInt(cleaned.slice(2, 4), 16),
+		parseInt(cleaned.slice(4, 6), 16)
+	];
+	return [
+		239,
+		68,
+		68
+	];
+}
 var GUIDED_COLOR_CHALLENGES = [
 	{
 		id: "apple",
@@ -25623,12 +26806,8 @@ function floodFillCanvas(ctx, startX, startY, fillHex) {
 	const x0 = Math.floor(startX);
 	const y0 = Math.floor(startY);
 	if (x0 < 0 || x0 >= width || y0 < 0 || y0 >= height) return false;
-	const targetSwatch = DRAW_COLOR_PALETTE.find((c) => c.hex === fillHex);
-	const [fillR, fillG, fillB] = targetSwatch ? targetSwatch.rgb : [
-		239,
-		68,
-		68
-	];
+	const targetSwatch = DRAW_COLOR_PALETTE.find((c) => c.hex.toLowerCase() === fillHex.toLowerCase());
+	const [fillR, fillG, fillB] = targetSwatch ? targetSwatch.rgb : hexToRgbTuple(fillHex);
 	const imgData = ctx.getImageData(0, 0, width, height);
 	const data = imgData.data;
 	const startIdx = (y0 * width + x0) * 4;
@@ -25696,10 +26875,12 @@ function checkTargetColorPresence(ctx, targetColorId) {
 	};
 }
 // src/components/draw/DrawCanvasBoard.tsx
-var BRUSH_SIZES = [
-	5,
-	10,
-	18
+var BRUSH_SIZE_PRESETS = [
+	3,
+	7,
+	12,
+	20,
+	30
 ];
 var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ uiLanguage, mode, guidedChallengeId = "apple", scenePromptId = "classroom", isFullscreen = true, onToggleFullscreen, extraTopControls, onSpeak, onPlayTap, onStrokeStart, onStrokeEnd, onCanvasCleared, t }, ref) {
 	const stageRef = (0, import_react.useRef)(null);
@@ -25713,9 +26894,8 @@ var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ ui
 	const hasDrawnRef = (0, import_react.useRef)(false);
 	const [tool, setTool] = (0, import_react.useState)(mode === "guided_color" ? "fill" : "brush");
 	const [selectedHex, setSelectedHex] = (0, import_react.useState)(DRAW_COLOR_PALETTE[0].hex);
-	const [brushSizeIdx, setBrushSizeIdx] = (0, import_react.useState)(1);
+	const [brushSize, setBrushSize] = (0, import_react.useState)(8);
 	const [canUndo, setCanUndo] = (0, import_react.useState)(false);
-	const brushSize = BRUSH_SIZES[brushSizeIdx] ?? 10;
 	const getCtx = (0, import_react.useCallback)(() => {
 		if (ctxRef.current && ctxRef.current.canvas === canvasRef.current) return ctxRef.current;
 		const canvas = canvasRef.current;
@@ -25971,7 +27151,8 @@ var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ ui
 		cachedRectRef.current = null;
 		onStrokeEnd?.(hasDrawnRef.current || historyRef.current.length > 0);
 	};
-	const brushDotDiameter = brushSizeIdx === 0 ? 6 : brushSizeIdx === 1 ? 10 : 14;
+	const previewDotSize = Math.max(4, Math.min(18, Math.round(brushSize * .55)));
+	const isPresetColor = DRAW_COLOR_PALETTE.some((c) => c.hex.toLowerCase() === selectedHex.toLowerCase());
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "relative flex flex-1 min-h-0 flex-col gap-1.5",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -26019,23 +27200,6 @@ var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ ui
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eraser, {
 							className: "h-3.5 w-3.5",
 							"aria-hidden": "true"
-						})
-					}),
-					tool !== "fill" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-						type: "button",
-						title: `Brush size ${brushSize}`,
-						"aria-label": `Brush size ${brushSize}`,
-						onClick: () => {
-							onPlayTap();
-							setBrushSizeIdx((prev) => (prev + 1) % BRUSH_SIZES.length);
-						},
-						className: "flex h-7 w-7 items-center justify-center rounded-full bg-[var(--lk-surface-alt)] hover:bg-[var(--lk-accent-soft)] cursor-pointer",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "block rounded-full bg-[var(--lk-text)]",
-							style: {
-								width: brushDotDiameter,
-								height: brushDotDiameter
-							}
 						})
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
@@ -26099,25 +27263,108 @@ var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ ui
 				onPointerCancel: finishStroke,
 				className: "block h-full w-full touch-none cursor-crosshair select-none"
 			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center px-2",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: "pointer-events-auto flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-slate-900/90 px-2.5 py-1.5 shadow-md backdrop-blur-xs",
-					children: DRAW_COLOR_PALETTE.map((swatch) => {
-						const active = selectedHex === swatch.hex && tool !== "eraser";
-						const label = uiLanguage === "ar" ? swatch.nameAr : uiLanguage === "fr" ? swatch.nameFr : swatch.name;
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							title: `${swatch.name} (${label})`,
-							"aria-label": `${swatch.name} (${label})`,
-							onClick: () => {
-								setSelectedHex(swatch.hex);
-								if (tool === "eraser") setTool("brush");
-								onSpeak(swatch.name);
-							},
-							className: `h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer ${active ? "scale-120 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1" : "border-slate-900/15 hover:scale-110"}`,
-							style: { backgroundColor: swatch.hex }
-						}, swatch.id);
-					})
+				className: "pointer-events-none absolute inset-x-0 bottom-2 flex justify-center px-2",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "pointer-events-auto flex max-w-full flex-col gap-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-slate-900/92 px-2.5 py-2 shadow-md backdrop-blur-xs",
+					children: [tool !== "fill" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between gap-2",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-1.5 shrink-0",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "inline-block rounded-full border border-slate-900/15 dark:border-white/25 shrink-0",
+									style: {
+										width: previewDotSize,
+										height: previewDotSize,
+										backgroundColor: tool === "eraser" ? "#f43f5e" : selectedHex
+									}
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "text-[11px] font-extrabold text-[var(--lk-muted)]",
+									children: t.drawStrokeSizeLabel
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex items-center gap-1",
+								children: BRUSH_SIZE_PRESETS.map((sz) => {
+									const dotPx = Math.max(4, Math.min(14, Math.round(sz * .45)));
+									const active = brushSize === sz;
+									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										title: `${t.drawStrokeSizeLabel}: ${sz}px`,
+										"aria-label": `${t.drawStrokeSizeLabel} ${sz}`,
+										onClick: () => {
+											onPlayTap();
+											setBrushSize(sz);
+										},
+										className: `flex h-6 w-6 items-center justify-center rounded-full border transition-colors cursor-pointer ${active ? "border-[var(--lk-accent)] bg-[var(--lk-accent-soft)]" : "border-transparent hover:bg-[var(--lk-surface-alt)]"}`,
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "block rounded-full bg-[var(--lk-text)]",
+											style: {
+												width: dotPx,
+												height: dotPx
+											}
+										})
+									}, sz);
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "range",
+								min: 2,
+								max: 36,
+								value: brushSize,
+								"aria-label": t.drawStrokeSizeLabel,
+								onChange: (e) => setBrushSize(Number(e.target.value)),
+								className: "w-16 sm:w-24 accent-[var(--lk-accent)] cursor-pointer"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "w-8 text-end font-mono-tabular text-[11px] font-bold text-[var(--lk-text)]",
+								children: [brushSize, "px"]
+							})
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5 overflow-x-auto py-0.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "shrink-0 text-[11px] font-extrabold text-[var(--lk-muted)] pe-1",
+								children: t.drawStrokeColorLabel
+							}),
+							DRAW_COLOR_PALETTE.map((swatch) => {
+								const active = selectedHex.toLowerCase() === swatch.hex.toLowerCase() && tool !== "eraser";
+								const label = uiLanguage === "ar" ? swatch.nameAr : uiLanguage === "fr" ? swatch.nameFr : swatch.name;
+								return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									title: `${swatch.name} (${label})`,
+									"aria-label": `${swatch.name} (${label})`,
+									onClick: () => {
+										setSelectedHex(swatch.hex);
+										if (tool === "eraser") setTool("brush");
+										onSpeak(swatch.name);
+									},
+									className: `h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer ${active ? "scale-115 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1" : "border-slate-900/15 hover:scale-110"}`,
+									style: { backgroundColor: swatch.hex }
+								}, swatch.id);
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+								title: t.drawCustomColorLabel,
+								"aria-label": t.drawCustomColorLabel,
+								className: `relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-transform cursor-pointer ${!isPresetColor && tool !== "eraser" ? "scale-115 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1" : "border-slate-300 dark:border-slate-600 hover:scale-110"}`,
+								style: { background: !isPresetColor && tool !== "eraser" ? selectedHex : "conic-gradient(#ef4444, #facc15, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444)" },
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, {
+									className: "h-3 w-3 text-white drop-shadow-xs",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "color",
+									value: selectedHex,
+									"aria-label": t.drawCustomColorLabel,
+									onChange: (e) => {
+										setSelectedHex(e.target.value);
+										if (tool === "eraser") setTool("brush");
+									},
+									className: "sr-only"
+								})]
+							})
+						]
+					})]
 				})
 			})]
 		})]
@@ -29369,17 +30616,325 @@ function SpacedRepetitionReview({ curriculum, profile, uiLanguage, onSpeak, onRe
 		})]
 	});
 }
+// src/components/lessons/InteractiveLetterTracePad.tsx
+var TRACE_INK_COLORS = [
+	{
+		id: "blue",
+		hex: "#2563EB",
+		label: "Blue"
+	},
+	{
+		id: "emerald",
+		hex: "#059669",
+		label: "Green"
+	},
+	{
+		id: "slate",
+		hex: "#0F172A",
+		label: "Ink"
+	}
+];
+function InteractiveLetterTracePad({ handwritingPractice, uiLanguage, onSpeak, onPlayTap, onPlaySuccess, t }) {
+	const letters = handwritingPractice.letters;
+	const [selectedIdx, setSelectedIdx] = (0, import_react.useState)(0);
+	const [showGuide, setShowGuide] = (0, import_react.useState)(true);
+	const [inkHex, setInkHex] = (0, import_react.useState)(TRACE_INK_COLORS[0].hex);
+	const [hasStroke, setHasStroke] = (0, import_react.useState)(false);
+	const [practicedLetters, setPracticedLetters] = (0, import_react.useState)([]);
+	const canvasRef = (0, import_react.useRef)(null);
+	const isDrawingRef = (0, import_react.useRef)(false);
+	const lastPointRef = (0, import_react.useRef)(null);
+	const safeIdx = Math.min(selectedIdx, Math.max(0, letters.length - 1));
+	const activeLetter = letters[safeIdx] ?? "a";
+	(0, import_react.useEffect)(() => {
+		setSelectedIdx(0);
+		setPracticedLetters([]);
+		setHasStroke(false);
+	}, [handwritingPractice]);
+	const clearPad = (0, import_react.useCallback)(() => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		ctx.clearRect(0, 0, canvas.width, canvas.height);
+		setHasStroke(false);
+	}, []);
+	(0, import_react.useEffect)(() => {
+		clearPad();
+	}, [activeLetter, clearPad]);
+	const getCanvasPoint = (e) => {
+		const canvas = canvasRef.current;
+		if (!canvas) return {
+			x: 0,
+			y: 0
+		};
+		const rect = canvas.getBoundingClientRect();
+		const scaleX = canvas.width / Math.max(1, rect.width);
+		const scaleY = canvas.height / Math.max(1, rect.height);
+		return {
+			x: (e.clientX - rect.left) * scaleX,
+			y: (e.clientY - rect.top) * scaleY
+		};
+	};
+	const handlePointerDown = (e) => {
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		canvas.setPointerCapture(e.pointerId);
+		const pt = getCanvasPoint(e);
+		isDrawingRef.current = true;
+		lastPointRef.current = pt;
+		ctx.lineCap = "round";
+		ctx.lineJoin = "round";
+		ctx.strokeStyle = inkHex;
+		ctx.lineWidth = 10;
+		ctx.beginPath();
+		ctx.moveTo(pt.x, pt.y);
+		ctx.lineTo(pt.x + .1, pt.y + .1);
+		ctx.stroke();
+		setHasStroke(true);
+	};
+	const handlePointerMove = (e) => {
+		if (!isDrawingRef.current) return;
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx || !lastPointRef.current) return;
+		const pt = getCanvasPoint(e);
+		ctx.lineCap = "round";
+		ctx.lineJoin = "round";
+		ctx.strokeStyle = inkHex;
+		ctx.lineWidth = 10;
+		ctx.beginPath();
+		ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
+		ctx.lineTo(pt.x, pt.y);
+		ctx.stroke();
+		lastPointRef.current = pt;
+	};
+	const handlePointerUp = () => {
+		isDrawingRef.current = false;
+		lastPointRef.current = null;
+	};
+	const handleMarkPracticed = () => {
+		if (!practicedLetters.includes(activeLetter)) setPracticedLetters((prev) => [...prev, activeLetter]);
+		onPlaySuccess();
+		if (safeIdx + 1 < letters.length) {
+			const nextIdx = safeIdx + 1;
+			setSelectedIdx(nextIdx);
+			onSpeak(letters[nextIdx]);
+		}
+	};
+	const familyTitle = uiLanguage === "ar" && handwritingPractice.strokeFamilyNameAr ? handwritingPractice.strokeFamilyNameAr : handwritingPractice.strokeFamilyName;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-4 sm:p-5 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] space-y-3.5",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-start justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "min-w-0 space-y-0.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 text-sm font-extrabold text-[var(--lk-text)]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, {
+							className: "h-4 w-4 shrink-0 text-[#2563EB] dark:text-sky-400",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.handwritingTraceTitle })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-semibold text-[var(--lk-muted)]",
+						children: familyTitle
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: () => {
+						onPlayTap();
+						onSpeak(activeLetter);
+					},
+					"aria-label": `${t.listenBtn}: ${activeLetter}`,
+					className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 cursor-pointer",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+						className: "h-4 w-4",
+						"aria-hidden": "true"
+					})
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs text-[var(--lk-muted)]",
+				children: t.handwritingTapLetterHint
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex flex-wrap items-center gap-1.5",
+				dir: "ltr",
+				children: letters.map((letter, idx) => {
+					const active = idx === safeIdx;
+					const done = practicedLetters.includes(letter);
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							onPlayTap();
+							setSelectedIdx(idx);
+							onSpeak(letter);
+						},
+						className: `relative inline-flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl border px-3 text-base font-extrabold transition-all cursor-pointer ${active ? "border-[#2563EB] bg-[#2563EB] text-white shadow-xs" : done ? "border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300" : "border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] text-[var(--lk-text)] hover:border-[#2563EB]"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: letter }), done && !active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+							className: "ms-1 h-3 w-3 text-emerald-600 dark:text-emerald-400",
+							"aria-hidden": "true"
+						})]
+					}, `${letter}-${idx}`);
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				dir: "ltr",
+				className: "relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-slate-900 select-none",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+						viewBox: "0 0 420 180",
+						preserveAspectRatio: "none",
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-0 h-full w-full",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "0",
+								y1: "30",
+								x2: "420",
+								y2: "30",
+								stroke: "#CBD5E1",
+								strokeWidth: "1",
+								strokeOpacity: "0.65"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "0",
+								y1: "72",
+								x2: "420",
+								y2: "72",
+								stroke: "#60A5FA",
+								strokeWidth: "1.25",
+								strokeDasharray: "6 5",
+								strokeOpacity: "0.8"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "0",
+								y1: "126",
+								x2: "420",
+								y2: "126",
+								stroke: "#2563EB",
+								strokeWidth: "1.5",
+								strokeOpacity: "0.55"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("line", {
+								x1: "0",
+								y1: "158",
+								x2: "420",
+								y2: "158",
+								stroke: "#CBD5E1",
+								strokeWidth: "1",
+								strokeOpacity: "0.65"
+							})
+						]
+					}),
+					showGuide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						"aria-hidden": "true",
+						className: "pointer-events-none absolute inset-0 flex items-center justify-center font-sans text-[112px] font-bold leading-none text-slate-300/75 dark:text-slate-600/60",
+						children: activeLetter
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+						ref: canvasRef,
+						width: 420,
+						height: 180,
+						onPointerDown: handlePointerDown,
+						onPointerMove: handlePointerMove,
+						onPointerUp: handlePointerUp,
+						onPointerCancel: handlePointerUp,
+						className: "relative z-10 block h-44 w-full touch-none cursor-crosshair"
+					})
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-1.5",
+					children: [
+						TRACE_INK_COLORS.map((c) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: () => {
+								onPlayTap();
+								setInkHex(c.hex);
+							},
+							"aria-label": c.label,
+							className: `h-7 w-7 rounded-full border-2 transition-transform cursor-pointer ${inkHex === c.hex ? "scale-110 border-slate-900 dark:border-white" : "border-white dark:border-slate-700"}`,
+							style: { backgroundColor: c.hex }
+						}, c.id)),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								onPlayTap();
+								setShowGuide((prev) => !prev);
+							},
+							className: "inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] px-2.5 py-1 text-[11px] font-bold text-[var(--lk-text)] whitespace-nowrap cursor-pointer",
+							children: [showGuide ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
+								className: "h-3.5 w-3.5 text-[#2563EB] dark:text-sky-400",
+								"aria-hidden": "true"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EyeOff, {
+								className: "h-3.5 w-3.5 text-[var(--lk-muted)]",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.handwritingGuideLabel })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => {
+								onPlayTap();
+								clearPad();
+							},
+							className: "inline-flex min-h-[34px] items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] px-2.5 py-1 text-[11px] font-bold text-[var(--lk-text)] whitespace-nowrap cursor-pointer",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eraser, {
+								className: "h-3.5 w-3.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.handwritingClearBtn })]
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					disabled: !hasStroke && !practicedLetters.includes(activeLetter),
+					onClick: handleMarkPracticed,
+					className: "inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[#10B981] hover:bg-[#059669] disabled:opacity-45 px-3 py-1.5 text-xs font-extrabold text-white whitespace-nowrap transition-colors cursor-pointer disabled:cursor-not-allowed",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, {
+						className: "h-3.5 w-3.5",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.handwritingPracticedBtn })]
+				})]
+			}),
+			handwritingPractice.sampleWords && handwritingPractice.sampleWords.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "flex flex-wrap items-center gap-1.5 border-t border-slate-100 dark:border-slate-700/70 pt-2.5",
+				children: handwritingPractice.sampleWords.map((word) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					onClick: () => onSpeak(word),
+					className: "inline-flex min-h-[32px] items-center gap-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] px-2.5 py-1 text-xs font-bold text-[var(--lk-text)] hover:border-[#2563EB] cursor-pointer",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+						className: "h-3 w-3 text-[#2563EB] dark:text-sky-400",
+						"aria-hidden": "true"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: word })]
+				}, word))
+			}),
+			handwritingPractice.guideNote && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
+				as: "p",
+				className: "text-[11px] leading-relaxed text-[var(--lk-muted)]",
+				children: handwritingPractice.guideNote
+			})
+		]
+	});
+}
 // src/components/lessons/VocabularyFlashcardDeck.tsx
-function VocabularyFlashcardDeck({ vocabulary, phonicsFocus, cycle, arabicSupportLevel, autoReadAloud, onSpeak, t }) {
+function VocabularyFlashcardDeck({ vocabulary, phonicsFocus, handwritingPractice, cycle, uiLanguage = "ar", arabicSupportLevel, autoReadAloud, onSpeak, onPlayTap = () => {}, onPlaySuccess = () => {}, t }) {
 	const [index, setIndex] = (0, import_react.useState)(0);
 	const [hintRevealed, setHintRevealed] = (0, import_react.useState)(arabicSupportLevel === "always");
 	const [mobileView, setMobileView] = (0, import_react.useState)("vocab");
+	const [sideTab, setSideTab] = (0, import_react.useState)("phonics");
 	const safeIndex = Math.min(index, Math.max(0, vocabulary.length - 1));
 	const current = vocabulary[safeIndex];
 	(0, import_react.useEffect)(() => {
 		setIndex(0);
 		setMobileView("vocab");
-	}, [vocabulary]);
+		setSideTab(phonicsFocus ? "phonics" : "writing");
+	}, [vocabulary, phonicsFocus]);
 	(0, import_react.useEffect)(() => {
 		setHintRevealed(arabicSupportLevel === "always");
 	}, [
@@ -29393,6 +30948,8 @@ function VocabularyFlashcardDeck({ vocabulary, phonicsFocus, cycle, arabicSuppor
 	if (!current) return null;
 	const isPrimary = cycle === "primary";
 	const hasPhonics = Boolean(phonicsFocus);
+	const hasWriting = Boolean(handwritingPractice);
+	const hasSidePanel = hasPhonics || hasWriting;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "space-y-4",
 		children: [
@@ -29426,27 +30983,51 @@ function VocabularyFlashcardDeck({ vocabulary, phonicsFocus, cycle, arabicSuppor
 					}, wordItem.id))
 				})]
 			}),
-			hasPhonics && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1 lg:hidden",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					onClick: () => setMobileView("vocab"),
-					className: `min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${mobileView === "vocab" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
-					children: t.vocabularyHeading
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					onClick: () => setMobileView("phonics"),
-					className: `inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${mobileView === "phonics" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
-						className: "h-3.5 w-3.5 shrink-0",
-						"aria-hidden": "true"
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.phonicsHeading })]
-				})]
+			hasSidePanel && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: `grid gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1 lg:hidden ${hasPhonics && hasWriting ? "grid-cols-3" : "grid-cols-2"}`,
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: () => setMobileView("vocab"),
+						className: `min-h-[40px] rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${mobileView === "vocab" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
+						children: t.vocabularyHeading
+					}),
+					hasPhonics && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							setMobileView("phonics");
+							setSideTab("phonics");
+						},
+						className: `inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${mobileView === "phonics" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
+							className: "h-3.5 w-3.5 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: t.phonicsHeading
+						})]
+					}),
+					hasWriting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						type: "button",
+						onClick: () => {
+							setMobileView("writing");
+							setSideTab("writing");
+						},
+						className: `inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${mobileView === "writing" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, {
+							className: "h-3.5 w-3.5 shrink-0",
+							"aria-hidden": "true"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "truncate",
+							children: t.handwritingTraceTitle
+						})]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: `grid grid-cols-1 gap-4 ${hasPhonics ? "lg:grid-cols-12" : ""}`,
+				className: `grid grid-cols-1 gap-4 ${hasSidePanel ? "lg:grid-cols-12 items-start" : ""}`,
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: `rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 sm:p-7 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] flex flex-col justify-between gap-5 ${hasPhonics ? "lg:col-span-8" : ""} ${hasPhonics && mobileView !== "vocab" ? "hidden lg:flex" : "flex"}`,
+					className: `rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 sm:p-7 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] flex flex-col justify-between gap-5 ${hasSidePanel ? "lg:col-span-7" : ""} ${hasSidePanel && mobileView !== "vocab" ? "hidden lg:flex" : "flex"}`,
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							className: "flex items-start justify-between gap-4",
@@ -29546,47 +31127,98 @@ function VocabularyFlashcardDeck({ vocabulary, phonicsFocus, cycle, arabicSuppor
 							})]
 						})
 					]
-				}), phonicsFocus && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-					className: `flex-col justify-center lg:col-span-4 ${mobileView === "phonics" ? "flex" : "hidden lg:flex"}`,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] space-y-3",
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
-									className: "flex items-center gap-2 text-sm font-extrabold text-[var(--lk-text)] leading-normal",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
-										className: "h-4 w-4 shrink-0 text-[#2563EB] dark:text-sky-400",
-										"aria-hidden": "true"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.phonicsHeading })]
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-									type: "button",
-									onClick: () => onSpeak(phonicsFocus.examples.join(", ")),
-									"aria-label": t.listenBtn,
-									className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 cursor-pointer",
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
-										className: "h-4 w-4",
-										"aria-hidden": "true"
-									})
-								})]
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
-								as: "p",
-								className: "text-base font-extrabold text-[#2563EB] dark:text-sky-400",
-								children: phonicsFocus.targetSounds.join(" · ")
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
-								as: "p",
-								className: "text-sm font-medium leading-relaxed text-[var(--lk-text)]",
-								children: phonicsFocus.examples.join(" · ")
-							}),
-							phonicsFocus.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
-								as: "p",
-								className: "text-xs leading-relaxed text-[var(--lk-muted)] border-t border-slate-100 dark:border-slate-700/70 pt-2.5",
-								children: phonicsFocus.note
-							})
-						]
-					})
+				}), hasSidePanel && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: `flex-col gap-3 lg:col-span-5 ${mobileView !== "vocab" ? "flex" : "hidden lg:flex"}`,
+					children: [
+						hasPhonics && hasWriting && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "hidden lg:grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setSideTab("phonics");
+								},
+								className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${sideTab === "phonics" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
+									className: "h-3.5 w-3.5 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.phonicsHeading })]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setSideTab("writing");
+								},
+								className: `inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${sideTab === "writing" ? "bg-[#2563EB] text-white dark:bg-blue-600" : "text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PenTool, {
+									className: "h-3.5 w-3.5 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.handwritingTraceTitle })]
+							})]
+						}),
+						phonicsFocus && (mobileView === "phonics" || mobileView === "vocab" && sideTab === "phonics") && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] space-y-3.5",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h4", {
+										className: "flex items-center gap-2 text-sm font-extrabold text-[var(--lk-text)] leading-normal",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
+											className: "h-4 w-4 shrink-0 text-[#2563EB] dark:text-sky-400",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.phonicsHeading })]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										type: "button",
+										onClick: () => onSpeak(phonicsFocus.examples.join(", ")),
+										"aria-label": t.listenBtn,
+										className: "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 cursor-pointer",
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+											className: "h-4 w-4",
+											"aria-hidden": "true"
+										})
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
+									as: "p",
+									className: "text-base font-extrabold text-[#2563EB] dark:text-sky-400",
+									children: phonicsFocus.targetSounds.join(" · ")
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+									className: "text-[11px] font-semibold text-[var(--lk-muted)]",
+									children: t.phonicsTapToHearHint
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "flex flex-wrap gap-2",
+									dir: "ltr",
+									children: phonicsFocus.examples.map((exampleWord) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => {
+											onPlayTap();
+											onSpeak(exampleWord);
+										},
+										className: "inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] px-3 py-1.5 text-sm font-bold text-[var(--lk-text)] hover:border-[#2563EB] hover:bg-[#EBF3FF] dark:hover:bg-sky-950/50 transition-colors cursor-pointer",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+											className: "h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-sky-400",
+											"aria-hidden": "true"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: exampleWord })]
+									}, exampleWord))
+								}),
+								phonicsFocus.note && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
+									as: "p",
+									className: "text-xs leading-relaxed text-[var(--lk-muted)] border-t border-slate-100 dark:border-slate-700/70 pt-2.5",
+									children: phonicsFocus.note
+								})
+							]
+						}),
+						handwritingPractice && (mobileView === "writing" || mobileView === "vocab" && (sideTab === "writing" || !hasPhonics)) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InteractiveLetterTracePad, {
+							handwritingPractice,
+							uiLanguage,
+							onSpeak,
+							onPlayTap,
+							onPlaySuccess,
+							t
+						})
+					]
 				})]
 			})
 		]
@@ -29838,9 +31470,11 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 			};
 		} else if (step === 2 && currentPractice && practiceAnswers[currentPractice.id] !== void 0) {
 			const isCorrect = practiceAnswers[currentPractice.id] === currentPractice.correctAnswer;
+			const customExplanation = uiLanguage === "ar" ? currentPractice.explanationAr || currentPractice.explanationEn : currentPractice.explanationEn;
 			activeQuizFeedback = {
 				isCorrect,
-				subtitle: isCorrect ? t.lessonCorrectEncourage : t.tryAgainFeedback,
+				subtitle: isCorrect ? customExplanation || t.lessonCorrectEncourage : customExplanation || t.tryAgainFeedback,
+				isLtrSubtitle: Boolean(customExplanation && (uiLanguage !== "ar" || !currentPractice.explanationAr)),
 				onRetry: () => {
 					onPlayTap();
 					setPracticeAnswers((prev) => {
@@ -30017,14 +31651,18 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 						className: "mx-auto flex min-h-full w-full max-w-4xl flex-col justify-center",
 						children: [
 							step === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "mx-auto w-full max-w-3xl",
+								className: "mx-auto w-full max-w-4xl",
 								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VocabularyFlashcardDeck, {
 									vocabulary: section.vocabulary,
 									phonicsFocus: section.phonicsFocus,
+									handwritingPractice: section.handwritingPractice,
 									cycle: curriculum.cycle,
+									uiLanguage,
 									arabicSupportLevel: profile.parentalSettings.arabicSupportLevel,
 									autoReadAloud: profile.parentalSettings.autoReadAloud,
 									onSpeak,
+									onPlayTap,
+									onPlaySuccess,
 									t
 								})
 							}),
@@ -30246,12 +31884,23 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 										className: "flex items-center justify-between gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-											className: "font-mono-tabular text-xs font-extrabold text-[#2563EB] dark:text-sky-400",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-center gap-2 text-xs font-extrabold text-[#2563EB] dark:text-sky-400",
 											children: [
-												safePracticeIdx + 1,
-												" / ",
-												practiceItems.length
+												/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+													className: "font-mono-tabular",
+													children: [
+														safePracticeIdx + 1,
+														" / ",
+														practiceItems.length
+													]
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													"aria-hidden": "true",
+													className: "text-slate-300 dark:text-slate-600",
+													children: "·"
+												}),
+												/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.practiceKindLabels[currentPractice.kind] })
 											]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 											className: "flex items-center gap-1.5",
@@ -30277,7 +31926,7 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 											})]
 										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 											type: "button",
-											onClick: () => onSpeak(currentPractice.promptEn),
+											onClick: () => onSpeak(currentPractice.audioPrompt ?? currentPractice.promptEn),
 											"aria-label": t.listenBtn,
 											className: "flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 transition-transform active:scale-95 cursor-pointer",
 											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
@@ -33183,6 +34832,42 @@ function LevelCard({ level, selected, cycle, uiLanguage, onSelect }) {
 // src/components/settings/SettingsWorkspace.tsx
 function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, onChangeLanguage, onUpdateParentalSettings, onOpenParentGateModal, onPlayTap, onExit, t }) {
 	const cycleLevels = LEVELS.filter((lvl) => lvl.cycle === profile.selectedCycle);
+	const [apiUrlInput, setApiUrlInput] = (0, import_react.useState)(() => getStoredApiBaseUrl());
+	const [apiChecking, setApiChecking] = (0, import_react.useState)(false);
+	const [apiTestStatus, setApiTestStatus] = (0, import_react.useState)("idle");
+	const [apiTestMessage, setApiTestMessage] = (0, import_react.useState)("");
+	const handleSaveAndTestApi = async () => {
+		onPlayTap();
+		const saved = setStoredApiBaseUrl(apiUrlInput);
+		if (!saved.ok) {
+			setApiTestStatus("error");
+			setApiTestMessage(t.settingsApiInvalidUrlMsg);
+			return;
+		}
+		setApiUrlInput(saved.normalized);
+		setApiChecking(true);
+		setApiTestStatus("idle");
+		setApiTestMessage(t.settingsApiTestingLabel);
+		const health = await aiService.checkHealth();
+		setApiChecking(false);
+		if (health.ok && health.aiConfigured) {
+			setApiTestStatus("connected");
+			setApiTestMessage(t.settingsApiConnectedMsg);
+		} else if (health.model === "offline") {
+			setApiTestStatus("error");
+			setApiTestMessage(t.settingsApiOfflineMsg);
+		} else {
+			setApiTestStatus("error");
+			setApiTestMessage(t.settingsApiUnavailableMsg);
+		}
+	};
+	const handleResetApi = () => {
+		onPlayTap();
+		setStoredApiBaseUrl("");
+		setApiUrlInput("");
+		setApiTestStatus("idle");
+		setApiTestMessage("");
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		className: "mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6",
 		children: [
@@ -33438,6 +35123,88 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 						})
 					]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "lk-card p-5 sm:p-6 space-y-4",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-[var(--lk-accent)]",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Server, {
+								className: "h-5 w-5",
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-base font-extrabold text-[var(--lk-text)] sm:text-lg",
+								children: t.settingsApiTitle
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs leading-relaxed text-[var(--lk-muted)]",
+								children: t.settingsApiDesc
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							htmlFor: "settings-api-base-url",
+							className: "block text-xs font-semibold text-[var(--lk-muted)]",
+							children: t.settingsApiUrlLabel
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-col gap-2 sm:flex-row",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								id: "settings-api-base-url",
+								type: "url",
+								dir: "ltr",
+								value: apiUrlInput,
+								onChange: (e) => {
+									setApiUrlInput(e.target.value);
+									if (apiTestStatus !== "idle") {
+										setApiTestStatus("idle");
+										setApiTestMessage("");
+									}
+								},
+								placeholder: t.settingsApiUrlPlaceholder,
+								className: "w-full flex-1 min-h-[42px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2 text-xs font-medium text-[var(--lk-text)] ltr-isolate focus:border-[var(--lk-accent)] focus:outline-none"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									disabled: apiChecking,
+									onClick: () => void handleSaveAndTestApi(),
+									className: "lk-btn-primary inline-flex min-h-[42px] items-center justify-center gap-2 px-4 py-2 text-xs font-bold disabled:opacity-60 cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: apiChecking ? t.settingsApiTestingLabel : t.settingsApiSaveTestBtn })
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: apiChecking,
+									onClick: handleResetApi,
+									className: "inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3 py-2 text-xs font-bold text-[var(--lk-text)] hover:border-[var(--lk-accent)] cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+										className: "h-3.5 w-3.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.settingsApiResetBtn })]
+								})]
+							})]
+						})]
+					}),
+					apiTestMessage && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						role: "status",
+						className: `flex items-center gap-2 rounded-[var(--lk-radius-btn)] border px-3.5 py-2.5 text-xs font-semibold ${apiTestStatus === "connected" ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-200" : apiTestStatus === "error" ? "border-rose-300 bg-rose-50 text-rose-800 dark:border-rose-700/60 dark:bg-rose-950/40 dark:text-rose-200" : "border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-muted)]"}`,
+						children: [apiTestStatus === "connected" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
+							className: "h-4 w-4 shrink-0",
+							"aria-hidden": "true"
+						}) : apiTestStatus === "error" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
+							className: "h-4 w-4 shrink-0",
+							"aria-hidden": "true"
+						}) : null, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: apiTestMessage })]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[11px] font-medium text-[var(--lk-muted)]",
+						children: t.settingsApiSecurityNote
+					})
+				]
 			})
 		]
 	});
@@ -33990,6 +35757,9 @@ var TRANSLATIONS = {
 		drawEnhancingBtn: "جاري إبداع الرسمة...",
 		drawEnhancedBadge: "تم إبداع الرسمة وتطويرها!",
 		drawNeedSketchHint: "ارسم شكلاً أو خطاً على اللوحة أولاً ليُبدع الذكاء الاصطناعي في تعديلها.",
+		drawStrokeColorLabel: "لون الخط",
+		drawStrokeSizeLabel: "الحجم",
+		drawCustomColorLabel: "لون مخصص",
 		aiUnavailableError: "ميزة الذكاء الاصطناعي غير مفعلة حالياً لأن مفتاح الخدمة غير مضاف على الخادم.",
 		aiQuotaError: "تم الوصول إلى الحد المؤقت لطلبات الذكاء الاصطناعي. يرجى المحاولة بعد قليل.",
 		aiGenericError: "تعذّر الاتصال بخدمة التحليل حالياً. حاول مرة أخرى بعد لحظات.",
@@ -34068,6 +35838,18 @@ var TRANSLATIONS = {
 		settingsLanguageVoiceTitle: "اللغة واللهجة الصوتية",
 		settingsInterfaceLangLabel: "لغة واجهة التطبيق:",
 		settingsLearningPrefsTitle: "الصوت ودعم التعلّم",
+		settingsApiTitle: "اتصال خادم الذكاء الاصطناعي (API)",
+		settingsApiDesc: "أضف رابط خادم التطبيق المستضاف لتفعيل المحادثة الذكية والتعرف على الرسم داخل نسخة الهاتف (APK)، أو اتركه فارغاً لاستخدام الخادم الافتراضي.",
+		settingsApiUrlLabel: "رابط خادم API (اختياري):",
+		settingsApiUrlPlaceholder: "https://your-server.example.com",
+		settingsApiSaveTestBtn: "حفظ وفحص الاتصال",
+		settingsApiResetBtn: "الافتراضي",
+		settingsApiTestingLabel: "جارٍ فحص الخادم...",
+		settingsApiConnectedMsg: "متصل بنجاح والذكاء الاصطناعي جاهز للعمل.",
+		settingsApiUnavailableMsg: "تعذّر الاتصال بخادم API أو مفتاح الذكاء الاصطناعي غير مضبوط على الخادم.",
+		settingsApiOfflineMsg: "لا يوجد اتصال بالإنترنت حالياً.",
+		settingsApiInvalidUrlMsg: "يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.",
+		settingsApiSecurityNote: "حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.",
 		homeQuickStartHint: "اختر النشاط الذي تريد البدء به الآن",
 		homeReviewSummary: "مراجعة ذكية متباعدة لترسيخ كلمات هذا المستوى.",
 		openMenuLabel: "فتح القائمة الجانبية",
@@ -34110,7 +35892,24 @@ var TRANSLATIONS = {
 		lessonCorrectEncourage: "عمل رائع. واصل التقدم!",
 		lessonWrongTitle: "حاول مرة أخرى",
 		lessonRetryBtn: "المحاولة مجدداً",
-		lessonChooseCorrectPrompt: "اختر الإجابة الصحيحة"
+		lessonChooseCorrectPrompt: "اختر الإجابة الصحيحة",
+		handwritingTraceTitle: "لوحة تتبع الحروف",
+		handwritingClearBtn: "مسح اللوحة",
+		handwritingTapLetterHint: "اضغط على الحرف لسماعه ثم ارسمه على السطور الإنجليزية:",
+		handwritingGuideLabel: "الخط الإرشادي",
+		handwritingPracticedBtn: "أتقنت هذا الحرف",
+		handwritingDoneFeedback: "رائع! واصل التدريب على بقية الحروف.",
+		phonicsTapToHearHint: "اضغط على أي كلمة لسماع الصوت بوضوح:",
+		practiceKindLabels: {
+			meaning: "المعنى والمفردات",
+			gap_fill: "إكمال الجملة",
+			word_order: "ترتيب الكلمات",
+			phonics: "الأصوات والنطق",
+			intruder: "استخرج الكلمة الدخيلة",
+			spelling_puzzle: "لغز الحروف والإملاء",
+			true_false: "صح أم خطأ",
+			dialogue_order: "ترتيب الحوار"
+		}
 	},
 	fr: {
 		brandName: "LinguaKids AI",
@@ -34314,6 +36113,9 @@ var TRANSLATIONS = {
 		drawEnhancingBtn: "Création en cours...",
 		drawEnhancedBadge: "Dessin transformé avec créativité !",
 		drawNeedSketchHint: "Dessine d’abord un trait sur la toile pour que l’IA puisse le transformer.",
+		drawStrokeColorLabel: "Couleur",
+		drawStrokeSizeLabel: "Taille",
+		drawCustomColorLabel: "Couleur libre",
 		aiUnavailableError: "La fonction IA n’est pas configurée sur le serveur pour le moment.",
 		aiQuotaError: "Limite temporaire d’appels IA atteinte. Veuillez réessayer plus tard.",
 		aiGenericError: "Impossible de joindre le service IA pour le moment. Réessayez bientôt.",
@@ -34392,6 +36194,18 @@ var TRANSLATIONS = {
 		settingsLanguageVoiceTitle: "Langue et accent vocal",
 		settingsInterfaceLangLabel: "Langue de l’interface :",
 		settingsLearningPrefsTitle: "Audio et aide pédagogique",
+		settingsApiTitle: "Connexion au serveur API IA",
+		settingsApiDesc: "Indiquez l’URL du serveur hébergé pour activer le tuteur et la vision IA dans l’APK Android, ou laissez vide pour l’origine par défaut.",
+		settingsApiUrlLabel: "URL du serveur API (optionnel) :",
+		settingsApiUrlPlaceholder: "https://your-server.example.com",
+		settingsApiSaveTestBtn: "Enregistrer et tester",
+		settingsApiResetBtn: "Réinitialiser",
+		settingsApiTestingLabel: "Vérification...",
+		settingsApiConnectedMsg: "Connecté — le serveur IA est actif et prêt.",
+		settingsApiUnavailableMsg: "Serveur API inaccessible ou clé Gemini absente sur le serveur.",
+		settingsApiOfflineMsg: "Vous êtes actuellement hors ligne.",
+		settingsApiInvalidUrlMsg: "Veuillez saisir une URL valide commençant par https:// ou http://.",
+		settingsApiSecurityNote: "Sécurité : les clés API secrètes restent uniquement sur le serveur.",
 		homeQuickStartHint: "Choisissez votre activité pour commencer",
 		homeReviewSummary: "Révision espacée intelligente pour mémoriser durablement.",
 		openMenuLabel: "Ouvrir le menu latéral",
@@ -34434,7 +36248,24 @@ var TRANSLATIONS = {
 		lessonCorrectEncourage: "Bravo, continue comme ça !",
 		lessonWrongTitle: "Pas tout à fait",
 		lessonRetryBtn: "Réessayer",
-		lessonChooseCorrectPrompt: "Choisissez la bonne réponse"
+		lessonChooseCorrectPrompt: "Choisissez la bonne réponse",
+		handwritingTraceTitle: "Atelier d’écriture guidée",
+		handwritingClearBtn: "Effacer",
+		handwritingTapLetterHint: "Touchez une lettre pour l’écouter puis tracez-la sur les lignes :",
+		handwritingGuideLabel: "Modèle",
+		handwritingPracticedBtn: "Lettre tracée",
+		handwritingDoneFeedback: "Bravo ! Continue avec les autres lettres.",
+		phonicsTapToHearHint: "Touchez chaque mot pour écouter le son :",
+		practiceKindLabels: {
+			meaning: "Vocabulaire",
+			gap_fill: "Compléter",
+			word_order: "Ordre des mots",
+			phonics: "Phonétique",
+			intruder: "Trouver l’intrus",
+			spelling_puzzle: "Lettre manquante",
+			true_false: "Vrai ou Faux",
+			dialogue_order: "Ordre du dialogue"
+		}
 	},
 	en: {
 		brandName: "LinguaKids AI",
@@ -34638,6 +36469,9 @@ var TRANSLATIONS = {
 		drawEnhancingBtn: "Reimagining...",
 		drawEnhancedBadge: "Artwork creatively enhanced!",
 		drawNeedSketchHint: "Draw a quick sketch on the canvas first so AI can enhance it!",
+		drawStrokeColorLabel: "Line color",
+		drawStrokeSizeLabel: "Size",
+		drawCustomColorLabel: "Custom color",
 		aiUnavailableError: "The AI service is not configured with a server API key yet.",
 		aiQuotaError: "AI request quota reached temporarily. Please try again shortly.",
 		aiGenericError: "Could not reach the AI service right now. Please try again in a moment.",
@@ -34716,6 +36550,18 @@ var TRANSLATIONS = {
 		settingsLanguageVoiceTitle: "Language & Speech Accent",
 		settingsInterfaceLangLabel: "Interface language:",
 		settingsLearningPrefsTitle: "Audio & Learning Preferences",
+		settingsApiTitle: "AI Backend API Connection",
+		settingsApiDesc: "Enter your hosted server URL to enable live AI chat and drawing vision inside the Android APK, or leave empty to use the default origin.",
+		settingsApiUrlLabel: "Backend API server URL (optional):",
+		settingsApiUrlPlaceholder: "https://your-server.example.com",
+		settingsApiSaveTestBtn: "Save & Test Connection",
+		settingsApiResetBtn: "Reset",
+		settingsApiTestingLabel: "Checking...",
+		settingsApiConnectedMsg: "Connected — AI server is online and ready.",
+		settingsApiUnavailableMsg: "API server unreachable or AI key is not configured on the server.",
+		settingsApiOfflineMsg: "You are currently offline.",
+		settingsApiInvalidUrlMsg: "Please enter a valid URL starting with https:// or http://, or leave empty.",
+		settingsApiSecurityNote: "Security: secret API keys stay strictly on the server and are never entered in client UI.",
 		homeQuickStartHint: "Pick an activity to jump right in",
 		homeReviewSummary: "Smart spaced-repetition flashcards to lock in level words.",
 		openMenuLabel: "Open navigation menu",
@@ -34758,7 +36604,24 @@ var TRANSLATIONS = {
 		lessonCorrectEncourage: "Great job. Keep going!",
 		lessonWrongTitle: "Try again",
 		lessonRetryBtn: "Try again",
-		lessonChooseCorrectPrompt: "Choose the correct answer"
+		lessonChooseCorrectPrompt: "Choose the correct answer",
+		handwritingTraceTitle: "Letter Tracing Pad",
+		handwritingClearBtn: "Clear",
+		handwritingTapLetterHint: "Tap a letter to hear it, then trace it on the English lines:",
+		handwritingGuideLabel: "Guide",
+		handwritingPracticedBtn: "Practiced!",
+		handwritingDoneFeedback: "Nice handwriting! Keep practicing the next letter.",
+		phonicsTapToHearHint: "Tap any word to hear the target sound:",
+		practiceKindLabels: {
+			meaning: "Meaning Check",
+			gap_fill: "Fill in the Blank",
+			word_order: "Word Order",
+			phonics: "Phonics Sound",
+			intruder: "Odd One Out",
+			spelling_puzzle: "Letter & Word Puzzle",
+			true_false: "True or False",
+			dialogue_order: "Dialogue Order"
+		}
 	}
 };
 // src/hooks/useLanguage.ts

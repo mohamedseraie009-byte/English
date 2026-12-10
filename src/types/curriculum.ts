@@ -70,11 +70,30 @@ export interface ComprehensionQuestion {
 
 export interface PracticeItem {
   id: string;
-  kind: 'meaning' | 'gap_fill' | 'word_order';
+  kind:
+    | 'meaning'
+    | 'gap_fill'
+    | 'word_order'
+    | 'phonics'
+    | 'intruder'
+    | 'spelling_puzzle'
+    | 'true_false'
+    | 'dialogue_order';
   promptEn: string;
   promptAr?: string;
+  audioPrompt?: string;
   options: string[];
   correctAnswer: string;
+  explanationEn?: string;
+  explanationAr?: string;
+}
+
+export interface HandwritingPractice {
+  strokeFamilyName: string;
+  strokeFamilyNameAr?: string;
+  letters: string[];
+  sampleWords?: string[];
+  guideNote?: string;
 }
 
 export interface CurriculumSection {
@@ -92,6 +111,7 @@ export interface CurriculumSection {
   formativeAssessment: string;
   phonicsFocus?: PhonicsFocus;
   handwritingNote?: string;
+  handwritingPractice?: HandwritingPractice;
   listeningScript?: ListeningScript;
   readingText?: ReadingText;
   communicativeSituation?: string[];

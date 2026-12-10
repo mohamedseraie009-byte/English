@@ -1,32 +1,48 @@
-import { ChevronLeft, ChevronRight, Eye, Sparkles, Volume2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, PenTool, Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { TranslationDictionary } from '../../i18n/translations';
-import type { CycleId, PhonicsFocus, VocabularyItem } from '../../types/curriculum';
+import type {
+  CycleId,
+  HandwritingPractice,
+  PhonicsFocus,
+  UiLanguage,
+  VocabularyItem,
+} from '../../types/curriculum';
 import type { ParentalSettings } from '../../types/learner';
 import { LtrText } from '../common/LtrText';
+import { InteractiveLetterTracePad } from './InteractiveLetterTracePad';
 
 interface VocabularyFlashcardDeckProps {
   vocabulary: VocabularyItem[];
   phonicsFocus?: PhonicsFocus;
+  handwritingPractice?: HandwritingPractice;
   cycle: CycleId;
+  uiLanguage?: UiLanguage;
   arabicSupportLevel: ParentalSettings['arabicSupportLevel'];
   autoReadAloud: boolean;
   onSpeak: (text: string) => void;
+  onPlayTap?: () => void;
+  onPlaySuccess?: () => void;
   t: TranslationDictionary;
 }
 
 export function VocabularyFlashcardDeck({
   vocabulary,
   phonicsFocus,
+  handwritingPractice,
   cycle,
+  uiLanguage = 'ar',
   arabicSupportLevel,
   autoReadAloud,
   onSpeak,
+  onPlayTap = () => {},
+  onPlaySuccess = () => {},
   t,
 }: VocabularyFlashcardDeckProps) {
   const [index, setIndex] = useState(0);
   const [hintRevealed, setHintRevealed] = useState(arabicSupportLevel === 'always');
-  const [mobileView, setMobileView] = useState<'vocab' | 'phonics'>('vocab');
+  const [mobileView, setMobileView] = useState<'vocab' | 'phonics' | 'writing'>('vocab');
+  const [sideTab, setSideTab] = useState<'phonics' | 'writing'>('phonics');
 
   const safeIndex = Math.min(index, Math.max(0, vocabulary.length - 1));
   const current = vocabulary[safeIndex];
@@ -34,7 +50,8 @@ export function VocabularyFlashcardDeck({
   useEffect(() => {
     setIndex(0);
     setMobileView('vocab');
-  }, [vocabulary]);
+    setSideTab(phonicsFocus ? 'phonics' : 'writing');
+  }, [vocabulary, phonicsFocus]);
 
   useEffect(() => {
     setHintRevealed(arabicSupportLevel === 'always');
@@ -52,6 +69,8 @@ export function VocabularyFlashcardDeck({
 
   const isPrimary = cycle === 'primary';
   const hasPhonics = Boolean(phonicsFocus);
+  const hasWriting = Boolean(handwritingPractice);
+  const hasSidePanel = hasPhonics || hasWriting;
 
   return (
     <div className="space-y-4">
@@ -83,13 +102,17 @@ export function VocabularyFlashcardDeck({
         </div>
       </div>
 
-      {/* Mobile-only clean segmented switch between Vocabulary & Phonics */}
-      {hasPhonics && (
-        <div className="grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1 lg:hidden">
+      {/* Mobile-only clean segmented switch between Vocabulary, Phonics & Handwriting */}
+      {hasSidePanel && (
+        <div
+          className={`grid gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1 lg:hidden ${
+            hasPhonics && hasWriting ? 'grid-cols-3' : 'grid-cols-2'
+          }`}
+        >
           <button
             type="button"
             onClick={() => setMobileView('vocab')}
-            className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+            className={`min-h-[40px] rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
               mobileView === 'vocab'
                 ? 'bg-[#2563EB] text-white dark:bg-blue-600'
                 : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
@@ -97,29 +120,53 @@ export function VocabularyFlashcardDeck({
           >
             {t.vocabularyHeading}
           </button>
-          <button
-            type="button"
-            onClick={() => setMobileView('phonics')}
-            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
-              mobileView === 'phonics'
-                ? 'bg-[#2563EB] text-white dark:bg-blue-600'
-                : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{t.phonicsHeading}</span>
-          </button>
+
+          {hasPhonics && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileView('phonics');
+                setSideTab('phonics');
+              }}
+              className={`inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+                mobileView === 'phonics'
+                  ? 'bg-[#2563EB] text-white dark:bg-blue-600'
+                  : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{t.phonicsHeading}</span>
+            </button>
+          )}
+
+          {hasWriting && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileView('writing');
+                setSideTab('writing');
+              }}
+              className={`inline-flex min-h-[40px] items-center justify-center gap-1 rounded-xl px-2.5 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+                mobileView === 'writing'
+                  ? 'bg-[#2563EB] text-white dark:bg-blue-600'
+                  : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
+            >
+              <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <span className="truncate">{t.handwritingTraceTitle}</span>
+            </button>
+          )}
         </div>
       )}
 
-      <div className={`grid grid-cols-1 gap-4 ${hasPhonics ? 'lg:grid-cols-12' : ''}`}>
+      <div className={`grid grid-cols-1 gap-4 ${hasSidePanel ? 'lg:grid-cols-12 items-start' : ''}`}>
         {/* Clean Floating Flashcard */}
         <div
           className={`rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 sm:p-7 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] flex flex-col justify-between gap-5 ${
-            hasPhonics ? 'lg:col-span-8' : ''
-          } ${hasPhonics && mobileView !== 'vocab' ? 'hidden lg:flex' : 'flex'}`}
+            hasSidePanel ? 'lg:col-span-7' : ''
+          } ${hasSidePanel && mobileView !== 'vocab' ? 'hidden lg:flex' : 'flex'}`}
         >
-          {/* Prompt Header + Circular Blue Speaker Button (matches reference screen) */}
+          {/* Prompt Header + Circular Blue Speaker Button */}
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0 flex-1 space-y-1.5 text-start">
               <div className="flex flex-wrap items-center gap-2.5">
@@ -212,43 +259,116 @@ export function VocabularyFlashcardDeck({
           </div>
         </div>
 
-        {/* Phonics Focus Card */}
-        {phonicsFocus && (
+        {/* Side Panel: Interactive Phonics Sound Board + Handwriting Tracing Pad */}
+        {hasSidePanel && (
           <div
-            className={`flex-col justify-center lg:col-span-4 ${
-              mobileView === 'phonics' ? 'flex' : 'hidden lg:flex'
+            className={`flex-col gap-3 lg:col-span-5 ${
+              mobileView !== 'vocab' ? 'flex' : 'hidden lg:flex'
             }`}
           >
-            <div className="rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] space-y-3">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3">
-                <h4 className="flex items-center gap-2 text-sm font-extrabold text-[var(--lk-text)] leading-normal">
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-sky-400" aria-hidden="true" />
-                  <span>{t.phonicsHeading}</span>
-                </h4>
+            {hasPhonics && hasWriting && (
+              <div className="hidden lg:grid grid-cols-2 gap-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-1">
                 <button
                   type="button"
-                  onClick={() => onSpeak(phonicsFocus.examples.join(', '))}
-                  aria-label={t.listenBtn}
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 cursor-pointer"
+                  onClick={() => {
+                    onPlayTap();
+                    setSideTab('phonics');
+                  }}
+                  className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+                    sideTab === 'phonics'
+                      ? 'bg-[#2563EB] text-white dark:bg-blue-600'
+                      : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
                 >
-                  <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  <Sparkles className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.phonicsHeading}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPlayTap();
+                    setSideTab('writing');
+                  }}
+                  className={`inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold whitespace-nowrap transition-colors cursor-pointer ${
+                    sideTab === 'writing'
+                      ? 'bg-[#2563EB] text-white dark:bg-blue-600'
+                      : 'text-[var(--lk-text)] hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <PenTool className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.handwritingTraceTitle}</span>
                 </button>
               </div>
-              <LtrText as="p" className="text-base font-extrabold text-[#2563EB] dark:text-sky-400">
-                {phonicsFocus.targetSounds.join(' · ')}
-              </LtrText>
-              <LtrText as="p" className="text-sm font-medium leading-relaxed text-[var(--lk-text)]">
-                {phonicsFocus.examples.join(' · ')}
-              </LtrText>
-              {phonicsFocus.note && (
-                <LtrText as="p" className="text-xs leading-relaxed text-[var(--lk-muted)] border-t border-slate-100 dark:border-slate-700/70 pt-2.5">
-                  {phonicsFocus.note}
+            )}
+
+            {phonicsFocus && (mobileView === 'phonics' || (mobileView === 'vocab' && sideTab === 'phonics')) && (
+              <div className="rounded-3xl border border-slate-200/80 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] p-5 shadow-[0_2px_0_0_rgba(148,163,184,0.16)] space-y-3.5">
+                <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-700/70 pb-3">
+                  <h4 className="flex items-center gap-2 text-sm font-extrabold text-[var(--lk-text)] leading-normal">
+                    <Sparkles className="h-4 w-4 shrink-0 text-[#2563EB] dark:text-sky-400" aria-hidden="true" />
+                    <span>{t.phonicsHeading}</span>
+                  </h4>
+                  <button
+                    type="button"
+                    onClick={() => onSpeak(phonicsFocus.examples.join(', '))}
+                    aria-label={t.listenBtn}
+                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EBF3FF] text-[#2563EB] hover:bg-[#DBEAFE] dark:bg-sky-950/60 dark:text-sky-400 cursor-pointer"
+                  >
+                    <Volume2 className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <LtrText as="p" className="text-base font-extrabold text-[#2563EB] dark:text-sky-400">
+                  {phonicsFocus.targetSounds.join(' · ')}
                 </LtrText>
+
+                <p className="text-[11px] font-semibold text-[var(--lk-muted)]">
+                  {t.phonicsTapToHearHint}
+                </p>
+
+                <div className="flex flex-wrap gap-2" dir="ltr">
+                  {phonicsFocus.examples.map((exampleWord) => (
+                    <button
+                      key={exampleWord}
+                      type="button"
+                      onClick={() => {
+                        onPlayTap();
+                        onSpeak(exampleWord);
+                      }}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-[#F8FAFC] dark:bg-[var(--lk-surface-alt)] px-3 py-1.5 text-sm font-bold text-[var(--lk-text)] hover:border-[#2563EB] hover:bg-[#EBF3FF] dark:hover:bg-sky-950/50 transition-colors cursor-pointer"
+                    >
+                      <Volume2 className="h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-sky-400" aria-hidden="true" />
+                      <span>{exampleWord}</span>
+                    </button>
+                  ))}
+                </div>
+
+                {phonicsFocus.note && (
+                  <LtrText
+                    as="p"
+                    className="text-xs leading-relaxed text-[var(--lk-muted)] border-t border-slate-100 dark:border-slate-700/70 pt-2.5"
+                  >
+                    {phonicsFocus.note}
+                  </LtrText>
+                )}
+              </div>
+            )}
+
+            {handwritingPractice &&
+              (mobileView === 'writing' || (mobileView === 'vocab' && (sideTab === 'writing' || !hasPhonics))) && (
+                <InteractiveLetterTracePad
+                  handwritingPractice={handwritingPractice}
+                  uiLanguage={uiLanguage}
+                  onSpeak={onSpeak}
+                  onPlayTap={onPlayTap}
+                  onPlaySuccess={onPlaySuccess}
+                  t={t}
+                />
               )}
-            </div>
           </div>
         )}
       </div>
     </div>
   );
 }
+

@@ -182,6 +182,9 @@ export interface TranslationDictionary {
   drawEnhancingBtn: string;
   drawEnhancedBadge: string;
   drawNeedSketchHint: string;
+  drawStrokeColorLabel: string;
+  drawStrokeSizeLabel: string;
+  drawCustomColorLabel: string;
   aiUnavailableError: string;
   aiQuotaError: string;
   aiGenericError: string;
@@ -315,6 +318,23 @@ export interface TranslationDictionary {
   lessonWrongTitle: string;
   lessonRetryBtn: string;
   lessonChooseCorrectPrompt: string;
+  handwritingTraceTitle: string;
+  handwritingClearBtn: string;
+  handwritingTapLetterHint: string;
+  handwritingGuideLabel: string;
+  handwritingPracticedBtn: string;
+  handwritingDoneFeedback: string;
+  phonicsTapToHearHint: string;
+  practiceKindLabels: {
+    meaning: string;
+    gap_fill: string;
+    word_order: string;
+    phonics: string;
+    intruder: string;
+    spelling_puzzle: string;
+    true_false: string;
+    dialogue_order: string;
+  };
 }
 
 export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
@@ -522,6 +542,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawEnhancingBtn: 'جاري إبداع الرسمة...',
     drawEnhancedBadge: 'تم إبداع الرسمة وتطويرها!',
     drawNeedSketchHint: 'ارسم شكلاً أو خطاً على اللوحة أولاً ليُبدع الذكاء الاصطناعي في تعديلها.',
+    drawStrokeColorLabel: 'لون الخط',
+    drawStrokeSizeLabel: 'الحجم',
+    drawCustomColorLabel: 'لون مخصص',
     aiUnavailableError: 'ميزة الذكاء الاصطناعي غير مفعلة حالياً لأن مفتاح الخدمة غير مضاف على الخادم.',
     aiQuotaError: 'تم الوصول إلى الحد المؤقت لطلبات الذكاء الاصطناعي. يرجى المحاولة بعد قليل.',
     aiGenericError: 'تعذّر الاتصال بخدمة التحليل حالياً. حاول مرة أخرى بعد لحظات.',
@@ -655,6 +678,23 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     lessonWrongTitle: 'حاول مرة أخرى',
     lessonRetryBtn: 'المحاولة مجدداً',
     lessonChooseCorrectPrompt: 'اختر الإجابة الصحيحة',
+    handwritingTraceTitle: 'لوحة تتبع الحروف',
+    handwritingClearBtn: 'مسح اللوحة',
+    handwritingTapLetterHint: 'اضغط على الحرف لسماعه ثم ارسمه على السطور الإنجليزية:',
+    handwritingGuideLabel: 'الخط الإرشادي',
+    handwritingPracticedBtn: 'أتقنت هذا الحرف',
+    handwritingDoneFeedback: 'رائع! واصل التدريب على بقية الحروف.',
+    phonicsTapToHearHint: 'اضغط على أي كلمة لسماع الصوت بوضوح:',
+    practiceKindLabels: {
+      meaning: 'المعنى والمفردات',
+      gap_fill: 'إكمال الجملة',
+      word_order: 'ترتيب الكلمات',
+      phonics: 'الأصوات والنطق',
+      intruder: 'استخرج الكلمة الدخيلة',
+      spelling_puzzle: 'لغز الحروف والإملاء',
+      true_false: 'صح أم خطأ',
+      dialogue_order: 'ترتيب الحوار',
+    },
   },
   fr: {
     brandName: 'LinguaKids AI',
@@ -860,6 +900,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawEnhancingBtn: 'Création en cours...',
     drawEnhancedBadge: 'Dessin transformé avec créativité !',
     drawNeedSketchHint: 'Dessine d’abord un trait sur la toile pour que l’IA puisse le transformer.',
+    drawStrokeColorLabel: 'Couleur',
+    drawStrokeSizeLabel: 'Taille',
+    drawCustomColorLabel: 'Couleur libre',
     aiUnavailableError: 'La fonction IA n’est pas configurée sur le serveur pour le moment.',
     aiQuotaError: 'Limite temporaire d’appels IA atteinte. Veuillez réessayer plus tard.',
     aiGenericError: 'Impossible de joindre le service IA pour le moment. Réessayez bientôt.',
@@ -993,6 +1036,23 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     lessonWrongTitle: 'Pas tout à fait',
     lessonRetryBtn: 'Réessayer',
     lessonChooseCorrectPrompt: 'Choisissez la bonne réponse',
+    handwritingTraceTitle: 'Atelier d’écriture guidée',
+    handwritingClearBtn: 'Effacer',
+    handwritingTapLetterHint: 'Touchez une lettre pour l’écouter puis tracez-la sur les lignes :',
+    handwritingGuideLabel: 'Modèle',
+    handwritingPracticedBtn: 'Lettre tracée',
+    handwritingDoneFeedback: 'Bravo ! Continue avec les autres lettres.',
+    phonicsTapToHearHint: 'Touchez chaque mot pour écouter le son :',
+    practiceKindLabels: {
+      meaning: 'Vocabulaire',
+      gap_fill: 'Compléter',
+      word_order: 'Ordre des mots',
+      phonics: 'Phonétique',
+      intruder: 'Trouver l’intrus',
+      spelling_puzzle: 'Lettre manquante',
+      true_false: 'Vrai ou Faux',
+      dialogue_order: 'Ordre du dialogue',
+    },
   },
   en: {
     brandName: 'LinguaKids AI',
@@ -1198,6 +1258,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawEnhancingBtn: 'Reimagining...',
     drawEnhancedBadge: 'Artwork creatively enhanced!',
     drawNeedSketchHint: 'Draw a quick sketch on the canvas first so AI can enhance it!',
+    drawStrokeColorLabel: 'Line color',
+    drawStrokeSizeLabel: 'Size',
+    drawCustomColorLabel: 'Custom color',
     aiUnavailableError: 'The AI service is not configured with a server API key yet.',
     aiQuotaError: 'AI request quota reached temporarily. Please try again shortly.',
     aiGenericError: 'Could not reach the AI service right now. Please try again in a moment.',
@@ -1331,5 +1394,22 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     lessonWrongTitle: 'Try again',
     lessonRetryBtn: 'Try again',
     lessonChooseCorrectPrompt: 'Choose the correct answer',
+    handwritingTraceTitle: 'Letter Tracing Pad',
+    handwritingClearBtn: 'Clear',
+    handwritingTapLetterHint: 'Tap a letter to hear it, then trace it on the English lines:',
+    handwritingGuideLabel: 'Guide',
+    handwritingPracticedBtn: 'Practiced!',
+    handwritingDoneFeedback: 'Nice handwriting! Keep practicing the next letter.',
+    phonicsTapToHearHint: 'Tap any word to hear the target sound:',
+    practiceKindLabels: {
+      meaning: 'Meaning Check',
+      gap_fill: 'Fill in the Blank',
+      word_order: 'Word Order',
+      phonics: 'Phonics Sound',
+      intruder: 'Odd One Out',
+      spelling_puzzle: 'Letter & Word Puzzle',
+      true_false: 'True or False',
+      dialogue_order: 'Dialogue Order',
+    },
   },
 };

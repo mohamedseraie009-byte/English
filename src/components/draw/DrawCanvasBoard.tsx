@@ -4,6 +4,7 @@ import {
   Minimize2,
   PaintBucket,
   Paintbrush,
+  Palette,
   RotateCcw,
   Undo2,
 } from 'lucide-react';
@@ -55,7 +56,7 @@ interface DrawCanvasBoardProps {
   t: TranslationDictionary;
 }
 
-const BRUSH_SIZES = [5, 10, 18] as const;
+const BRUSH_SIZE_PRESETS = [3, 7, 12, 20, 30] as const;
 
 export const DrawCanvasBoard = forwardRef<DrawCanvasHandle, DrawCanvasBoardProps>(
   function DrawCanvasBoard(
@@ -90,10 +91,8 @@ export const DrawCanvasBoard = forwardRef<DrawCanvasHandle, DrawCanvasBoardProps
 
     const [tool, setTool] = useState<DrawToolMode>(mode === 'guided_color' ? 'fill' : 'brush');
     const [selectedHex, setSelectedHex] = useState<string>(DRAW_COLOR_PALETTE[0].hex);
-    const [brushSizeIdx, setBrushSizeIdx] = useState<number>(1);
+    const [brushSize, setBrushSize] = useState<number>(8);
     const [canUndo, setCanUndo] = useState(false);
-
-    const brushSize = BRUSH_SIZES[brushSizeIdx] ?? 10;
 
     const getCtx = useCallback((): CanvasRenderingContext2D | null => {
       if (ctxRef.current && ctxRef.current.canvas === canvasRef.current) {
@@ -398,7 +397,10 @@ export const DrawCanvasBoard = forwardRef<DrawCanvasHandle, DrawCanvasBoardProps
       onStrokeEnd?.(hasDrawnRef.current || historyRef.current.length > 0);
     };
 
-    const brushDotDiameter = brushSizeIdx === 0 ? 6 : brushSizeIdx === 1 ? 10 : 14;
+    const previewDotSize = Math.max(4, Math.min(18, Math.round(brushSize * 0.55)));
+    const isPresetColor = DRAW_COLOR_PALETTE.some(
+      (c) => c.hex.toLowerCase() === selectedHex.toLowerCase()
+    );
 
     return (
       <div className="relative flex flex-1 min-h-0 flex-col gap-1.5">
@@ -455,24 +457,6 @@ export const DrawCanvasBoard = forwardRef<DrawCanvasHandle, DrawCanvasBoardProps
             >
               <Eraser className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
-
-            {tool !== 'fill' && (
-              <button
-                type="button"
-                title={`Brush size ${brushSize}`}
-                aria-label={`Brush size ${brushSize}`}
-                onClick={() => {
-                  onPlayTap();
-                  setBrushSizeIdx((prev) => (prev + 1) % BRUSH_SIZES.length);
-                }}
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--lk-surface-alt)] hover:bg-[var(--lk-accent-soft)] cursor-pointer"
-              >
-                <span
-                  className="block rounded-full bg-[var(--lk-text)]"
-                  style={{ width: brushDotDiameter, height: brushDotDiameter }}
-                />
-              </button>
-            )}
 
             <span className="mx-0.5 h-4 w-px bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
 
@@ -541,37 +525,136 @@ export const DrawCanvasBoard = forwardRef<DrawCanvasHandle, DrawCanvasBoardProps
             className="block h-full w-full touch-none cursor-crosshair select-none"
           />
 
-          {/* Compact Floating Circular Color Swatches anchored cleanly at bottom center */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-2.5 flex justify-center px-2">
-            <div className="pointer-events-auto flex max-w-full items-center gap-1.5 overflow-x-auto rounded-full border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-slate-900/90 px-2.5 py-1.5 shadow-md backdrop-blur-xs">
-              {DRAW_COLOR_PALETTE.map((swatch) => {
-                const active = selectedHex === swatch.hex && tool !== 'eraser';
-                const label =
-                  uiLanguage === 'ar'
-                    ? swatch.nameAr
-                    : uiLanguage === 'fr'
-                      ? swatch.nameFr
-                      : swatch.name;
-                return (
-                  <button
-                    key={swatch.id}
-                    type="button"
-                    title={`${swatch.name} (${label})`}
-                    aria-label={`${swatch.name} (${label})`}
-                    onClick={() => {
-                      setSelectedHex(swatch.hex);
-                      if (tool === 'eraser') setTool('brush');
-                      onSpeak(swatch.name);
-                    }}
-                    className={`h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer ${
-                      active
-                        ? 'scale-120 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1'
-                        : 'border-slate-900/15 hover:scale-110'
-                    }`}
-                    style={{ backgroundColor: swatch.hex }}
+          {/* Compact Floating Line Color & Stroke Size Dock anchored cleanly at bottom center */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-2 flex justify-center px-2">
+            <div className="pointer-events-auto flex max-w-full flex-col gap-1.5 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-slate-900/92 px-2.5 py-2 shadow-md backdrop-blur-xs">
+              {/* Row 1: Stroke Size (الحجم) */}
+              {tool !== 'fill' && (
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span
+                      className="inline-block rounded-full border border-slate-900/15 dark:border-white/25 shrink-0"
+                      style={{
+                        width: previewDotSize,
+                        height: previewDotSize,
+                        backgroundColor: tool === 'eraser' ? '#f43f5e' : selectedHex,
+                      }}
+                    />
+                    <span className="text-[11px] font-extrabold text-[var(--lk-muted)]">
+                      {t.drawStrokeSizeLabel}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-1">
+                    {BRUSH_SIZE_PRESETS.map((sz) => {
+                      const dotPx = Math.max(4, Math.min(14, Math.round(sz * 0.45)));
+                      const active = brushSize === sz;
+                      return (
+                        <button
+                          key={sz}
+                          type="button"
+                          title={`${t.drawStrokeSizeLabel}: ${sz}px`}
+                          aria-label={`${t.drawStrokeSizeLabel} ${sz}`}
+                          onClick={() => {
+                            onPlayTap();
+                            setBrushSize(sz);
+                          }}
+                          className={`flex h-6 w-6 items-center justify-center rounded-full border transition-colors cursor-pointer ${
+                            active
+                              ? 'border-[var(--lk-accent)] bg-[var(--lk-accent-soft)]'
+                              : 'border-transparent hover:bg-[var(--lk-surface-alt)]'
+                          }`}
+                        >
+                          <span
+                            className="block rounded-full bg-[var(--lk-text)]"
+                            style={{ width: dotPx, height: dotPx }}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <input
+                    type="range"
+                    min={2}
+                    max={36}
+                    value={brushSize}
+                    aria-label={t.drawStrokeSizeLabel}
+                    onChange={(e) => setBrushSize(Number(e.target.value))}
+                    className="w-16 sm:w-24 accent-[var(--lk-accent)] cursor-pointer"
                   />
-                );
-              })}
+
+                  <span className="w-8 text-end font-mono-tabular text-[11px] font-bold text-[var(--lk-text)]">
+                    {brushSize}px
+                  </span>
+                </div>
+              )}
+
+              {/* Row 2: Line Color (لون الخط) */}
+              <div className="flex items-center gap-1.5 overflow-x-auto py-0.5">
+                <span className="shrink-0 text-[11px] font-extrabold text-[var(--lk-muted)] pe-1">
+                  {t.drawStrokeColorLabel}
+                </span>
+
+                {DRAW_COLOR_PALETTE.map((swatch) => {
+                  const active =
+                    selectedHex.toLowerCase() === swatch.hex.toLowerCase() && tool !== 'eraser';
+                  const label =
+                    uiLanguage === 'ar'
+                      ? swatch.nameAr
+                      : uiLanguage === 'fr'
+                        ? swatch.nameFr
+                        : swatch.name;
+                  return (
+                    <button
+                      key={swatch.id}
+                      type="button"
+                      title={`${swatch.name} (${label})`}
+                      aria-label={`${swatch.name} (${label})`}
+                      onClick={() => {
+                        setSelectedHex(swatch.hex);
+                        if (tool === 'eraser') setTool('brush');
+                        onSpeak(swatch.name);
+                      }}
+                      className={`h-6 w-6 shrink-0 rounded-full border transition-transform cursor-pointer ${
+                        active
+                          ? 'scale-115 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1'
+                          : 'border-slate-900/15 hover:scale-110'
+                      }`}
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                  );
+                })}
+
+                {/* Custom Line Color Picker */}
+                <label
+                  title={t.drawCustomColorLabel}
+                  aria-label={t.drawCustomColorLabel}
+                  className={`relative flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-transform cursor-pointer ${
+                    !isPresetColor && tool !== 'eraser'
+                      ? 'scale-115 border-slate-900 dark:border-white ring-2 ring-[var(--lk-accent)] ring-offset-1'
+                      : 'border-slate-300 dark:border-slate-600 hover:scale-110'
+                  }`}
+                  style={{
+                    background:
+                      !isPresetColor && tool !== 'eraser'
+                        ? selectedHex
+                        : 'conic-gradient(#ef4444, #facc15, #22c55e, #06b6d4, #3b82f6, #a855f7, #ef4444)',
+                  }}
+                >
+                  <Palette className="h-3 w-3 text-white drop-shadow-xs" aria-hidden="true" />
+                  <input
+                    type="color"
+                    value={selectedHex}
+                    aria-label={t.drawCustomColorLabel}
+                    onChange={(e) => {
+                      setSelectedHex(e.target.value);
+                      if (tool === 'eraser') setTool('brush');
+                    }}
+                    className="sr-only"
+                  />
+                </label>
+              </div>
             </div>
           </div>
         </div>
