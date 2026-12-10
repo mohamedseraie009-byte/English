@@ -260,6 +260,18 @@ export interface TranslationDictionary {
   settingsLanguageVoiceTitle: string;
   settingsInterfaceLangLabel: string;
   settingsLearningPrefsTitle: string;
+  settingsApiTitle: string;
+  settingsApiDesc: string;
+  settingsApiUrlLabel: string;
+  settingsApiUrlPlaceholder: string;
+  settingsApiSaveTestBtn: string;
+  settingsApiResetBtn: string;
+  settingsApiTestingLabel: string;
+  settingsApiConnectedMsg: string;
+  settingsApiUnavailableMsg: string;
+  settingsApiOfflineMsg: string;
+  settingsApiInvalidUrlMsg: string;
+  settingsApiSecurityNote: string;
   homeQuickStartHint: string;
   homeReviewSummary: string;
   openMenuLabel: string;
@@ -588,6 +600,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsLanguageVoiceTitle: 'اللغة واللهجة الصوتية',
     settingsInterfaceLangLabel: 'لغة واجهة التطبيق:',
     settingsLearningPrefsTitle: 'الصوت ودعم التعلّم',
+    settingsApiTitle: 'اتصال خادم الذكاء الاصطناعي (API)',
+    settingsApiDesc: 'أضف رابط خادم التطبيق المستضاف لتفعيل المحادثة الذكية والتعرف على الرسم داخل نسخة الهاتف (APK)، أو اتركه فارغاً لاستخدام الخادم الافتراضي.',
+    settingsApiUrlLabel: 'رابط خادم API (اختياري):',
+    settingsApiUrlPlaceholder: 'https://your-server.example.com',
+    settingsApiSaveTestBtn: 'حفظ وفحص الاتصال',
+    settingsApiResetBtn: 'الافتراضي',
+    settingsApiTestingLabel: 'جارٍ فحص الخادم...',
+    settingsApiConnectedMsg: 'متصل بنجاح والذكاء الاصطناعي جاهز للعمل.',
+    settingsApiUnavailableMsg: 'تعذّر الاتصال بخادم API أو مفتاح الذكاء الاصطناعي غير مضبوط على الخادم.',
+    settingsApiOfflineMsg: 'لا يوجد اتصال بالإنترنت حالياً.',
+    settingsApiInvalidUrlMsg: 'يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.',
+    settingsApiSecurityNote: 'حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.',
     homeQuickStartHint: 'اختر النشاط الذي تريد البدء به الآن',
     homeReviewSummary: 'مراجعة ذكية متباعدة لترسيخ كلمات هذا المستوى.',
     openMenuLabel: 'فتح القائمة الجانبية',
@@ -914,6 +938,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsLanguageVoiceTitle: 'Langue et accent vocal',
     settingsInterfaceLangLabel: 'Langue de l’interface :',
     settingsLearningPrefsTitle: 'Audio et aide pédagogique',
+    settingsApiTitle: 'Connexion au serveur API IA',
+    settingsApiDesc: 'Indiquez l’URL du serveur hébergé pour activer le tuteur et la vision IA dans l’APK Android, ou laissez vide pour l’origine par défaut.',
+    settingsApiUrlLabel: 'URL du serveur API (optionnel) :',
+    settingsApiUrlPlaceholder: 'https://your-server.example.com',
+    settingsApiSaveTestBtn: 'Enregistrer et tester',
+    settingsApiResetBtn: 'Réinitialiser',
+    settingsApiTestingLabel: 'Vérification...',
+    settingsApiConnectedMsg: 'Connecté — le serveur IA est actif et prêt.',
+    settingsApiUnavailableMsg: 'Serveur API inaccessible ou clé Gemini absente sur le serveur.',
+    settingsApiOfflineMsg: 'Vous êtes actuellement hors ligne.',
+    settingsApiInvalidUrlMsg: 'Veuillez saisir une URL valide commençant par https:// ou http://.',
+    settingsApiSecurityNote: 'Sécurité : les clés API secrètes restent uniquement sur le serveur.',
     homeQuickStartHint: 'Choisissez votre activité pour commencer',
     homeReviewSummary: 'Révision espacée intelligente pour mémoriser durablement.',
     openMenuLabel: 'Ouvrir le menu latéral',
@@ -1240,6 +1276,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsLanguageVoiceTitle: 'Language & Speech Accent',
     settingsInterfaceLangLabel: 'Interface language:',
     settingsLearningPrefsTitle: 'Audio & Learning Preferences',
+    settingsApiTitle: 'AI Backend API Connection',
+    settingsApiDesc: 'Enter your hosted server URL to enable live AI chat and drawing vision inside the Android APK, or leave empty to use the default origin.',
+    settingsApiUrlLabel: 'Backend API server URL (optional):',
+    settingsApiUrlPlaceholder: 'https://your-server.example.com',
+    settingsApiSaveTestBtn: 'Save & Test Connection',
+    settingsApiResetBtn: 'Reset',
+    settingsApiTestingLabel: 'Checking...',
+    settingsApiConnectedMsg: 'Connected — AI server is online and ready.',
+    settingsApiUnavailableMsg: 'API server unreachable or AI key is not configured on the server.',
+    settingsApiOfflineMsg: 'You are currently offline.',
+    settingsApiInvalidUrlMsg: 'Please enter a valid URL starting with https:// or http://, or leave empty.',
+    settingsApiSecurityNote: 'Security: secret API keys stay strictly on the server and are never entered in client UI.',
     homeQuickStartHint: 'Pick an activity to jump right in',
     homeReviewSummary: 'Smart spaced-repetition flashcards to lock in level words.',
     openMenuLabel: 'Open navigation menu',

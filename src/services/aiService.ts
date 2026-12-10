@@ -71,11 +71,68 @@ export class OfflineOrAiError extends Error {
 }
 
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
-const NORMALIZED_API_BASE = RAW_API_BASE.replace(/\/+$/, '');
+const DEFAULT_API_BASE = RAW_API_BASE.replace(/\/+$/, '');
+const API_BASE_STORAGE_KEY = 'linguakids_api_base_url';
+
+export function normalizeApiBaseUrl(rawUrl: string): string {
+  const trimmed = rawUrl.trim().replace(/\/+$/, '');
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return '';
+    }
+    return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, '');
+  } catch {
+    return '';
+  }
+}
+
+export function getStoredApiBaseUrl(): string {
+  if (typeof window === 'undefined') return '';
+  try {
+    return normalizeApiBaseUrl(window.localStorage.getItem(API_BASE_STORAGE_KEY) ?? '');
+  } catch {
+    return '';
+  }
+}
+
+export function getEffectiveApiBaseUrl(): string {
+  return getStoredApiBaseUrl() || DEFAULT_API_BASE;
+}
+
+export function setStoredApiBaseUrl(rawUrl: string): { ok: boolean; normalized: string } {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.removeItem(API_BASE_STORAGE_KEY);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+    return { ok: true, normalized: '' };
+  }
+
+  const normalized = normalizeApiBaseUrl(trimmed);
+  if (!normalized) {
+    return { ok: false, normalized: '' };
+  }
+
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(API_BASE_STORAGE_KEY, normalized);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+  return { ok: true, normalized };
+}
 
 export function buildApiUrl(route: string): string {
   const normalizedRoute = route.startsWith('/') ? route : `/${route}`;
-  return NORMALIZED_API_BASE ? `${NORMALIZED_API_BASE}${normalizedRoute}` : normalizedRoute;
+  const base = getEffectiveApiBaseUrl();
+  return base ? `${base}${normalizedRoute}` : normalizedRoute;
 }
 
 function classifyErrorCode(status: number, errorField?: unknown): AiErrorCode {
@@ -85,7 +142,7 @@ function classifyErrorCode(status: number, errorField?: unknown): AiErrorCode {
 }
 
 function isNativeWebViewWithoutApiBase(): boolean {
-  if (NORMALIZED_API_BASE || typeof window === 'undefined') return false;
+  if (getEffectiveApiBaseUrl() || typeof window === 'undefined') return false;
   const { protocol, hostname, port } = window.location;
   const isCapacitorOrigin =
     protocol === 'capacitor:' ||
