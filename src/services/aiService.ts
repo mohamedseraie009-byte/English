@@ -1,0 +1,236 @@
+import type { LevelId } from '../types/curriculum';
+
+export interface TutorChatRequest {
+  levelId: LevelId;
+  message: string;
+  scenarioContext?: string;
+  learnerName?: string;
+  allowedWords?: string[];
+  arabicSupportLevel?: 'always' | 'when_needed' | 'minimal';
+  history?: Array<{ role: 'user' | 'model'; text: string }>;
+}
+
+export interface TutorChatResponse {
+  reply: string;
+  recastCorrection?: string;
+  arabicTip?: string;
+  suggestedReplies?: string[];
+  model?: string;
+}
+
+export interface VisionAnalyzeRequest {
+  levelId: LevelId;
+  mode: 'guided_color' | 'free_draw' | 'describe_picture';
+  imageBase64: string;
+  mimeType?: 'image/png' | 'image/jpeg';
+  targetPrompt?: string;
+  userDescription?: string;
+  learnerName?: string;
+  arabicSupportLevel?: 'always' | 'when_needed' | 'minimal';
+}
+
+export interface VisionAnalyzeResponse {
+  identifiedWord: string;
+  simpleSentence: string;
+  encouragement: string;
+  grammarTip?: string;
+  arabicHint?: string;
+  score?: number;
+}
+
+export interface VisionEnhanceRequest {
+  levelId: LevelId;
+  imageBase64: string;
+  mimeType?: 'image/png' | 'image/jpeg';
+  learnerName?: string;
+  creativeStyle?: 'storybook' | 'cartoon' | 'space' | 'nature';
+}
+
+export interface VisionEnhanceResponse {
+  title: string;
+  englishSentence: string;
+  arabicNote?: string;
+  svgArtwork: string;
+}
+
+export interface ServerHealthStatus {
+  ok: boolean;
+  model: string;
+  aiConfigured: boolean;
+}
+
+export type AiErrorCode = 'OFFLINE' | 'AI_UNAVAILABLE' | 'QUOTA_EXCEEDED' | 'REQUEST_FAILED';
+
+export class OfflineOrAiError extends Error {
+  code: AiErrorCode;
+
+  constructor(code: AiErrorCode, message: string) {
+    super(message);
+    this.code = code;
+  }
+}
+
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
+const NORMALIZED_API_BASE = RAW_API_BASE.replace(/\/+$/, '');
+
+export function buildApiUrl(route: string): string {
+  const normalizedRoute = route.startsWith('/') ? route : `/${route}`;
+  return NORMALIZED_API_BASE ? `${NORMALIZED_API_BASE}${normalizedRoute}` : normalizedRoute;
+}
+
+function classifyErrorCode(status: number, errorField?: unknown): AiErrorCode {
+  if (status === 503 || errorField === 'AI_UNAVAILABLE') return 'AI_UNAVAILABLE';
+  if (status === 429) return 'QUOTA_EXCEEDED';
+  return 'REQUEST_FAILED';
+}
+
+function isNativeWebViewWithoutApiBase(): boolean {
+  if (NORMALIZED_API_BASE || typeof window === 'undefined') return false;
+  const { protocol, hostname, port } = window.location;
+  const isCapacitorOrigin =
+    protocol === 'capacitor:' ||
+    protocol === 'ionic:' ||
+    (protocol === 'https:' && hostname === 'localhost' && !port);
+  return isCapacitorOrigin;
+}
+
+async function readJsonPayload<T>(res: Response): Promise<(Partial<T> & { error?: string; message?: string }) | null> {
+  const contentType = res.headers.get('content-type') ?? '';
+  if (!contentType.toLowerCase().includes('application/json')) {
+    return null;
+  }
+  try {
+    return (await res.json()) as Partial<T> & { error?: string; message?: string };
+  } catch {
+    return null;
+  }
+}
+
+export const aiService = {
+  async checkHealth(): Promise<ServerHealthStatus> {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      return { ok: false, model: 'offline', aiConfigured: false };
+    }
+    if (isNativeWebViewWithoutApiBase()) {
+      return { ok: false, model: 'standalone-apk', aiConfigured: false };
+    }
+    try {
+      const res = await fetch(buildApiUrl('/api/health'));
+      if (!res.ok) {
+        return { ok: false, model: 'unavailable', aiConfigured: false };
+      }
+      const data = await readJsonPayload<ServerHealthStatus>(res);
+      if (!data || typeof data.ok !== 'boolean') {
+        return { ok: false, model: 'unavailable', aiConfigured: false };
+      }
+      return data as ServerHealthStatus;
+    } catch {
+      return { ok: false, model: 'offline', aiConfigured: false };
+    }
+  },
+
+  async sendTutorMessage(payload: TutorChatRequest): Promise<TutorChatResponse> {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new OfflineOrAiError(
+        'OFFLINE',
+        'You are currently offline. AI tutor chat resumes automatically when you reconnect.'
+      );
+    }
+    if (isNativeWebViewWithoutApiBase()) {
+      throw new OfflineOrAiError(
+        'AI_UNAVAILABLE',
+        'Live AI chat requires VITE_API_BASE_URL to be configured when building the APK. Offline lessons, speech, and games remain available.'
+      );
+    }
+
+    const res = await fetch(buildApiUrl('/api/tutor/chat'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await readJsonPayload<TutorChatResponse>(res);
+    if (!data) {
+      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI service is unavailable right now.');
+    }
+
+    if (!res.ok) {
+      throw new OfflineOrAiError(
+        classifyErrorCode(res.status, data?.error),
+        typeof data?.message === 'string' ? data.message : 'Unable to reach AI tutor right now.'
+      );
+    }
+
+    return data as TutorChatResponse;
+  },
+
+  async analyzeDrawing(params: VisionAnalyzeRequest): Promise<VisionAnalyzeResponse> {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new OfflineOrAiError(
+        'OFFLINE',
+        'You are offline. Drawing canvas still works locally, and AI recognition needs an internet connection.'
+      );
+    }
+    if (isNativeWebViewWithoutApiBase()) {
+      throw new OfflineOrAiError(
+        'AI_UNAVAILABLE',
+        'AI drawing recognition requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.'
+      );
+    }
+
+    const res = await fetch(buildApiUrl('/api/vision/analyze'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+
+    const data = await readJsonPayload<VisionAnalyzeResponse>(res);
+    if (!data) {
+      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI drawing recognition is unavailable right now.');
+    }
+
+    if (!res.ok) {
+      throw new OfflineOrAiError(
+        classifyErrorCode(res.status, data?.error),
+        typeof data?.message === 'string' ? data.message : 'Unable to analyze image right now.'
+      );
+    }
+
+    return data as VisionAnalyzeResponse;
+  },
+
+  async enhanceDrawing(params: VisionEnhanceRequest): Promise<VisionEnhanceResponse> {
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      throw new OfflineOrAiError(
+        'OFFLINE',
+        'You are offline. Drawing canvas still works locally, and AI creative redraw needs an internet connection.'
+      );
+    }
+    if (isNativeWebViewWithoutApiBase()) {
+      throw new OfflineOrAiError(
+        'AI_UNAVAILABLE',
+        'AI creative redraw requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.'
+      );
+    }
+
+    const res = await fetch(buildApiUrl('/api/vision/enhance'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+
+    const data = await readJsonPayload<VisionEnhanceResponse>(res);
+    if (!data) {
+      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI creative redraw is unavailable right now.');
+    }
+
+    if (!res.ok) {
+      throw new OfflineOrAiError(
+        classifyErrorCode(res.status, data?.error),
+        typeof data?.message === 'string' ? data.message : 'Unable to creatively redraw right now.'
+      );
+    }
+
+    return data as VisionEnhanceResponse;
+  },
+};
