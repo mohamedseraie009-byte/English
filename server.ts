@@ -112,25 +112,13 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '5mb' }));
 
-  const allowedMobileOrigins = new Set([
-    'https://localhost',
-    'http://localhost',
-    'capacitor://localhost',
-    'ionic://localhost',
-  ]);
-  const appUrlOrigin = process.env.APP_URL?.trim().replace(/\/+$/, '');
-  if (appUrlOrigin) {
-    allowedMobileOrigins.add(appUrlOrigin);
-  }
-
   app.use('/api', (req, res, next) => {
     const origin = req.headers.origin;
-    if (origin && (allowedMobileOrigins.has(origin) || origin.startsWith('http://localhost:'))) {
-      res.setHeader('Access-Control-Allow-Origin', origin);
-      res.setHeader('Vary', 'Origin');
-      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
-      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-    }
+    res.setHeader('Access-Control-Allow-Origin', origin || '*');
+    res.setHeader('Vary', 'Origin');
+    res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Accept');
+    res.setHeader('Access-Control-Max-Age', '86400');
     if (req.method === 'OPTIONS') {
       res.status(204).end();
       return;

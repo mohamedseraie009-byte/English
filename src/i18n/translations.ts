@@ -186,6 +186,9 @@ export interface TranslationDictionary {
   drawStrokeSizeLabel: string;
   drawCustomColorLabel: string;
   aiUnavailableError: string;
+  aiServerNotConfiguredError: string;
+  aiNetworkError: string;
+  aiOpenSettingsBtn: string;
   aiQuotaError: string;
   aiGenericError: string;
   chatBtn: string;
@@ -286,6 +289,8 @@ export interface TranslationDictionary {
   settingsApiTestingLabel: string;
   settingsApiConnectedMsg: string;
   settingsApiUnavailableMsg: string;
+  settingsApiServerMissingKeyMsg: string;
+  settingsApiUnreachableMsg: string;
   settingsApiOfflineMsg: string;
   settingsApiInvalidUrlMsg: string;
   settingsApiSecurityNote: string;
@@ -572,6 +577,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawStrokeSizeLabel: 'الحجم',
     drawCustomColorLabel: 'لون مخصص',
     aiUnavailableError: 'ميزة الذكاء الاصطناعي غير مفعلة حالياً لأن مفتاح الخدمة غير مضاف على الخادم.',
+    aiServerNotConfiguredError: 'نسخة الهاتف (APK) غير مرتبطة بخادم الذكاء الاصطناعي بعد. أضف رابط الخادم المستضاف في الإعدادات.',
+    aiNetworkError: 'تعذّر الوصول إلى خادم الذكاء الاصطناعي. تحقق من الإنترنت أو من رابط الخادم في الإعدادات.',
+    aiOpenSettingsBtn: 'فتح الإعدادات',
     aiQuotaError: 'تم الوصول إلى الحد المؤقت لطلبات الذكاء الاصطناعي. يرجى المحاولة بعد قليل.',
     aiGenericError: 'تعذّر الاتصال بخدمة التحليل حالياً. حاول مرة أخرى بعد لحظات.',
     chatBtn: 'محادثة صوتية',
@@ -672,8 +680,10 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiTestingLabel: 'جارٍ فحص الخادم...',
     settingsApiConnectedMsg: 'متصل بنجاح والذكاء الاصطناعي جاهز للعمل.',
     settingsApiUnavailableMsg: 'تعذّر الاتصال بخادم API أو مفتاح الذكاء الاصطناعي غير مضبوط على الخادم.',
+    settingsApiServerMissingKeyMsg: 'تم الوصول للخادم لكن مفتاح GEMINI_API_KEY غير مضاف على الخادم بعد.',
+    settingsApiUnreachableMsg: 'تعذّر الوصول إلى رابط الخادم — تأكد من أن الخادم المستضاف يعمل وأن الرابط صحيح.',
     settingsApiOfflineMsg: 'لا يوجد اتصال بالإنترنت حالياً.',
-    settingsApiInvalidUrlMsg: 'يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.',
+    settingsApiInvalidUrlMsg: 'يرجى إدخال رابط خادم صحيح أو تركه فارغاً.',
     settingsApiSecurityNote: 'حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.',
     settingsAiModelSectionTitle: 'إعدادات الذكاء الاصطناعي والنماذج',
     settingsAiModelLabel: 'نموذج الذكاء الاصطناعي',
@@ -956,6 +966,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawStrokeSizeLabel: 'Taille',
     drawCustomColorLabel: 'Couleur libre',
     aiUnavailableError: 'La fonction IA n’est pas configurée sur le serveur pour le moment.',
+    aiServerNotConfiguredError: 'Cette application APK n’est pas encore reliée à un serveur IA. Ajoutez l’URL du serveur dans les Paramètres.',
+    aiNetworkError: 'Serveur IA inaccessible. Vérifiez votre connexion Internet ou l’URL du serveur dans les Paramètres.',
+    aiOpenSettingsBtn: 'Ouvrir les paramètres',
     aiQuotaError: 'Limite temporaire d’appels IA atteinte. Veuillez réessayer plus tard.',
     aiGenericError: 'Impossible de joindre le service IA pour le moment. Réessayez bientôt.',
     chatBtn: 'Parler avec l’IA',
@@ -1056,8 +1069,10 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiTestingLabel: 'Vérification...',
     settingsApiConnectedMsg: 'Connecté — le serveur IA est actif et prêt.',
     settingsApiUnavailableMsg: 'Serveur API inaccessible ou clé Gemini absente sur le serveur.',
+    settingsApiServerMissingKeyMsg: 'Serveur joignable, mais la clé GEMINI_API_KEY n’est pas encore configurée sur le serveur.',
+    settingsApiUnreachableMsg: 'Impossible de joindre ce serveur — vérifiez l’URL et que le serveur est bien en ligne.',
     settingsApiOfflineMsg: 'Vous êtes actuellement hors ligne.',
-    settingsApiInvalidUrlMsg: 'Veuillez saisir une URL valide commençant par https:// ou http://.',
+    settingsApiInvalidUrlMsg: 'Veuillez saisir une URL de serveur valide ou laisser vide.',
     settingsApiSecurityNote: 'Sécurité : les clés API secrètes restent uniquement sur le serveur.',
     settingsAiModelSectionTitle: 'Modèle d’IA et suivi mensuel',
     settingsAiModelLabel: 'Modèle d’IA',
@@ -1340,6 +1355,9 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     drawStrokeSizeLabel: 'Size',
     drawCustomColorLabel: 'Custom color',
     aiUnavailableError: 'The AI service is not configured with a server API key yet.',
+    aiServerNotConfiguredError: 'This Android APK is not connected to an AI backend server yet. Add your hosted server URL in Settings.',
+    aiNetworkError: 'Could not reach the AI server. Check your internet connection or server URL in Settings.',
+    aiOpenSettingsBtn: 'Open Settings',
     aiQuotaError: 'AI request quota reached temporarily. Please try again shortly.',
     aiGenericError: 'Could not reach the AI service right now. Please try again in a moment.',
     chatBtn: 'Voice Chat',
@@ -1440,8 +1458,10 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiTestingLabel: 'Checking...',
     settingsApiConnectedMsg: 'Connected — AI server is online and ready.',
     settingsApiUnavailableMsg: 'API server unreachable or AI key is not configured on the server.',
+    settingsApiServerMissingKeyMsg: 'Server reached, but GEMINI_API_KEY is not configured on the server yet.',
+    settingsApiUnreachableMsg: 'Could not reach that server URL — verify the server is running and the URL is correct.',
     settingsApiOfflineMsg: 'You are currently offline.',
-    settingsApiInvalidUrlMsg: 'Please enter a valid URL starting with https:// or http://, or leave empty.',
+    settingsApiInvalidUrlMsg: 'Please enter a valid server URL or leave empty.',
     settingsApiSecurityNote: 'Security: secret API keys stay strictly on the server and are never entered in client UI.',
     settingsAiModelSectionTitle: 'AI Model & Monthly Usage',
     settingsAiModelLabel: 'AI Model',

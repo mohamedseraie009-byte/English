@@ -25414,7 +25414,7 @@ var OfflineOrAiError = class extends Error {
 		this.code = code;
 	}
 };
-var DEFAULT_API_BASE = "".replace(/\/+$/, "");
+var RAW_API_BASE = "";
 var API_BASE_STORAGE_KEY = "linguakids_api_base_url";
 var SELECTED_MODEL_STORAGE_KEY = "linguakids_selected_model";
 var CACHED_MODELS_STORAGE_KEY = "linguakids_cached_models";
@@ -25512,14 +25512,21 @@ function resetMonthlyAiUsage() {
 function normalizeApiBaseUrl(rawUrl) {
 	const trimmed = rawUrl.trim().replace(/\/+$/, "");
 	if (!trimmed) return "";
+	let candidate = trimmed;
+	if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(candidate)) candidate = `${/^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?(\/|$)/i.test(candidate) ? "http://" : "https://"}${candidate}`;
 	try {
-		const parsed = new URL(trimmed);
+		const parsed = new URL(candidate);
 		if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
-		return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, "");
+		const host = parsed.hostname;
+		if (!(host === "localhost" || host.includes(".") || /^(\d{1,3}\.){3}\d{1,3}$/.test(host))) return "";
+		let cleanPath = parsed.pathname.replace(/\/+$/, "");
+		cleanPath = cleanPath.replace(/\/api$/i, "");
+		return `${parsed.origin}${cleanPath}`.replace(/\/+$/, "");
 	} catch {
 		return "";
 	}
 }
+var DEFAULT_API_BASE = normalizeApiBaseUrl(RAW_API_BASE);
 function getStoredApiBaseUrl() {
 	if (typeof window === "undefined") return "";
 	try {
@@ -25562,13 +25569,29 @@ function buildApiUrl(route) {
 }
 function classifyErrorCode(status, errorField) {
 	if (status === 503 || errorField === "AI_UNAVAILABLE") return "AI_UNAVAILABLE";
-	if (status === 429) return "QUOTA_EXCEEDED";
+	if (status === 429 || errorField === "QUOTA_EXCEEDED") return "QUOTA_EXCEEDED";
 	return "REQUEST_FAILED";
 }
 function isNativeWebViewWithoutApiBase() {
 	if (getEffectiveApiBaseUrl() || typeof window === "undefined") return false;
+	const win = window;
+	if (typeof win.Capacitor?.isNativePlatform === "function") try {
+		if (win.Capacitor.isNativePlatform()) return true;
+	} catch {}
 	const { protocol, hostname, port } = window.location;
-	return protocol === "capacitor:" || protocol === "ionic:" || protocol === "https:" && hostname === "localhost" && !port;
+	return protocol === "capacitor:" || protocol === "ionic:" || protocol === "https:" && hostname === "localhost" && !port || protocol === "http:" && hostname === "localhost" && !port;
+}
+async function fetchWithTimeout(url, init = {}, timeoutMs = 24e3) {
+	const controller = new AbortController();
+	const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+	try {
+		return await fetch(url, {
+			...init,
+			signal: controller.signal
+		});
+	} finally {
+		window.clearTimeout(timer);
+	}
 }
 async function readJsonPayload(res) {
 	if (!(res.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) return null;
@@ -25591,23 +25614,28 @@ var aiService = {
 			aiConfigured: false
 		};
 		try {
-			const res = await fetch(buildApiUrl("/api/health"));
+			const res = await fetchWithTimeout(buildApiUrl("/api/health"), {}, 12e3);
 			if (!res.ok) return {
 				ok: false,
-				model: "unavailable",
+				model: "unreachable",
 				aiConfigured: false
 			};
 			const data = await readJsonPayload(res);
 			if (!data || typeof data.ok !== "boolean") return {
 				ok: false,
-				model: "unavailable",
+				model: "unreachable",
+				aiConfigured: false
+			};
+			if (data.ok && !data.aiConfigured) return {
+				ok: true,
+				model: data.model || "server-no-key",
 				aiConfigured: false
 			};
 			return data;
 		} catch {
 			return {
 				ok: false,
-				model: "offline",
+				model: "unreachable",
 				aiConfigured: false
 			};
 		}
@@ -25629,7 +25657,7 @@ var aiService = {
 			aiConfigured: false
 		};
 		try {
-			const res = await fetch(buildApiUrl("/api/models"));
+			const res = await fetchWithTimeout(buildApiUrl("/api/models"), {}, 12e3);
 			if (!res.ok) return {
 				ok: false,
 				models: cached,
@@ -25659,51 +25687,66 @@ var aiService = {
 	},
 	async sendTutorMessage(payload) {
 		if (typeof navigator !== "undefined" && !navigator.onLine) throw new OfflineOrAiError("OFFLINE", "You are currently offline. AI tutor chat resumes automatically when you reconnect.");
-		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("AI_UNAVAILABLE", "Live AI chat requires VITE_API_BASE_URL to be configured when building the APK. Offline lessons, speech, and games remain available.");
-		const res = await fetch(buildApiUrl("/api/tutor/chat"), {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				...payload,
-				model: getStoredSelectedModel()
-			})
-		});
+		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("SERVER_NOT_CONFIGURED", "No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.");
+		let res;
+		try {
+			res = await fetchWithTimeout(buildApiUrl("/api/tutor/chat"), {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					...payload,
+					model: getStoredSelectedModel()
+				})
+			}, 28e3);
+		} catch {
+			throw new OfflineOrAiError("NETWORK_ERROR", "Could not reach the AI server. Check your internet connection or server URL in Settings.");
+		}
 		const data = await readJsonPayload(res);
-		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI service is unavailable right now.");
+		if (!data) throw new OfflineOrAiError(res.status === 503 ? "AI_UNAVAILABLE" : "NETWORK_ERROR", "AI server response was invalid or unreachable.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to reach AI tutor right now.");
 		incrementMonthlyAiUsage();
 		return data;
 	},
 	async analyzeDrawing(params) {
 		if (typeof navigator !== "undefined" && !navigator.onLine) throw new OfflineOrAiError("OFFLINE", "You are offline. Drawing canvas still works locally, and AI recognition needs an internet connection.");
-		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI drawing recognition requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.");
-		const res = await fetch(buildApiUrl("/api/vision/analyze"), {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				...params,
-				model: getStoredSelectedModel()
-			})
-		});
+		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("SERVER_NOT_CONFIGURED", "No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.");
+		let res;
+		try {
+			res = await fetchWithTimeout(buildApiUrl("/api/vision/analyze"), {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					...params,
+					model: getStoredSelectedModel()
+				})
+			}, 28e3);
+		} catch {
+			throw new OfflineOrAiError("NETWORK_ERROR", "Could not reach the AI server. Check your internet connection or server URL in Settings.");
+		}
 		const data = await readJsonPayload(res);
-		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI drawing recognition is unavailable right now.");
+		if (!data) throw new OfflineOrAiError(res.status === 503 ? "AI_UNAVAILABLE" : "NETWORK_ERROR", "AI drawing recognition server was unreachable.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to analyze image right now.");
 		incrementMonthlyAiUsage();
 		return data;
 	},
 	async enhanceDrawing(params) {
 		if (typeof navigator !== "undefined" && !navigator.onLine) throw new OfflineOrAiError("OFFLINE", "You are offline. Drawing canvas still works locally, and AI creative redraw needs an internet connection.");
-		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI creative redraw requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.");
-		const res = await fetch(buildApiUrl("/api/vision/enhance"), {
-			method: "POST",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({
-				...params,
-				model: getStoredSelectedModel()
-			})
-		});
+		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("SERVER_NOT_CONFIGURED", "No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.");
+		let res;
+		try {
+			res = await fetchWithTimeout(buildApiUrl("/api/vision/enhance"), {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify({
+					...params,
+					model: getStoredSelectedModel()
+				})
+			}, 28e3);
+		} catch {
+			throw new OfflineOrAiError("NETWORK_ERROR", "Could not reach the AI server. Check your internet connection or server URL in Settings.");
+		}
 		const data = await readJsonPayload(res);
-		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI creative redraw is unavailable right now.");
+		if (!data) throw new OfflineOrAiError(res.status === 503 ? "AI_UNAVAILABLE" : "NETWORK_ERROR", "AI creative redraw server was unreachable.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to creatively redraw right now.");
 		incrementMonthlyAiUsage();
 		return data;
@@ -26018,7 +26061,7 @@ function personalizeOpening(openingEn, learnerName) {
 	if (/^(Hello|Hi|Good morning|Good afternoon|Welcome)/i.test(openingEn)) return openingEn.replace(/^(Hello|Hi|Good morning|Good afternoon|Welcome)(!|\b)/i, `$1, ${clean}$2`);
 	return `Hi ${clean}! ${openingEn}`;
 }
-function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onPlaySuccess, onRecordConversationReward, onExit, t }) {
+function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onPlaySuccess, onRecordConversationReward, onOpenSettings, onExit, t }) {
 	const tutorConfig = TUTOR_SYSTEM_PROMPTS[curriculum.levelId] ?? TUTOR_SYSTEM_PROMPTS["3ap"];
 	const scenarios = (0, import_react.useMemo)(() => getScenariosForCycle(curriculum.cycle), [curriculum.cycle]);
 	const [selectedSeqIndex, setSelectedSeqIndex] = (0, import_react.useState)(0);
@@ -26035,6 +26078,7 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 	const [listening, setListening] = (0, import_react.useState)(false);
 	const [autoSpeakReplies, setAutoSpeakReplies] = (0, import_react.useState)(profile.parentalSettings.autoReadAloud);
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [errorActionSettings, setErrorActionSettings] = (0, import_react.useState)(false);
 	const [turnCount, setTurnCount] = (0, import_react.useState)(0);
 	const stopMicRef = (0, import_react.useRef)(null);
 	const chatEndRef = (0, import_react.useRef)(null);
@@ -26051,6 +26095,7 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 		setSuggestedReplies(first.starterReplies);
 		setDraft("");
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		setTurnCount(0);
 	}, [
 		profile.id,
@@ -26090,17 +26135,20 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 		}]);
 		setSuggestedReplies(next.starterReplies);
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		if (autoSpeakReplies) onSpeak(opening);
 	};
 	const sendMessageText = async (rawText) => {
 		const text = rawText.trim();
 		if (!text || sending) return;
 		if (!isOnline) {
+			setErrorActionSettings(false);
 			setErrorMsg(t.chatOfflineHint);
 			return;
 		}
 		onPlayTap();
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		setDraft("");
 		const userMsg = {
 			id: `user-${Date.now()}`,
@@ -26143,11 +26191,29 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 			if (autoSpeakReplies) onSpeak(payload.reply);
 		} catch (error) {
 			if (error instanceof OfflineOrAiError) {
-				if (error.code === "OFFLINE") setErrorMsg(t.chatOfflineHint);
-				else if (error.code === "AI_UNAVAILABLE") setErrorMsg(t.aiUnavailableError);
-				else if (error.code === "QUOTA_EXCEEDED") setErrorMsg(t.aiQuotaError);
-				else setErrorMsg(error.message || t.aiGenericError);
-			} else setErrorMsg(t.aiGenericError);
+				if (error.code === "OFFLINE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.chatOfflineHint);
+				} else if (error.code === "SERVER_NOT_CONFIGURED") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiServerNotConfiguredError);
+				} else if (error.code === "NETWORK_ERROR") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiNetworkError);
+				} else if (error.code === "AI_UNAVAILABLE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiUnavailableError);
+				} else if (error.code === "QUOTA_EXCEEDED") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiQuotaError);
+				} else {
+					setErrorActionSettings(false);
+					setErrorMsg(error.message || t.aiGenericError);
+				}
+			} else {
+				setErrorActionSettings(false);
+				setErrorMsg(t.aiGenericError);
+			}
 		} finally {
 			setSending(false);
 		}
@@ -26487,11 +26553,22 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 							}),
 							errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								role: "alert",
-								className: "flex items-start gap-2 rounded-[var(--lk-radius-btn)] border border-rose-500/40 bg-rose-50/80 p-3 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-200",
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
-									className: "h-4 w-4 text-rose-600 shrink-0 mt-0.5",
-									"aria-hidden": "true"
-								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
+								className: "flex flex-wrap items-center justify-between gap-2 rounded-[var(--lk-radius-btn)] border border-rose-500/40 bg-rose-50/80 p-3 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-200",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-start gap-2 min-w-0 flex-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
+										className: "h-4 w-4 text-rose-600 shrink-0 mt-0.5",
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
+								}), errorActionSettings && onOpenSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: () => {
+										onPlayTap();
+										onOpenSettings();
+									},
+									className: "shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer",
+									children: t.aiOpenSettingsBtn
+								})]
 							}),
 							suggestedReplies.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								className: "flex flex-wrap items-center gap-1.5",
@@ -27656,7 +27733,7 @@ var DrawCanvasBoard = (0, import_react.forwardRef)(function DrawCanvasBoard({ ui
 	});
 });
 // src/components/draw/DrawWorkspace.tsx
-function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onPlaySuccess, onRecordCreativeReward, onExit, t }) {
+function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onPlaySuccess, onRecordCreativeReward, onOpenSettings, onExit, t }) {
 	const isPrimary = curriculum.cycle === "primary";
 	const [mode, setMode] = (0, import_react.useState)(isPrimary ? "guided_color" : "free_draw");
 	const [challengeIdx, setChallengeIdx] = (0, import_react.useState)(0);
@@ -27672,6 +27749,7 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 	const [enhancedResult, setEnhancedResult] = (0, import_react.useState)(null);
 	const [localCheckState, setLocalCheckState] = (0, import_react.useState)("idle");
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [errorActionSettings, setErrorActionSettings] = (0, import_react.useState)(false);
 	const [rewardBanner, setRewardBanner] = (0, import_react.useState)(null);
 	const canvasBoardRef = (0, import_react.useRef)(null);
 	const indicatorTimerRef = (0, import_react.useRef)(null);
@@ -27712,6 +27790,7 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		setEnhancedResult(null);
 		setLocalCheckState("idle");
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		setRewardBanner(null);
 	}, [curriculum.cycle, clearAutoTimers]);
 	const levelScenes = (0, import_react.useMemo)(() => {
@@ -27725,6 +27804,7 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		setEnhancedResult(null);
 		setLocalCheckState("idle");
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		setRewardBanner(null);
 	}, []);
 	const handleModeChange = (nextMode) => {
@@ -27787,6 +27867,7 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		analyzingRef.current = true;
 		setAnalyzing(true);
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		try {
 			const payload = await aiService.analyzeDrawing({
 				levelId: curriculum.levelId,
@@ -27824,11 +27905,29 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		} catch (error) {
 			if (reqId !== requestSeqRef.current) return;
 			if (error instanceof OfflineOrAiError) {
-				if (error.code === "OFFLINE") setErrorMsg(t.drawAiOfflineHint);
-				else if (error.code === "AI_UNAVAILABLE") setErrorMsg(t.aiUnavailableError);
-				else if (error.code === "QUOTA_EXCEEDED") setErrorMsg(t.aiQuotaError);
-				else setErrorMsg(error.message || t.aiGenericError);
-			} else setErrorMsg(t.aiGenericError);
+				if (error.code === "OFFLINE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.drawAiOfflineHint);
+				} else if (error.code === "SERVER_NOT_CONFIGURED") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiServerNotConfiguredError);
+				} else if (error.code === "NETWORK_ERROR") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiNetworkError);
+				} else if (error.code === "AI_UNAVAILABLE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiUnavailableError);
+				} else if (error.code === "QUOTA_EXCEEDED") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiQuotaError);
+				} else {
+					setErrorActionSettings(false);
+					setErrorMsg(error.message || t.aiGenericError);
+				}
+			} else {
+				setErrorActionSettings(false);
+				setErrorMsg(t.aiGenericError);
+			}
 		} finally {
 			if (reqId === requestSeqRef.current) {
 				analyzingRef.current = false;
@@ -27850,7 +27949,9 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		profile.parentalSettings.arabicSupportLevel,
 		profile.parentalSettings.autoReadAloud,
 		t.aiGenericError,
+		t.aiNetworkError,
 		t.aiQuotaError,
+		t.aiServerNotConfiguredError,
 		t.aiUnavailableError,
 		t.drawAiOfflineHint,
 		t.drawWriteMoreHint
@@ -27873,6 +27974,7 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		setAnalyzing(false);
 		setEnhancing(true);
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		try {
 			const payload = await aiService.enhanceDrawing({
 				levelId: curriculum.levelId,
@@ -27903,11 +28005,29 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 		} catch (error) {
 			if (reqId !== requestSeqRef.current) return;
 			if (error instanceof OfflineOrAiError) {
-				if (error.code === "OFFLINE") setErrorMsg(t.drawAiOfflineHint);
-				else if (error.code === "AI_UNAVAILABLE") setErrorMsg(t.aiUnavailableError);
-				else if (error.code === "QUOTA_EXCEEDED") setErrorMsg(t.aiQuotaError);
-				else setErrorMsg(error.message || t.aiGenericError);
-			} else setErrorMsg(t.aiGenericError);
+				if (error.code === "OFFLINE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.drawAiOfflineHint);
+				} else if (error.code === "SERVER_NOT_CONFIGURED") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiServerNotConfiguredError);
+				} else if (error.code === "NETWORK_ERROR") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiNetworkError);
+				} else if (error.code === "AI_UNAVAILABLE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiUnavailableError);
+				} else if (error.code === "QUOTA_EXCEEDED") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiQuotaError);
+				} else {
+					setErrorActionSettings(false);
+					setErrorMsg(error.message || t.aiGenericError);
+				}
+			} else {
+				setErrorActionSettings(false);
+				setErrorMsg(t.aiGenericError);
+			}
 		} finally {
 			if (reqId === requestSeqRef.current) setEnhancing(false);
 		}
@@ -28305,22 +28425,36 @@ function DrawWorkspace({ curriculum, profile, uiLanguage, isOnline, onSpeak, onP
 					}),
 					errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						role: "alert",
-						className: "flex w-full items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold",
+						className: "flex w-full flex-wrap items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold",
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-							className: "flex items-center gap-1.5",
+							className: "flex items-center gap-1.5 min-w-0 flex-1",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
 								className: "h-3.5 w-3.5 shrink-0",
 								"aria-hidden": "true"
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => setErrorMsg(null),
-							"aria-label": t.closeLabel,
-							className: "flex h-5 w-5 items-center justify-center rounded-full cursor-pointer",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
-								className: "h-3 w-3",
-								"aria-hidden": "true"
-							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-1.5 shrink-0",
+							children: [errorActionSettings && onOpenSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									onOpenSettings();
+								},
+								className: "rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer",
+								children: t.aiOpenSettingsBtn
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									setErrorMsg(null);
+									setErrorActionSettings(false);
+								},
+								"aria-label": t.closeLabel,
+								className: "flex h-5 w-5 items-center justify-center rounded-full cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+									className: "h-3 w-3",
+									"aria-hidden": "true"
+								})
+							})]
 						})]
 					}),
 					!isOnline && !errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -30652,7 +30786,7 @@ function TopNav({ t, pageTitle, learnerName, learnerLevelCode, uiLanguage, sound
 	});
 }
 // src/components/lessons/SmartTutorDrawer.tsx
-function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onClose, t }) {
+function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onOpenSettings, onClose, t }) {
 	const tutorConfig = TUTOR_SYSTEM_PROMPTS[levelId] ?? TUTOR_SYSTEM_PROMPTS["3ap"];
 	const [teachingMode, setTeachingMode] = (0, import_react.useState)("explain");
 	const [autoSpeak, setAutoSpeak] = (0, import_react.useState)(profile.parentalSettings.autoReadAloud);
@@ -30660,6 +30794,7 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 	const [sending, setSending] = (0, import_react.useState)(false);
 	const [listening, setListening] = (0, import_react.useState)(false);
 	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [errorActionSettings, setErrorActionSettings] = (0, import_react.useState)(false);
 	const sectionTitle = uiLanguage === "ar" ? section.titleAr : uiLanguage === "fr" ? section.titleFr : section.titleEn;
 	const allowedWords = (0, import_react.useMemo)(() => section.vocabulary.map((v) => v.word).slice(0, 20), [section.vocabulary]);
 	const initialGreeting = (0, import_react.useMemo)(() => {
@@ -30693,6 +30828,7 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 		setSuggestedReplies(section.vocabulary.slice(0, 2).map((w) => `How do I use "${w.word}"?`));
 		setDraft("");
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 	}, [
 		section.id,
 		initialGreeting,
@@ -30725,6 +30861,7 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 		const clean = rawMessage.trim();
 		if (!clean || sending) return;
 		if (!isOnline) {
+			setErrorActionSettings(false);
 			setErrorMsg(t.chatOfflineHint);
 			return;
 		}
@@ -30732,6 +30869,7 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 		if (overrideMode) setTeachingMode(overrideMode);
 		onPlayTap();
 		setErrorMsg(null);
+		setErrorActionSettings(false);
 		setDraft("");
 		const userMsg = {
 			id: `u-${Date.now()}`,
@@ -30772,11 +30910,29 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 			if (autoSpeak) onSpeak(res.reply);
 		} catch (error) {
 			if (error instanceof OfflineOrAiError) {
-				if (error.code === "OFFLINE") setErrorMsg(t.chatOfflineHint);
-				else if (error.code === "AI_UNAVAILABLE") setErrorMsg(t.aiUnavailableError);
-				else if (error.code === "QUOTA_EXCEEDED") setErrorMsg(t.aiQuotaError);
-				else setErrorMsg(error.message || t.aiGenericError);
-			} else setErrorMsg(t.aiGenericError);
+				if (error.code === "OFFLINE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.chatOfflineHint);
+				} else if (error.code === "SERVER_NOT_CONFIGURED") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiServerNotConfiguredError);
+				} else if (error.code === "NETWORK_ERROR") {
+					setErrorActionSettings(true);
+					setErrorMsg(t.aiNetworkError);
+				} else if (error.code === "AI_UNAVAILABLE") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiUnavailableError);
+				} else if (error.code === "QUOTA_EXCEEDED") {
+					setErrorActionSettings(false);
+					setErrorMsg(t.aiQuotaError);
+				} else {
+					setErrorActionSettings(false);
+					setErrorMsg(error.message || t.aiGenericError);
+				}
+			} else {
+				setErrorActionSettings(false);
+				setErrorMsg(t.aiGenericError);
+			}
 		} finally {
 			setSending(false);
 		}
@@ -31034,11 +31190,23 @@ function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnlin
 						}),
 						errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 							role: "alert",
-							className: "flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/35 p-2.5 text-xs font-medium text-rose-900 dark:text-rose-200",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
-								className: "h-4 w-4 shrink-0 mt-0.5 text-rose-600",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
+							className: "flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/35 p-2.5 text-xs font-medium text-rose-900 dark:text-rose-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start gap-2 min-w-0 flex-1",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
+									className: "h-4 w-4 shrink-0 mt-0.5 text-rose-600",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
+							}), errorActionSettings && onOpenSettings && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									onClose();
+									onOpenSettings();
+								},
+								className: "shrink-0 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer",
+								children: t.aiOpenSettingsBtn
+							})]
 						}),
 						suggestedReplies.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 							className: "flex flex-wrap gap-1.5",
@@ -31972,7 +32140,7 @@ function buildFallbackPractice(section) {
 	}
 	return items;
 }
-function LessonWorkspace({ curriculum, profile, uiLanguage, isOnline = true, initialTab = "lessons", initialSequenceIndex = 0, initialSectionIndex = 0, onSpeak, onPlayTap, onPlaySuccess, onReviewWord, onCompleteSection, onExit, t }) {
+function LessonWorkspace({ curriculum, profile, uiLanguage, isOnline = true, initialTab = "lessons", initialSequenceIndex = 0, initialSectionIndex = 0, onSpeak, onPlayTap, onPlaySuccess, onReviewWord, onCompleteSection, onOpenSettings, onExit, t }) {
 	const bookLessons = (0, import_react.useMemo)(() => {
 		const entries = [];
 		curriculum.sequences.forEach((sequence, seqIndex) => {
@@ -33147,6 +33315,7 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, isOnline = true, ini
 				isOnline,
 				onSpeak,
 				onPlayTap,
+				onOpenSettings,
 				onClose: () => setAssistantOpen(false),
 				t
 			})
@@ -35676,13 +35845,25 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 			setApiTestMessage(t.settingsApiConnectedMsg);
 			setServerAiReady(true);
 			refreshModelsList(false);
+		} else if (health.ok && !health.aiConfigured) {
+			setApiTestStatus("error");
+			setApiTestMessage(t.settingsApiServerMissingKeyMsg);
+			setServerAiReady(false);
 		} else if (health.model === "offline") {
 			setApiTestStatus("error");
 			setApiTestMessage(t.settingsApiOfflineMsg);
+		} else if (health.model === "standalone-apk") {
+			setApiTestStatus("error");
+			setApiTestMessage(t.aiServerNotConfiguredError);
+			setServerAiReady(null);
+		} else if (health.model === "unreachable") {
+			setApiTestStatus("error");
+			setApiTestMessage(t.settingsApiUnreachableMsg);
+			setServerAiReady(null);
 		} else {
 			setApiTestStatus("error");
 			setApiTestMessage(t.settingsApiUnavailableMsg);
-			setServerAiReady(health.ok ? false : null);
+			setServerAiReady(null);
 		}
 	};
 	const handleResetApi = () => {
@@ -36087,7 +36268,11 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 							className: "flex flex-col gap-2 sm:flex-row",
 							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 								id: "settings-api-base-url",
-								type: "url",
+								type: "text",
+								inputMode: "url",
+								autoCapitalize: "none",
+								autoCorrect: "off",
+								spellCheck: false,
 								dir: "ltr",
 								value: apiUrlInput,
 								onChange: (e) => {
@@ -36692,6 +36877,9 @@ var TRANSLATIONS = {
 		drawStrokeSizeLabel: "الحجم",
 		drawCustomColorLabel: "لون مخصص",
 		aiUnavailableError: "ميزة الذكاء الاصطناعي غير مفعلة حالياً لأن مفتاح الخدمة غير مضاف على الخادم.",
+		aiServerNotConfiguredError: "نسخة الهاتف (APK) غير مرتبطة بخادم الذكاء الاصطناعي بعد. أضف رابط الخادم المستضاف في الإعدادات.",
+		aiNetworkError: "تعذّر الوصول إلى خادم الذكاء الاصطناعي. تحقق من الإنترنت أو من رابط الخادم في الإعدادات.",
+		aiOpenSettingsBtn: "فتح الإعدادات",
 		aiQuotaError: "تم الوصول إلى الحد المؤقت لطلبات الذكاء الاصطناعي. يرجى المحاولة بعد قليل.",
 		aiGenericError: "تعذّر الاتصال بخدمة التحليل حالياً. حاول مرة أخرى بعد لحظات.",
 		chatBtn: "محادثة صوتية",
@@ -36792,8 +36980,10 @@ var TRANSLATIONS = {
 		settingsApiTestingLabel: "جارٍ فحص الخادم...",
 		settingsApiConnectedMsg: "متصل بنجاح والذكاء الاصطناعي جاهز للعمل.",
 		settingsApiUnavailableMsg: "تعذّر الاتصال بخادم API أو مفتاح الذكاء الاصطناعي غير مضبوط على الخادم.",
+		settingsApiServerMissingKeyMsg: "تم الوصول للخادم لكن مفتاح GEMINI_API_KEY غير مضاف على الخادم بعد.",
+		settingsApiUnreachableMsg: "تعذّر الوصول إلى رابط الخادم — تأكد من أن الخادم المستضاف يعمل وأن الرابط صحيح.",
 		settingsApiOfflineMsg: "لا يوجد اتصال بالإنترنت حالياً.",
-		settingsApiInvalidUrlMsg: "يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.",
+		settingsApiInvalidUrlMsg: "يرجى إدخال رابط خادم صحيح أو تركه فارغاً.",
 		settingsApiSecurityNote: "حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.",
 		settingsAiModelSectionTitle: "إعدادات الذكاء الاصطناعي والنماذج",
 		settingsAiModelLabel: "نموذج الذكاء الاصطناعي",
@@ -37074,6 +37264,9 @@ var TRANSLATIONS = {
 		drawStrokeSizeLabel: "Taille",
 		drawCustomColorLabel: "Couleur libre",
 		aiUnavailableError: "La fonction IA n’est pas configurée sur le serveur pour le moment.",
+		aiServerNotConfiguredError: "Cette application APK n’est pas encore reliée à un serveur IA. Ajoutez l’URL du serveur dans les Paramètres.",
+		aiNetworkError: "Serveur IA inaccessible. Vérifiez votre connexion Internet ou l’URL du serveur dans les Paramètres.",
+		aiOpenSettingsBtn: "Ouvrir les paramètres",
 		aiQuotaError: "Limite temporaire d’appels IA atteinte. Veuillez réessayer plus tard.",
 		aiGenericError: "Impossible de joindre le service IA pour le moment. Réessayez bientôt.",
 		chatBtn: "Parler avec l’IA",
@@ -37174,8 +37367,10 @@ var TRANSLATIONS = {
 		settingsApiTestingLabel: "Vérification...",
 		settingsApiConnectedMsg: "Connecté — le serveur IA est actif et prêt.",
 		settingsApiUnavailableMsg: "Serveur API inaccessible ou clé Gemini absente sur le serveur.",
+		settingsApiServerMissingKeyMsg: "Serveur joignable, mais la clé GEMINI_API_KEY n’est pas encore configurée sur le serveur.",
+		settingsApiUnreachableMsg: "Impossible de joindre ce serveur — vérifiez l’URL et que le serveur est bien en ligne.",
 		settingsApiOfflineMsg: "Vous êtes actuellement hors ligne.",
-		settingsApiInvalidUrlMsg: "Veuillez saisir une URL valide commençant par https:// ou http://.",
+		settingsApiInvalidUrlMsg: "Veuillez saisir une URL de serveur valide ou laisser vide.",
 		settingsApiSecurityNote: "Sécurité : les clés API secrètes restent uniquement sur le serveur.",
 		settingsAiModelSectionTitle: "Modèle d’IA et suivi mensuel",
 		settingsAiModelLabel: "Modèle d’IA",
@@ -37456,6 +37651,9 @@ var TRANSLATIONS = {
 		drawStrokeSizeLabel: "Size",
 		drawCustomColorLabel: "Custom color",
 		aiUnavailableError: "The AI service is not configured with a server API key yet.",
+		aiServerNotConfiguredError: "This Android APK is not connected to an AI backend server yet. Add your hosted server URL in Settings.",
+		aiNetworkError: "Could not reach the AI server. Check your internet connection or server URL in Settings.",
+		aiOpenSettingsBtn: "Open Settings",
 		aiQuotaError: "AI request quota reached temporarily. Please try again shortly.",
 		aiGenericError: "Could not reach the AI service right now. Please try again in a moment.",
 		chatBtn: "Voice Chat",
@@ -37556,8 +37754,10 @@ var TRANSLATIONS = {
 		settingsApiTestingLabel: "Checking...",
 		settingsApiConnectedMsg: "Connected — AI server is online and ready.",
 		settingsApiUnavailableMsg: "API server unreachable or AI key is not configured on the server.",
+		settingsApiServerMissingKeyMsg: "Server reached, but GEMINI_API_KEY is not configured on the server yet.",
+		settingsApiUnreachableMsg: "Could not reach that server URL — verify the server is running and the URL is correct.",
 		settingsApiOfflineMsg: "You are currently offline.",
-		settingsApiInvalidUrlMsg: "Please enter a valid URL starting with https:// or http://, or leave empty.",
+		settingsApiInvalidUrlMsg: "Please enter a valid server URL or leave empty.",
 		settingsApiSecurityNote: "Security: secret API keys stay strictly on the server and are never entered in client UI.",
 		settingsAiModelSectionTitle: "AI Model & Monthly Usage",
 		settingsAiModelLabel: "AI Model",
@@ -37977,6 +38177,7 @@ function App() {
 		onPlaySuccess: playSuccess,
 		onReviewWord: reviewVocabularyWord,
 		onCompleteSection: completeSection,
+		onOpenSettings: () => openView("settings"),
 		onExit: () => openView("hub"),
 		t
 	});
@@ -38062,6 +38263,7 @@ function App() {
 						onPlayTap: playTap,
 						onPlaySuccess: playSuccess,
 						onRecordCreativeReward: recordCreativeReward,
+						onOpenSettings: () => openView("settings"),
 						onExit: () => openView("hub"),
 						t
 					}) : activeView === "conversation" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConversationWorkspace, {
@@ -38073,6 +38275,7 @@ function App() {
 						onPlayTap: playTap,
 						onPlaySuccess: playSuccess,
 						onRecordConversationReward: recordConversationReward,
+						onOpenSettings: () => openView("settings"),
 						onExit: () => openView("hub"),
 						t
 					}) : activeView === "progress" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ProgressWorkspace, {

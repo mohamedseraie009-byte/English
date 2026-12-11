@@ -82,7 +82,13 @@ export interface MonthlyAiUsage {
   count: number;
 }
 
-export type AiErrorCode = 'OFFLINE' | 'AI_UNAVAILABLE' | 'QUOTA_EXCEEDED' | 'REQUEST_FAILED';
+export type AiErrorCode =
+  | 'OFFLINE'
+  | 'SERVER_NOT_CONFIGURED'
+  | 'AI_UNAVAILABLE'
+  | 'QUOTA_EXCEEDED'
+  | 'NETWORK_ERROR'
+  | 'REQUEST_FAILED';
 
 export class OfflineOrAiError extends Error {
   code: AiErrorCode;
@@ -94,7 +100,6 @@ export class OfflineOrAiError extends Error {
 }
 
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
-const DEFAULT_API_BASE = RAW_API_BASE.replace(/\/+$/, '');
 const API_BASE_STORAGE_KEY = 'linguakids_api_base_url';
 const SELECTED_MODEL_STORAGE_KEY = 'linguakids_selected_model';
 const CACHED_MODELS_STORAGE_KEY = 'linguakids_cached_models';
@@ -216,16 +221,38 @@ export function resetMonthlyAiUsage(): MonthlyAiUsage {
 export function normalizeApiBaseUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim().replace(/\/+$/, '');
   if (!trimmed) return '';
+
+  let candidate = trimmed;
+  if (!/^[a-zA-Z][a-zA-Z\d+\-.]*:\/\//.test(candidate)) {
+    const isLocalHost =
+      /^(localhost|127\.\d{1,3}\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3})(:\d+)?(\/|$)/i.test(
+        candidate
+      );
+    candidate = `${isLocalHost ? 'http://' : 'https://'}${candidate}`;
+  }
+
   try {
-    const parsed = new URL(trimmed);
+    const parsed = new URL(candidate);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return '';
     }
-    return `${parsed.origin}${parsed.pathname}`.replace(/\/+$/, '');
+    const host = parsed.hostname;
+    const isValidHost =
+      host === 'localhost' ||
+      host.includes('.') ||
+      /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+    if (!isValidHost) {
+      return '';
+    }
+    let cleanPath = parsed.pathname.replace(/\/+$/, '');
+    cleanPath = cleanPath.replace(/\/api$/i, '');
+    return `${parsed.origin}${cleanPath}`.replace(/\/+$/, '');
   } catch {
     return '';
   }
 }
+
+const DEFAULT_API_BASE = normalizeApiBaseUrl(RAW_API_BASE);
 
 export function getStoredApiBaseUrl(): string {
   if (typeof window === 'undefined') return '';
@@ -276,18 +303,46 @@ export function buildApiUrl(route: string): string {
 
 function classifyErrorCode(status: number, errorField?: unknown): AiErrorCode {
   if (status === 503 || errorField === 'AI_UNAVAILABLE') return 'AI_UNAVAILABLE';
-  if (status === 429) return 'QUOTA_EXCEEDED';
+  if (status === 429 || errorField === 'QUOTA_EXCEEDED') return 'QUOTA_EXCEEDED';
   return 'REQUEST_FAILED';
 }
 
-function isNativeWebViewWithoutApiBase(): boolean {
+export function isNativeWebViewWithoutApiBase(): boolean {
   if (getEffectiveApiBaseUrl() || typeof window === 'undefined') return false;
+  const win = window as { Capacitor?: { isNativePlatform?: () => boolean } };
+  if (typeof win.Capacitor?.isNativePlatform === 'function') {
+    try {
+      if (win.Capacitor.isNativePlatform()) {
+        return true;
+      }
+    } catch {
+      // Fall back to origin inspection
+    }
+  }
   const { protocol, hostname, port } = window.location;
   const isCapacitorOrigin =
     protocol === 'capacitor:' ||
     protocol === 'ionic:' ||
-    (protocol === 'https:' && hostname === 'localhost' && !port);
+    (protocol === 'https:' && hostname === 'localhost' && !port) ||
+    (protocol === 'http:' && hostname === 'localhost' && !port);
   return isCapacitorOrigin;
+}
+
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit = {},
+  timeoutMs = 24000
+): Promise<Response> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, {
+      ...init,
+      signal: controller.signal,
+    });
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 async function readJsonPayload<T>(res: Response): Promise<(Partial<T> & { error?: string; message?: string }) | null> {
@@ -311,17 +366,20 @@ export const aiService = {
       return { ok: false, model: 'standalone-apk', aiConfigured: false };
     }
     try {
-      const res = await fetch(buildApiUrl('/api/health'));
+      const res = await fetchWithTimeout(buildApiUrl('/api/health'), {}, 12000);
       if (!res.ok) {
-        return { ok: false, model: 'unavailable', aiConfigured: false };
+        return { ok: false, model: 'unreachable', aiConfigured: false };
       }
       const data = await readJsonPayload<ServerHealthStatus>(res);
       if (!data || typeof data.ok !== 'boolean') {
-        return { ok: false, model: 'unavailable', aiConfigured: false };
+        return { ok: false, model: 'unreachable', aiConfigured: false };
+      }
+      if (data.ok && !data.aiConfigured) {
+        return { ok: true, model: data.model || 'server-no-key', aiConfigured: false };
       }
       return data as ServerHealthStatus;
     } catch {
-      return { ok: false, model: 'offline', aiConfigured: false };
+      return { ok: false, model: 'unreachable', aiConfigured: false };
     }
   },
 
@@ -346,7 +404,7 @@ export const aiService = {
       };
     }
     try {
-      const res = await fetch(buildApiUrl('/api/models'));
+      const res = await fetchWithTimeout(buildApiUrl('/api/models'), {}, 12000);
       if (!res.ok) {
         return {
           ok: false,
@@ -388,23 +446,38 @@ export const aiService = {
     }
     if (isNativeWebViewWithoutApiBase()) {
       throw new OfflineOrAiError(
-        'AI_UNAVAILABLE',
-        'Live AI chat requires VITE_API_BASE_URL to be configured when building the APK. Offline lessons, speech, and games remain available.'
+        'SERVER_NOT_CONFIGURED',
+        'No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.'
       );
     }
 
-    const res = await fetch(buildApiUrl('/api/tutor/chat'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...payload,
-        model: getStoredSelectedModel(),
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetchWithTimeout(
+        buildApiUrl('/api/tutor/chat'),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...payload,
+            model: getStoredSelectedModel(),
+          }),
+        },
+        28000
+      );
+    } catch {
+      throw new OfflineOrAiError(
+        'NETWORK_ERROR',
+        'Could not reach the AI server. Check your internet connection or server URL in Settings.'
+      );
+    }
 
     const data = await readJsonPayload<TutorChatResponse>(res);
     if (!data) {
-      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI service is unavailable right now.');
+      throw new OfflineOrAiError(
+        res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
+        'AI server response was invalid or unreachable.'
+      );
     }
 
     if (!res.ok) {
@@ -427,23 +500,38 @@ export const aiService = {
     }
     if (isNativeWebViewWithoutApiBase()) {
       throw new OfflineOrAiError(
-        'AI_UNAVAILABLE',
-        'AI drawing recognition requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.'
+        'SERVER_NOT_CONFIGURED',
+        'No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.'
       );
     }
 
-    const res = await fetch(buildApiUrl('/api/vision/analyze'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...params,
-        model: getStoredSelectedModel(),
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetchWithTimeout(
+        buildApiUrl('/api/vision/analyze'),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...params,
+            model: getStoredSelectedModel(),
+          }),
+        },
+        28000
+      );
+    } catch {
+      throw new OfflineOrAiError(
+        'NETWORK_ERROR',
+        'Could not reach the AI server. Check your internet connection or server URL in Settings.'
+      );
+    }
 
     const data = await readJsonPayload<VisionAnalyzeResponse>(res);
     if (!data) {
-      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI drawing recognition is unavailable right now.');
+      throw new OfflineOrAiError(
+        res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
+        'AI drawing recognition server was unreachable.'
+      );
     }
 
     if (!res.ok) {
@@ -466,23 +554,38 @@ export const aiService = {
     }
     if (isNativeWebViewWithoutApiBase()) {
       throw new OfflineOrAiError(
-        'AI_UNAVAILABLE',
-        'AI creative redraw requires VITE_API_BASE_URL to be configured when building the APK. Local drawing still works offline.'
+        'SERVER_NOT_CONFIGURED',
+        'No AI backend server URL is configured for this APK yet. Add the hosted server URL in Settings.'
       );
     }
 
-    const res = await fetch(buildApiUrl('/api/vision/enhance'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        ...params,
-        model: getStoredSelectedModel(),
-      }),
-    });
+    let res: Response;
+    try {
+      res = await fetchWithTimeout(
+        buildApiUrl('/api/vision/enhance'),
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            ...params,
+            model: getStoredSelectedModel(),
+          }),
+        },
+        28000
+      );
+    } catch {
+      throw new OfflineOrAiError(
+        'NETWORK_ERROR',
+        'Could not reach the AI server. Check your internet connection or server URL in Settings.'
+      );
+    }
 
     const data = await readJsonPayload<VisionEnhanceResponse>(res);
     if (!data) {
-      throw new OfflineOrAiError('AI_UNAVAILABLE', 'AI creative redraw is unavailable right now.');
+      throw new OfflineOrAiError(
+        res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
+        'AI creative redraw server was unreachable.'
+      );
     }
 
     if (!res.ok) {

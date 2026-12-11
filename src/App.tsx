@@ -228,6 +228,7 @@ export default function App() {
         onPlaySuccess={playSuccess}
         onReviewWord={reviewVocabularyWord}
         onCompleteSection={completeSection}
+        onOpenSettings={() => openView('settings')}
         onExit={() => openView('hub')}
         t={t}
       />
@@ -333,6 +334,7 @@ export default function App() {
               onPlayTap={playTap}
               onPlaySuccess={playSuccess}
               onRecordCreativeReward={recordCreativeReward}
+              onOpenSettings={() => openView('settings')}
               onExit={() => openView('hub')}
               t={t}
             />
@@ -346,6 +348,7 @@ export default function App() {
               onPlayTap={playTap}
               onPlaySuccess={playSuccess}
               onRecordConversationReward={recordConversationReward}
+              onOpenSettings={() => openView('settings')}
               onExit={() => openView('hub')}
               t={t}
             />

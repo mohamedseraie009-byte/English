@@ -41,6 +41,7 @@ interface DrawWorkspaceProps {
   onPlayTap: () => void;
   onPlaySuccess: () => void;
   onRecordCreativeReward: (mode: CreativeModeId, xpEarned: number, starsEarned: number) => void;
+  onOpenSettings?: () => void;
   onExit: () => void;
   t: TranslationDictionary;
 }
@@ -54,6 +55,7 @@ export function DrawWorkspace({
   onPlayTap,
   onPlaySuccess,
   onRecordCreativeReward,
+  onOpenSettings,
   onExit,
   t,
 }: DrawWorkspaceProps) {
@@ -77,6 +79,7 @@ export function DrawWorkspace({
   const [enhancedResult, setEnhancedResult] = useState<VisionEnhanceResponse | null>(null);
   const [localCheckState, setLocalCheckState] = useState<'idle' | 'passed' | 'retry'>('idle');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorActionSettings, setErrorActionSettings] = useState(false);
   const [rewardBanner, setRewardBanner] = useState<{ xp: number; stars: number } | null>(null);
 
   const canvasBoardRef = useRef<DrawCanvasHandle | null>(null);
@@ -121,6 +124,7 @@ export function DrawWorkspace({
     setEnhancedResult(null);
     setLocalCheckState('idle');
     setErrorMsg(null);
+    setErrorActionSettings(false);
     setRewardBanner(null);
   }, [curriculum.cycle, clearAutoTimers]);
 
@@ -137,6 +141,7 @@ export function DrawWorkspace({
     setEnhancedResult(null);
     setLocalCheckState('idle');
     setErrorMsg(null);
+    setErrorActionSettings(false);
     setRewardBanner(null);
   }, []);
 
@@ -211,6 +216,7 @@ export function DrawWorkspace({
       analyzingRef.current = true;
       setAnalyzing(true);
       setErrorMsg(null);
+      setErrorActionSettings(false);
 
       try {
         const payload = await aiService.analyzeDrawing({
@@ -252,15 +258,26 @@ export function DrawWorkspace({
         if (reqId !== requestSeqRef.current) return;
         if (error instanceof OfflineOrAiError) {
           if (error.code === 'OFFLINE') {
+            setErrorActionSettings(false);
             setErrorMsg(t.drawAiOfflineHint);
+          } else if (error.code === 'SERVER_NOT_CONFIGURED') {
+            setErrorActionSettings(true);
+            setErrorMsg(t.aiServerNotConfiguredError);
+          } else if (error.code === 'NETWORK_ERROR') {
+            setErrorActionSettings(true);
+            setErrorMsg(t.aiNetworkError);
           } else if (error.code === 'AI_UNAVAILABLE') {
+            setErrorActionSettings(false);
             setErrorMsg(t.aiUnavailableError);
           } else if (error.code === 'QUOTA_EXCEEDED') {
+            setErrorActionSettings(false);
             setErrorMsg(t.aiQuotaError);
           } else {
+            setErrorActionSettings(false);
             setErrorMsg(error.message || t.aiGenericError);
           }
         } else {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiGenericError);
         }
       } finally {
@@ -285,7 +302,9 @@ export function DrawWorkspace({
       profile.parentalSettings.arabicSupportLevel,
       profile.parentalSettings.autoReadAloud,
       t.aiGenericError,
+      t.aiNetworkError,
       t.aiQuotaError,
+      t.aiServerNotConfiguredError,
       t.aiUnavailableError,
       t.drawAiOfflineHint,
       t.drawWriteMoreHint,
@@ -313,6 +332,7 @@ export function DrawWorkspace({
     setAnalyzing(false);
     setEnhancing(true);
     setErrorMsg(null);
+    setErrorActionSettings(false);
 
     try {
       const payload = await aiService.enhanceDrawing({
@@ -352,15 +372,26 @@ export function DrawWorkspace({
       if (reqId !== requestSeqRef.current) return;
       if (error instanceof OfflineOrAiError) {
         if (error.code === 'OFFLINE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.drawAiOfflineHint);
+        } else if (error.code === 'SERVER_NOT_CONFIGURED') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiServerNotConfiguredError);
+        } else if (error.code === 'NETWORK_ERROR') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiNetworkError);
         } else if (error.code === 'AI_UNAVAILABLE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiUnavailableError);
         } else if (error.code === 'QUOTA_EXCEEDED') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiQuotaError);
         } else {
+          setErrorActionSettings(false);
           setErrorMsg(error.message || t.aiGenericError);
         }
       } else {
+        setErrorActionSettings(false);
         setErrorMsg(t.aiGenericError);
       }
     } finally {
@@ -793,19 +824,36 @@ export function DrawWorkspace({
           )}
 
           {errorMsg && (
-            <div role="alert" className="flex w-full items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold">
-              <span className="flex items-center gap-1.5">
+            <div role="alert" className="flex w-full flex-wrap items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold">
+              <span className="flex items-center gap-1.5 min-w-0 flex-1">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 <span>{errorMsg}</span>
               </span>
-              <button
-                type="button"
-                onClick={() => setErrorMsg(null)}
-                aria-label={t.closeLabel}
-                className="flex h-5 w-5 items-center justify-center rounded-full cursor-pointer"
-              >
-                <X className="h-3 w-3" aria-hidden="true" />
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                {errorActionSettings && onOpenSettings && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onPlayTap();
+                      onOpenSettings();
+                    }}
+                    className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer"
+                  >
+                    {t.aiOpenSettingsBtn}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setErrorMsg(null);
+                    setErrorActionSettings(false);
+                  }}
+                  aria-label={t.closeLabel}
+                  className="flex h-5 w-5 items-center justify-center rounded-full cursor-pointer"
+                >
+                  <X className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </div>
             </div>
           )}
 

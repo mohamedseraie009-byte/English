@@ -46,6 +46,7 @@ interface ConversationWorkspaceProps {
   onPlayTap: () => void;
   onPlaySuccess: () => void;
   onRecordConversationReward: (xpEarned: number, starsEarned: number) => void;
+  onOpenSettings?: () => void;
   onExit: () => void;
   t: TranslationDictionary;
 }
@@ -71,6 +72,7 @@ export function ConversationWorkspace({
   onPlayTap,
   onPlaySuccess,
   onRecordConversationReward,
+  onOpenSettings,
   onExit,
   t,
 }: ConversationWorkspaceProps) {
@@ -93,6 +95,7 @@ export function ConversationWorkspace({
   const [listening, setListening] = useState(false);
   const [autoSpeakReplies, setAutoSpeakReplies] = useState(profile.parentalSettings.autoReadAloud);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorActionSettings, setErrorActionSettings] = useState(false);
   const [turnCount, setTurnCount] = useState(0);
 
   const stopMicRef = useRef<(() => void) | null>(null);
@@ -115,6 +118,7 @@ export function ConversationWorkspace({
     setSuggestedReplies(first.starterReplies);
     setDraft('');
     setErrorMsg(null);
+    setErrorActionSettings(false);
     setTurnCount(0);
   }, [profile.id, profile.nickname, curriculum.levelId, curriculum.cycle]);
 
@@ -151,6 +155,7 @@ export function ConversationWorkspace({
     setMessages([{ id: `welcome-${next.id}-${Date.now()}`, role: 'model', text: opening }]);
     setSuggestedReplies(next.starterReplies);
     setErrorMsg(null);
+    setErrorActionSettings(false);
     if (autoSpeakReplies) {
       onSpeak(opening);
     }
@@ -161,12 +166,14 @@ export function ConversationWorkspace({
     if (!text || sending) return;
 
     if (!isOnline) {
+      setErrorActionSettings(false);
       setErrorMsg(t.chatOfflineHint);
       return;
     }
 
     onPlayTap();
     setErrorMsg(null);
+    setErrorActionSettings(false);
     setDraft('');
 
     const userMsg: ChatMessage = {
@@ -222,15 +229,26 @@ export function ConversationWorkspace({
     } catch (error) {
       if (error instanceof OfflineOrAiError) {
         if (error.code === 'OFFLINE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.chatOfflineHint);
+        } else if (error.code === 'SERVER_NOT_CONFIGURED') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiServerNotConfiguredError);
+        } else if (error.code === 'NETWORK_ERROR') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiNetworkError);
         } else if (error.code === 'AI_UNAVAILABLE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiUnavailableError);
         } else if (error.code === 'QUOTA_EXCEEDED') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiQuotaError);
         } else {
+          setErrorActionSettings(false);
           setErrorMsg(error.message || t.aiGenericError);
         }
       } else {
+        setErrorActionSettings(false);
         setErrorMsg(t.aiGenericError);
       }
     } finally {
@@ -566,10 +584,24 @@ export function ConversationWorkspace({
             {errorMsg && (
               <div
                 role="alert"
-                className="flex items-start gap-2 rounded-[var(--lk-radius-btn)] border border-rose-500/40 bg-rose-50/80 p-3 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
+                className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--lk-radius-btn)] border border-rose-500/40 bg-rose-50/80 p-3 text-xs font-medium text-rose-900 dark:bg-rose-950/30 dark:text-rose-200"
               >
-                <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{errorMsg}</span>
+                <div className="flex items-start gap-2 min-w-0 flex-1">
+                  <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{errorMsg}</span>
+                </div>
+                {errorActionSettings && onOpenSettings && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onPlayTap();
+                      onOpenSettings();
+                    }}
+                    className="shrink-0 rounded-lg bg-rose-600 px-3 py-1.5 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer"
+                  >
+                    {t.aiOpenSettingsBtn}
+                  </button>
+                )}
               </div>
             )}
 

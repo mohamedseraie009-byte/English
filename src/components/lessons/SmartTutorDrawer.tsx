@@ -48,6 +48,7 @@ interface SmartTutorDrawerProps {
   isOnline: boolean;
   onSpeak: (text: string) => void;
   onPlayTap: () => void;
+  onOpenSettings?: () => void;
   onClose: () => void;
   t: TranslationDictionary;
 }
@@ -61,6 +62,7 @@ export function SmartTutorDrawer({
   isOnline,
   onSpeak,
   onPlayTap,
+  onOpenSettings,
   onClose,
   t,
 }: SmartTutorDrawerProps) {
@@ -71,6 +73,7 @@ export function SmartTutorDrawer({
   const [sending, setSending] = useState(false);
   const [listening, setListening] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [errorActionSettings, setErrorActionSettings] = useState(false);
 
   const sectionTitle =
     uiLanguage === 'ar'
@@ -124,6 +127,7 @@ export function SmartTutorDrawer({
     );
     setDraft('');
     setErrorMsg(null);
+    setErrorActionSettings(false);
   }, [section.id, initialGreeting, section.vocabulary]);
 
   useEffect(() => {
@@ -157,6 +161,7 @@ export function SmartTutorDrawer({
     if (!clean || sending) return;
 
     if (!isOnline) {
+      setErrorActionSettings(false);
       setErrorMsg(t.chatOfflineHint);
       return;
     }
@@ -168,6 +173,7 @@ export function SmartTutorDrawer({
 
     onPlayTap();
     setErrorMsg(null);
+    setErrorActionSettings(false);
     setDraft('');
 
     const userMsg: AssistantMessage = {
@@ -221,15 +227,26 @@ export function SmartTutorDrawer({
     } catch (error) {
       if (error instanceof OfflineOrAiError) {
         if (error.code === 'OFFLINE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.chatOfflineHint);
+        } else if (error.code === 'SERVER_NOT_CONFIGURED') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiServerNotConfiguredError);
+        } else if (error.code === 'NETWORK_ERROR') {
+          setErrorActionSettings(true);
+          setErrorMsg(t.aiNetworkError);
         } else if (error.code === 'AI_UNAVAILABLE') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiUnavailableError);
         } else if (error.code === 'QUOTA_EXCEEDED') {
+          setErrorActionSettings(false);
           setErrorMsg(t.aiQuotaError);
         } else {
+          setErrorActionSettings(false);
           setErrorMsg(error.message || t.aiGenericError);
         }
       } else {
+        setErrorActionSettings(false);
         setErrorMsg(t.aiGenericError);
       }
     } finally {
@@ -500,10 +517,25 @@ export function SmartTutorDrawer({
           {errorMsg && (
             <div
               role="alert"
-              className="flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/35 p-2.5 text-xs font-medium text-rose-900 dark:text-rose-200"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/35 p-2.5 text-xs font-medium text-rose-900 dark:text-rose-200"
             >
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
-              <span>{errorMsg}</span>
+              <div className="flex items-start gap-2 min-w-0 flex-1">
+                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-rose-600" aria-hidden="true" />
+                <span>{errorMsg}</span>
+              </div>
+              {errorActionSettings && onOpenSettings && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPlayTap();
+                    onClose();
+                    onOpenSettings();
+                  }}
+                  className="shrink-0 rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer"
+                >
+                  {t.aiOpenSettingsBtn}
+                </button>
+              )}
             </div>
           )}
 

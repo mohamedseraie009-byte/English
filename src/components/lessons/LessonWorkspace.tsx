@@ -52,6 +52,7 @@ interface LessonWorkspaceProps {
     starsEarned: number,
     exitFeedback?: Omit<SectionExitFeedback, 'updatedAt'>
   ) => void;
+  onOpenSettings?: () => void;
   onExit: () => void;
   t: TranslationDictionary;
 }
@@ -112,6 +113,7 @@ export function LessonWorkspace({
   onPlaySuccess,
   onReviewWord,
   onCompleteSection,
+  onOpenSettings,
   onExit,
   t,
 }: LessonWorkspaceProps) {
@@ -1511,6 +1513,7 @@ export function LessonWorkspace({
         isOnline={isOnline}
         onSpeak={onSpeak}
         onPlayTap={onPlayTap}
+        onOpenSettings={onOpenSettings}
         onClose={() => setAssistantOpen(false)}
         t={t}
       />

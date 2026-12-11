@@ -157,13 +157,25 @@ export function SettingsWorkspace({
       setApiTestMessage(t.settingsApiConnectedMsg);
       setServerAiReady(true);
       void refreshModelsList(false);
+    } else if (health.ok && !health.aiConfigured) {
+      setApiTestStatus('error');
+      setApiTestMessage(t.settingsApiServerMissingKeyMsg);
+      setServerAiReady(false);
     } else if (health.model === 'offline') {
       setApiTestStatus('error');
       setApiTestMessage(t.settingsApiOfflineMsg);
+    } else if (health.model === 'standalone-apk') {
+      setApiTestStatus('error');
+      setApiTestMessage(t.aiServerNotConfiguredError);
+      setServerAiReady(null);
+    } else if (health.model === 'unreachable') {
+      setApiTestStatus('error');
+      setApiTestMessage(t.settingsApiUnreachableMsg);
+      setServerAiReady(null);
     } else {
       setApiTestStatus('error');
       setApiTestMessage(t.settingsApiUnavailableMsg);
-      setServerAiReady(health.ok ? false : null);
+      setServerAiReady(null);
     }
   };
 
@@ -554,7 +566,11 @@ export function SettingsWorkspace({
           <div className="flex flex-col gap-2 sm:flex-row">
             <input
               id="settings-api-base-url"
-              type="url"
+              type="text"
+              inputMode="url"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               dir="ltr"
               value={apiUrlInput}
               onChange={(e) => {
