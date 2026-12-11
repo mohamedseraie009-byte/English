@@ -1,15 +1,18 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
+  Activity,
   AlertCircle,
   ArrowLeft,
   CheckCircle2,
   Globe,
   Lock,
   Moon,
+  RefreshCw,
   RotateCcw,
   Server,
   ShieldCheck,
   Sliders,
+  Sparkles,
   Sun,
   Volume2,
 } from 'lucide-react';
@@ -17,8 +20,15 @@ import type { TranslationDictionary } from '../../i18n/translations';
 import { LEVELS } from '../../constants/levels';
 import {
   aiService,
+  getMonthlyAiUsage,
   getStoredApiBaseUrl,
+  getStoredCachedModels,
+  getStoredSelectedModel,
+  resetMonthlyAiUsage,
   setStoredApiBaseUrl,
+  setStoredSelectedModel,
+  type AiModelOption,
+  type MonthlyAiUsage,
 } from '../../services/aiService';
 import type { CycleId, LevelId, SpeechAccent, UiLanguage } from '../../types/curriculum';
 import type { LearnerProfile, ParentalSettings } from '../../types/learner';
@@ -56,6 +66,75 @@ export function SettingsWorkspace({
   const [apiTestStatus, setApiTestStatus] = useState<'idle' | 'connected' | 'error'>('idle');
   const [apiTestMessage, setApiTestMessage] = useState('');
 
+  const [models, setModels] = useState<AiModelOption[]>(() => getStoredCachedModels());
+  const [selectedModel, setSelectedModel] = useState<string>(() => getStoredSelectedModel());
+  const [modelsRefreshing, setModelsRefreshing] = useState(false);
+  const [modelsStatusMsg, setModelsStatusMsg] = useState('');
+  const [modelsSource, setModelsSource] = useState<'idle' | 'live' | 'cached'>('idle');
+  const [serverAiReady, setServerAiReady] = useState<boolean | null>(null);
+  const [monthlyUsage, setMonthlyUsage] = useState<MonthlyAiUsage>(() => getMonthlyAiUsage());
+
+  const refreshModelsList = useCallback(
+    async (showStatusFeedback: boolean) => {
+      setModelsRefreshing(true);
+      const res = await aiService.listModels();
+      setModelsRefreshing(false);
+      setModels(res.models);
+      setServerAiReady(res.ok ? res.aiConfigured : null);
+
+      if (res.models.length > 0 && !res.models.some((m) => m.id === selectedModel)) {
+        const fallbackId = res.defaultModel || res.models[0].id;
+        setSelectedModel(setStoredSelectedModel(fallbackId));
+      }
+
+      if (showStatusFeedback) {
+        if (res.ok && res.source === 'live') {
+          setModelsSource('live');
+          setModelsStatusMsg(t.settingsModelsRefreshedLive);
+        } else {
+          setModelsSource('cached');
+          setModelsStatusMsg(t.settingsModelsRefreshedCached);
+        }
+      }
+    },
+    [selectedModel, t.settingsModelsRefreshedCached, t.settingsModelsRefreshedLive]
+  );
+
+  useEffect(() => {
+    let active = true;
+    const loadInitialModels = async () => {
+      const res = await aiService.listModels();
+      if (!active) return;
+      setModels(res.models);
+      setServerAiReady(res.ok ? res.aiConfigured : null);
+      if (res.models.length > 0 && !res.models.some((m) => m.id === getStoredSelectedModel())) {
+        const fallbackId = res.defaultModel || res.models[0].id;
+        setSelectedModel(setStoredSelectedModel(fallbackId));
+      }
+      setMonthlyUsage(getMonthlyAiUsage());
+    };
+    void loadInitialModels();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleRefreshModelsClick = () => {
+    onPlayTap();
+    void refreshModelsList(true);
+  };
+
+  const handleSelectModel = (modelId: string) => {
+    onPlayTap();
+    const persisted = setStoredSelectedModel(modelId);
+    setSelectedModel(persisted);
+  };
+
+  const handleResetMonthlyUsage = () => {
+    onPlayTap();
+    setMonthlyUsage(resetMonthlyAiUsage());
+  };
+
   const handleSaveAndTestApi = async () => {
     onPlayTap();
     const saved = setStoredApiBaseUrl(apiUrlInput);
@@ -76,12 +155,15 @@ export function SettingsWorkspace({
     if (health.ok && health.aiConfigured) {
       setApiTestStatus('connected');
       setApiTestMessage(t.settingsApiConnectedMsg);
+      setServerAiReady(true);
+      void refreshModelsList(false);
     } else if (health.model === 'offline') {
       setApiTestStatus('error');
       setApiTestMessage(t.settingsApiOfflineMsg);
     } else {
       setApiTestStatus('error');
       setApiTestMessage(t.settingsApiUnavailableMsg);
+      setServerAiReady(health.ok ? false : null);
     }
   };
 
@@ -91,6 +173,7 @@ export function SettingsWorkspace({
     setApiUrlInput('');
     setApiTestStatus('idle');
     setApiTestMessage('');
+    void refreshModelsList(false);
   };
 
   return (
@@ -332,7 +415,120 @@ export function SettingsWorkspace({
         </div>
       </div>
 
-      {/* Section 3: AI Backend API Server URL (for standalone Android APK / custom host) */}
+      {/* Section 3: AI Model Selection & Monthly Usage Counter */}
+      <div className="lk-card p-5 sm:p-6 space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-[var(--lk-accent)]">
+              <Sparkles className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h2 className="text-base font-extrabold text-[var(--lk-text)] sm:text-lg">
+                {t.settingsAiModelSectionTitle}
+              </h2>
+              {serverAiReady !== null && (
+                <p className="text-xs text-[var(--lk-muted)]">
+                  <span className="font-semibold text-[var(--lk-text)]">
+                    {t.settingsServerKeyStatusLabel}{' '}
+                  </span>
+                  <span
+                    className={
+                      serverAiReady
+                        ? 'text-emerald-700 dark:text-emerald-300 font-semibold'
+                        : 'text-amber-700 dark:text-amber-300 font-semibold'
+                    }
+                  >
+                    {serverAiReady ? t.settingsServerKeyReadyNote : t.settingsServerKeyMissingNote}
+                  </span>
+                </p>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* AI Model Header + Refresh Button + Dropdown */}
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <label
+              htmlFor="settings-ai-model-select"
+              className="text-sm font-bold text-[var(--lk-text)]"
+            >
+              {t.settingsAiModelLabel}
+            </label>
+            <button
+              type="button"
+              disabled={modelsRefreshing}
+              onClick={handleRefreshModelsClick}
+              className="inline-flex min-h-[38px] items-center justify-center gap-2 rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-1.5 text-xs font-bold text-[var(--lk-accent)] hover:border-[var(--lk-accent)] disabled:opacity-60 cursor-pointer"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${modelsRefreshing ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              <span>
+                {modelsRefreshing ? t.settingsRefreshingModelsBtn : t.settingsRefreshModelsBtn}
+              </span>
+            </button>
+          </div>
+
+          <select
+            id="settings-ai-model-select"
+            dir="ltr"
+            value={selectedModel}
+            onChange={(e) => handleSelectModel(e.target.value)}
+            className="w-full min-h-[46px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2.5 text-sm font-semibold text-[var(--lk-text)] ltr-isolate focus:border-[var(--lk-accent)] focus:outline-none"
+          >
+            {models.map((model) => (
+              <option key={model.id} value={model.id}>
+                {model.displayName} ({model.id})
+              </option>
+            ))}
+          </select>
+
+          {modelsStatusMsg && (
+            <div
+              role="status"
+              className={`flex items-center gap-2 rounded-[var(--lk-radius-btn)] border px-3 py-2 text-xs font-semibold ${
+                modelsSource === 'live'
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-200'
+                  : 'border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-muted)]'
+              }`}
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{modelsStatusMsg}</span>
+            </div>
+          )}
+        </div>
+
+        {/* Monthly Usage Counter (This Device) */}
+        <div className="border-t border-[var(--lk-border)] pt-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <Activity className="h-4 w-4 shrink-0 text-[var(--lk-accent)]" aria-hidden="true" />
+            <span className="text-sm font-bold text-[var(--lk-text)]">
+              {t.settingsUsageTitle}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="text-sm font-bold text-[var(--lk-accent)]">
+              <span>{t.settingsUsageRequestsLabel} </span>
+              <span className="font-mono-tabular">{monthlyUsage.count}</span>
+            </div>
+            {monthlyUsage.count > 0 && (
+              <button
+                type="button"
+                onClick={handleResetMonthlyUsage}
+                className="inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-2.5 py-1 text-xs font-semibold text-[var(--lk-muted)] hover:border-[var(--lk-accent)] hover:text-[var(--lk-text)] cursor-pointer"
+              >
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>{t.settingsUsageResetBtn}</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Section 4: AI Backend API Server URL (for standalone Android APK / custom host) */}
       <div className="lk-card p-5 sm:p-6 space-y-4">
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-[var(--lk-accent)]">

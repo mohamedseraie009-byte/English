@@ -59,6 +59,24 @@ export interface ServerHealthStatus {
   aiConfigured: boolean;
 }
 
+export interface AiModelOption {
+  id: string;
+  displayName: string;
+}
+
+export interface ModelsListResponse {
+  ok: boolean;
+  models: AiModelOption[];
+  defaultModel: string;
+  source: 'live' | 'curated' | 'fallback';
+  aiConfigured: boolean;
+}
+
+export interface MonthlyAiUsage {
+  monthKey: string;
+  count: number;
+}
+
 export type AiErrorCode = 'OFFLINE' | 'AI_UNAVAILABLE' | 'QUOTA_EXCEEDED' | 'REQUEST_FAILED';
 
 export class OfflineOrAiError extends Error {
@@ -73,6 +91,122 @@ export class OfflineOrAiError extends Error {
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
 const DEFAULT_API_BASE = RAW_API_BASE.replace(/\/+$/, '');
 const API_BASE_STORAGE_KEY = 'linguakids_api_base_url';
+const SELECTED_MODEL_STORAGE_KEY = 'linguakids_selected_model';
+const CACHED_MODELS_STORAGE_KEY = 'linguakids_cached_models';
+const MONTHLY_USAGE_STORAGE_KEY = 'linguakids_monthly_ai_usage';
+
+export const DEFAULT_AI_MODEL = 'gemini-4-hydrogen';
+export const FALLBACK_AI_MODELS: AiModelOption[] = [
+  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash' },
+  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite' },
+];
+
+export function getCurrentMonthKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  return `${y}-${m}`;
+}
+
+export function getStoredSelectedModel(): string {
+  if (typeof window === 'undefined') return DEFAULT_AI_MODEL;
+  try {
+    const val = window.localStorage.getItem(SELECTED_MODEL_STORAGE_KEY)?.trim();
+    return val || DEFAULT_AI_MODEL;
+  } catch {
+    return DEFAULT_AI_MODEL;
+  }
+}
+
+export function setStoredSelectedModel(modelId: string): string {
+  const clean = modelId.trim() || DEFAULT_AI_MODEL;
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(SELECTED_MODEL_STORAGE_KEY, clean);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+  return clean;
+}
+
+export function getStoredCachedModels(): AiModelOption[] {
+  if (typeof window === 'undefined') return FALLBACK_AI_MODELS;
+  try {
+    const raw = window.localStorage.getItem(CACHED_MODELS_STORAGE_KEY);
+    if (!raw) return FALLBACK_AI_MODELS;
+    const parsed = JSON.parse(raw) as unknown;
+    if (Array.isArray(parsed) && parsed.length > 0) {
+      const valid = parsed.filter(
+        (m): m is AiModelOption =>
+          Boolean(m) &&
+          typeof m === 'object' &&
+          typeof (m as { id?: unknown }).id === 'string' &&
+          typeof (m as { displayName?: unknown }).displayName === 'string'
+      );
+      if (valid.length > 0) return valid;
+    }
+  } catch {
+    // Ignore parse errors
+  }
+  return FALLBACK_AI_MODELS;
+}
+
+function saveCachedModels(models: AiModelOption[]): void {
+  if (typeof window === 'undefined' || models.length === 0) return;
+  try {
+    window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(models));
+  } catch {
+    // Ignore storage restrictions
+  }
+}
+
+export function getMonthlyAiUsage(): MonthlyAiUsage {
+  const monthKey = getCurrentMonthKey();
+  if (typeof window === 'undefined') return { monthKey, count: 0 };
+  try {
+    const raw = window.localStorage.getItem(MONTHLY_USAGE_STORAGE_KEY);
+    if (!raw) return { monthKey, count: 0 };
+    const parsed = JSON.parse(raw) as Partial<MonthlyAiUsage>;
+    if (parsed.monthKey === monthKey && typeof parsed.count === 'number' && parsed.count >= 0) {
+      return { monthKey, count: Math.floor(parsed.count) };
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return { monthKey, count: 0 };
+}
+
+export function incrementMonthlyAiUsage(): MonthlyAiUsage {
+  const current = getMonthlyAiUsage();
+  const next: MonthlyAiUsage = {
+    monthKey: current.monthKey,
+    count: current.count + 1,
+  };
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(MONTHLY_USAGE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+  return next;
+}
+
+export function resetMonthlyAiUsage(): MonthlyAiUsage {
+  const next: MonthlyAiUsage = {
+    monthKey: getCurrentMonthKey(),
+    count: 0,
+  };
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(MONTHLY_USAGE_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+  return next;
+}
 
 export function normalizeApiBaseUrl(rawUrl: string): string {
   const trimmed = rawUrl.trim().replace(/\/+$/, '');
@@ -186,6 +320,60 @@ export const aiService = {
     }
   },
 
+  async listModels(): Promise<ModelsListResponse> {
+    const cached = getStoredCachedModels();
+    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+      return {
+        ok: false,
+        models: cached,
+        defaultModel: getStoredSelectedModel(),
+        source: 'fallback',
+        aiConfigured: false,
+      };
+    }
+    if (isNativeWebViewWithoutApiBase()) {
+      return {
+        ok: false,
+        models: cached,
+        defaultModel: getStoredSelectedModel(),
+        source: 'fallback',
+        aiConfigured: false,
+      };
+    }
+    try {
+      const res = await fetch(buildApiUrl('/api/models'));
+      if (!res.ok) {
+        return {
+          ok: false,
+          models: cached,
+          defaultModel: getStoredSelectedModel(),
+          source: 'fallback',
+          aiConfigured: false,
+        };
+      }
+      const data = await readJsonPayload<ModelsListResponse>(res);
+      if (!data || !Array.isArray(data.models) || data.models.length === 0) {
+        return {
+          ok: false,
+          models: cached,
+          defaultModel: getStoredSelectedModel(),
+          source: 'fallback',
+          aiConfigured: false,
+        };
+      }
+      saveCachedModels(data.models);
+      return data as ModelsListResponse;
+    } catch {
+      return {
+        ok: false,
+        models: cached,
+        defaultModel: getStoredSelectedModel(),
+        source: 'fallback',
+        aiConfigured: false,
+      };
+    }
+  },
+
   async sendTutorMessage(payload: TutorChatRequest): Promise<TutorChatResponse> {
     if (typeof navigator !== 'undefined' && !navigator.onLine) {
       throw new OfflineOrAiError(
@@ -203,7 +391,10 @@ export const aiService = {
     const res = await fetch(buildApiUrl('/api/tutor/chat'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        ...payload,
+        model: getStoredSelectedModel(),
+      }),
     });
 
     const data = await readJsonPayload<TutorChatResponse>(res);
@@ -218,6 +409,7 @@ export const aiService = {
       );
     }
 
+    incrementMonthlyAiUsage();
     return data as TutorChatResponse;
   },
 
@@ -238,7 +430,10 @@ export const aiService = {
     const res = await fetch(buildApiUrl('/api/vision/analyze'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(params),
+      body: JSON.stringify({
+        ...params,
+        model: getStoredSelectedModel(),
+      }),
     });
 
     const data = await readJsonPayload<VisionAnalyzeResponse>(res);
@@ -253,6 +448,7 @@ export const aiService = {
       );
     }
 
+    incrementMonthlyAiUsage();
     return data as VisionAnalyzeResponse;
   },
 
@@ -273,7 +469,10 @@ export const aiService = {
     const res = await fetch(buildApiUrl('/api/vision/enhance'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(params),
+      body: JSON.stringify({
+        ...params,
+        model: getStoredSelectedModel(),
+      }),
     });
 
     const data = await readJsonPayload<VisionEnhanceResponse>(res);
@@ -288,6 +487,7 @@ export const aiService = {
       );
     }
 
+    incrementMonthlyAiUsage();
     return data as VisionEnhanceResponse;
   },
 };

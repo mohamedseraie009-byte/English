@@ -275,6 +275,18 @@ export interface TranslationDictionary {
   settingsApiOfflineMsg: string;
   settingsApiInvalidUrlMsg: string;
   settingsApiSecurityNote: string;
+  settingsAiModelSectionTitle: string;
+  settingsAiModelLabel: string;
+  settingsRefreshModelsBtn: string;
+  settingsRefreshingModelsBtn: string;
+  settingsModelsRefreshedLive: string;
+  settingsModelsRefreshedCached: string;
+  settingsUsageTitle: string;
+  settingsUsageRequestsLabel: string;
+  settingsUsageResetBtn: string;
+  settingsServerKeyStatusLabel: string;
+  settingsServerKeyReadyNote: string;
+  settingsServerKeyMissingNote: string;
   homeQuickStartHint: string;
   homeReviewSummary: string;
   openMenuLabel: string;
@@ -635,6 +647,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiOfflineMsg: 'لا يوجد اتصال بالإنترنت حالياً.',
     settingsApiInvalidUrlMsg: 'يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.',
     settingsApiSecurityNote: 'حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.',
+    settingsAiModelSectionTitle: 'إعدادات الذكاء الاصطناعي والنماذج',
+    settingsAiModelLabel: 'نموذج الذكاء الاصطناعي',
+    settingsRefreshModelsBtn: 'تحديث النماذج',
+    settingsRefreshingModelsBtn: 'جارٍ التحديث...',
+    settingsModelsRefreshedLive: 'تم تحديث قائمة النماذج المتاحة بنجاح.',
+    settingsModelsRefreshedCached: 'تم عرض النماذج المحفوظة (تحقق من الاتصال لتحديث القائمة المباشرة).',
+    settingsUsageTitle: 'عداد الاستخدام الشهري (على هذا الجهاز)',
+    settingsUsageRequestsLabel: 'الطلبات هذا الشهر:',
+    settingsUsageResetBtn: 'تصفير العداد',
+    settingsServerKeyStatusLabel: 'حالة خدمة الذكاء الاصطناعي:',
+    settingsServerKeyReadyNote: 'مفعّلة وجاهزة عبر إعدادات الخادم (Secrets).',
+    settingsServerKeyMissingNote: 'مفتاح الخدمة غير مضبوط على الخادم بعد — يُدار عبر Secrets في إعدادات الخادم.',
     homeQuickStartHint: 'اختر النشاط الذي تريد البدء به الآن',
     homeReviewSummary: 'مراجعة ذكية متباعدة لترسيخ كلمات هذا المستوى.',
     openMenuLabel: 'فتح القائمة الجانبية',
@@ -993,6 +1017,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiOfflineMsg: 'Vous êtes actuellement hors ligne.',
     settingsApiInvalidUrlMsg: 'Veuillez saisir une URL valide commençant par https:// ou http://.',
     settingsApiSecurityNote: 'Sécurité : les clés API secrètes restent uniquement sur le serveur.',
+    settingsAiModelSectionTitle: 'Modèle d’IA et suivi mensuel',
+    settingsAiModelLabel: 'Modèle d’IA',
+    settingsRefreshModelsBtn: 'Actualiser les modèles',
+    settingsRefreshingModelsBtn: 'Actualisation...',
+    settingsModelsRefreshedLive: 'Liste des modèles disponibles actualisée.',
+    settingsModelsRefreshedCached: 'Modèles enregistrés affichés (connectez-vous pour actualiser la liste).',
+    settingsUsageTitle: 'Compteur d’utilisation mensuel (sur cet appareil)',
+    settingsUsageRequestsLabel: 'Requêtes ce mois-ci :',
+    settingsUsageResetBtn: 'Réinitialiser',
+    settingsServerKeyStatusLabel: 'État du service IA :',
+    settingsServerKeyReadyNote: 'Actif et configuré via les Secrets du serveur.',
+    settingsServerKeyMissingNote: 'Clé serveur non configurée — gérée via les Secrets du serveur.',
     homeQuickStartHint: 'Choisissez votre activité pour commencer',
     homeReviewSummary: 'Révision espacée intelligente pour mémoriser durablement.',
     openMenuLabel: 'Ouvrir le menu latéral',
@@ -1351,6 +1387,18 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsApiOfflineMsg: 'You are currently offline.',
     settingsApiInvalidUrlMsg: 'Please enter a valid URL starting with https:// or http://, or leave empty.',
     settingsApiSecurityNote: 'Security: secret API keys stay strictly on the server and are never entered in client UI.',
+    settingsAiModelSectionTitle: 'AI Model & Monthly Usage',
+    settingsAiModelLabel: 'AI Model',
+    settingsRefreshModelsBtn: 'Refresh Models',
+    settingsRefreshingModelsBtn: 'Refreshing...',
+    settingsModelsRefreshedLive: 'Available models list refreshed.',
+    settingsModelsRefreshedCached: 'Showing saved models (connect to refresh the live list).',
+    settingsUsageTitle: 'Monthly Usage Counter (this device)',
+    settingsUsageRequestsLabel: 'Requests this month:',
+    settingsUsageResetBtn: 'Reset',
+    settingsServerKeyStatusLabel: 'AI Service Status:',
+    settingsServerKeyReadyNote: 'Active and configured via server Secrets.',
+    settingsServerKeyMissingNote: 'Server key not configured yet — managed via server Secrets.',
     homeQuickStartHint: 'Pick an activity to jump right in',
     homeReviewSummary: 'Smart spaced-repetition flashcards to lock in level words.',
     openMenuLabel: 'Open navigation menu',

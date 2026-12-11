@@ -22755,6 +22755,16 @@ var createLucideIcon = (iconName, iconNode) => {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Activity = createLucideIcon("activity", [["path", {
+	d: "M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2",
+	key: "169zse"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var ArrowLeft = createLucideIcon("arrow-left", [["path", {
 	d: "m12 19-7-7 7-7",
 	key: "1l729n"
@@ -23728,6 +23738,30 @@ var Printer = createLucideIcon("printer", [
 		height: "8",
 		rx: "1",
 		key: "1ue0tg"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var RefreshCw = createLucideIcon("refresh-cw", [
+	["path", {
+		d: "M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8",
+		key: "v9h5vc"
+	}],
+	["path", {
+		d: "M21 3v5h-5",
+		key: "1q7to0"
+	}],
+	["path", {
+		d: "M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16",
+		key: "3uifl3"
+	}],
+	["path", {
+		d: "M8 16H3v5",
+		key: "1cv678"
 	}]
 ]);
 /**
@@ -25341,6 +25375,99 @@ var OfflineOrAiError = class extends Error {
 };
 var DEFAULT_API_BASE = "".replace(/\/+$/, "");
 var API_BASE_STORAGE_KEY = "linguakids_api_base_url";
+var SELECTED_MODEL_STORAGE_KEY = "linguakids_selected_model";
+var CACHED_MODELS_STORAGE_KEY = "linguakids_cached_models";
+var MONTHLY_USAGE_STORAGE_KEY = "linguakids_monthly_ai_usage";
+var DEFAULT_AI_MODEL = "gemini-4-hydrogen";
+var FALLBACK_AI_MODELS = [{
+	id: "gemini-4-hydrogen",
+	displayName: "Gemini 4 Flash"
+}, {
+	id: "gemini-3.5-flash-lite",
+	displayName: "Gemini 3.5 Flash Lite"
+}];
+function getCurrentMonthKey() {
+	const now = /* @__PURE__ */ new Date();
+	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+}
+function getStoredSelectedModel() {
+	if (typeof window === "undefined") return DEFAULT_AI_MODEL;
+	try {
+		return window.localStorage.getItem(SELECTED_MODEL_STORAGE_KEY)?.trim() || "gemini-4-hydrogen";
+	} catch {
+		return DEFAULT_AI_MODEL;
+	}
+}
+function setStoredSelectedModel(modelId) {
+	const clean = modelId.trim() || "gemini-4-hydrogen";
+	if (typeof window !== "undefined") try {
+		window.localStorage.setItem(SELECTED_MODEL_STORAGE_KEY, clean);
+	} catch {}
+	return clean;
+}
+function getStoredCachedModels() {
+	if (typeof window === "undefined") return FALLBACK_AI_MODELS;
+	try {
+		const raw = window.localStorage.getItem(CACHED_MODELS_STORAGE_KEY);
+		if (!raw) return FALLBACK_AI_MODELS;
+		const parsed = JSON.parse(raw);
+		if (Array.isArray(parsed) && parsed.length > 0) {
+			const valid = parsed.filter((m) => Boolean(m) && typeof m === "object" && typeof m.id === "string" && typeof m.displayName === "string");
+			if (valid.length > 0) return valid;
+		}
+	} catch {}
+	return FALLBACK_AI_MODELS;
+}
+function saveCachedModels(models) {
+	if (typeof window === "undefined" || models.length === 0) return;
+	try {
+		window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(models));
+	} catch {}
+}
+function getMonthlyAiUsage() {
+	const monthKey = getCurrentMonthKey();
+	if (typeof window === "undefined") return {
+		monthKey,
+		count: 0
+	};
+	try {
+		const raw = window.localStorage.getItem(MONTHLY_USAGE_STORAGE_KEY);
+		if (!raw) return {
+			monthKey,
+			count: 0
+		};
+		const parsed = JSON.parse(raw);
+		if (parsed.monthKey === monthKey && typeof parsed.count === "number" && parsed.count >= 0) return {
+			monthKey,
+			count: Math.floor(parsed.count)
+		};
+	} catch {}
+	return {
+		monthKey,
+		count: 0
+	};
+}
+function incrementMonthlyAiUsage() {
+	const current = getMonthlyAiUsage();
+	const next = {
+		monthKey: current.monthKey,
+		count: current.count + 1
+	};
+	if (typeof window !== "undefined") try {
+		window.localStorage.setItem(MONTHLY_USAGE_STORAGE_KEY, JSON.stringify(next));
+	} catch {}
+	return next;
+}
+function resetMonthlyAiUsage() {
+	const next = {
+		monthKey: getCurrentMonthKey(),
+		count: 0
+	};
+	if (typeof window !== "undefined") try {
+		window.localStorage.setItem(MONTHLY_USAGE_STORAGE_KEY, JSON.stringify(next));
+	} catch {}
+	return next;
+}
 function normalizeApiBaseUrl(rawUrl) {
 	const trimmed = rawUrl.trim().replace(/\/+$/, "");
 	if (!trimmed) return "";
@@ -25444,17 +25571,66 @@ var aiService = {
 			};
 		}
 	},
+	async listModels() {
+		const cached = getStoredCachedModels();
+		if (typeof navigator !== "undefined" && !navigator.onLine) return {
+			ok: false,
+			models: cached,
+			defaultModel: getStoredSelectedModel(),
+			source: "fallback",
+			aiConfigured: false
+		};
+		if (isNativeWebViewWithoutApiBase()) return {
+			ok: false,
+			models: cached,
+			defaultModel: getStoredSelectedModel(),
+			source: "fallback",
+			aiConfigured: false
+		};
+		try {
+			const res = await fetch(buildApiUrl("/api/models"));
+			if (!res.ok) return {
+				ok: false,
+				models: cached,
+				defaultModel: getStoredSelectedModel(),
+				source: "fallback",
+				aiConfigured: false
+			};
+			const data = await readJsonPayload(res);
+			if (!data || !Array.isArray(data.models) || data.models.length === 0) return {
+				ok: false,
+				models: cached,
+				defaultModel: getStoredSelectedModel(),
+				source: "fallback",
+				aiConfigured: false
+			};
+			saveCachedModels(data.models);
+			return data;
+		} catch {
+			return {
+				ok: false,
+				models: cached,
+				defaultModel: getStoredSelectedModel(),
+				source: "fallback",
+				aiConfigured: false
+			};
+		}
+	},
 	async sendTutorMessage(payload) {
 		if (typeof navigator !== "undefined" && !navigator.onLine) throw new OfflineOrAiError("OFFLINE", "You are currently offline. AI tutor chat resumes automatically when you reconnect.");
 		if (isNativeWebViewWithoutApiBase()) throw new OfflineOrAiError("AI_UNAVAILABLE", "Live AI chat requires VITE_API_BASE_URL to be configured when building the APK. Offline lessons, speech, and games remain available.");
 		const res = await fetch(buildApiUrl("/api/tutor/chat"), {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(payload)
+			body: JSON.stringify({
+				...payload,
+				model: getStoredSelectedModel()
+			})
 		});
 		const data = await readJsonPayload(res);
 		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI service is unavailable right now.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to reach AI tutor right now.");
+		incrementMonthlyAiUsage();
 		return data;
 	},
 	async analyzeDrawing(params) {
@@ -25463,11 +25639,15 @@ var aiService = {
 		const res = await fetch(buildApiUrl("/api/vision/analyze"), {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(params)
+			body: JSON.stringify({
+				...params,
+				model: getStoredSelectedModel()
+			})
 		});
 		const data = await readJsonPayload(res);
 		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI drawing recognition is unavailable right now.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to analyze image right now.");
+		incrementMonthlyAiUsage();
 		return data;
 	},
 	async enhanceDrawing(params) {
@@ -25476,11 +25656,15 @@ var aiService = {
 		const res = await fetch(buildApiUrl("/api/vision/enhance"), {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify(params)
+			body: JSON.stringify({
+				...params,
+				model: getStoredSelectedModel()
+			})
 		});
 		const data = await readJsonPayload(res);
 		if (!data) throw new OfflineOrAiError("AI_UNAVAILABLE", "AI creative redraw is unavailable right now.");
 		if (!res.ok) throw new OfflineOrAiError(classifyErrorCode(res.status, data?.error), typeof data?.message === "string" ? data.message : "Unable to creatively redraw right now.");
+		incrementMonthlyAiUsage();
 		return data;
 	}
 };
@@ -34836,6 +35020,68 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 	const [apiChecking, setApiChecking] = (0, import_react.useState)(false);
 	const [apiTestStatus, setApiTestStatus] = (0, import_react.useState)("idle");
 	const [apiTestMessage, setApiTestMessage] = (0, import_react.useState)("");
+	const [models, setModels] = (0, import_react.useState)(() => getStoredCachedModels());
+	const [selectedModel, setSelectedModel] = (0, import_react.useState)(() => getStoredSelectedModel());
+	const [modelsRefreshing, setModelsRefreshing] = (0, import_react.useState)(false);
+	const [modelsStatusMsg, setModelsStatusMsg] = (0, import_react.useState)("");
+	const [modelsSource, setModelsSource] = (0, import_react.useState)("idle");
+	const [serverAiReady, setServerAiReady] = (0, import_react.useState)(null);
+	const [monthlyUsage, setMonthlyUsage] = (0, import_react.useState)(() => getMonthlyAiUsage());
+	const refreshModelsList = (0, import_react.useCallback)(async (showStatusFeedback) => {
+		setModelsRefreshing(true);
+		const res = await aiService.listModels();
+		setModelsRefreshing(false);
+		setModels(res.models);
+		setServerAiReady(res.ok ? res.aiConfigured : null);
+		if (res.models.length > 0 && !res.models.some((m) => m.id === selectedModel)) {
+			const fallbackId = res.defaultModel || res.models[0].id;
+			setSelectedModel(setStoredSelectedModel(fallbackId));
+		}
+		if (showStatusFeedback) {
+			if (res.ok && res.source === "live") {
+				setModelsSource("live");
+				setModelsStatusMsg(t.settingsModelsRefreshedLive);
+			} else {
+				setModelsSource("cached");
+				setModelsStatusMsg(t.settingsModelsRefreshedCached);
+			}
+		}
+	}, [
+		selectedModel,
+		t.settingsModelsRefreshedCached,
+		t.settingsModelsRefreshedLive
+	]);
+	(0, import_react.useEffect)(() => {
+		let active = true;
+		const loadInitialModels = async () => {
+			const res = await aiService.listModels();
+			if (!active) return;
+			setModels(res.models);
+			setServerAiReady(res.ok ? res.aiConfigured : null);
+			if (res.models.length > 0 && !res.models.some((m) => m.id === getStoredSelectedModel())) {
+				const fallbackId = res.defaultModel || res.models[0].id;
+				setSelectedModel(setStoredSelectedModel(fallbackId));
+			}
+			setMonthlyUsage(getMonthlyAiUsage());
+		};
+		loadInitialModels();
+		return () => {
+			active = false;
+		};
+	}, []);
+	const handleRefreshModelsClick = () => {
+		onPlayTap();
+		refreshModelsList(true);
+	};
+	const handleSelectModel = (modelId) => {
+		onPlayTap();
+		const persisted = setStoredSelectedModel(modelId);
+		setSelectedModel(persisted);
+	};
+	const handleResetMonthlyUsage = () => {
+		onPlayTap();
+		setMonthlyUsage(resetMonthlyAiUsage());
+	};
 	const handleSaveAndTestApi = async () => {
 		onPlayTap();
 		const saved = setStoredApiBaseUrl(apiUrlInput);
@@ -34853,12 +35099,15 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 		if (health.ok && health.aiConfigured) {
 			setApiTestStatus("connected");
 			setApiTestMessage(t.settingsApiConnectedMsg);
+			setServerAiReady(true);
+			refreshModelsList(false);
 		} else if (health.model === "offline") {
 			setApiTestStatus("error");
 			setApiTestMessage(t.settingsApiOfflineMsg);
 		} else {
 			setApiTestStatus("error");
 			setApiTestMessage(t.settingsApiUnavailableMsg);
+			setServerAiReady(health.ok ? false : null);
 		}
 	};
 	const handleResetApi = () => {
@@ -34867,6 +35116,7 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 		setApiUrlInput("");
 		setApiTestStatus("idle");
 		setApiTestMessage("");
+		refreshModelsList(false);
 	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 		className: "mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6",
@@ -35123,6 +35373,112 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 						})
 					]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "lk-card p-5 sm:p-6 space-y-5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap items-center justify-between gap-3",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-[var(--lk-accent)]",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
+									className: "h-5 w-5",
+									"aria-hidden": "true"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+								className: "text-base font-extrabold text-[var(--lk-text)] sm:text-lg",
+								children: t.settingsAiModelSectionTitle
+							}), serverAiReady !== null && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+								className: "text-xs text-[var(--lk-muted)]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "font-semibold text-[var(--lk-text)]",
+									children: [t.settingsServerKeyStatusLabel, " "]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: serverAiReady ? "text-emerald-700 dark:text-emerald-300 font-semibold" : "text-amber-700 dark:text-amber-300 font-semibold",
+									children: serverAiReady ? t.settingsServerKeyReadyNote : t.settingsServerKeyMissingNote
+								})]
+							})] })]
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2.5",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex flex-wrap items-center justify-between gap-3",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+									htmlFor: "settings-ai-model-select",
+									className: "text-sm font-bold text-[var(--lk-text)]",
+									children: t.settingsAiModelLabel
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									type: "button",
+									disabled: modelsRefreshing,
+									onClick: handleRefreshModelsClick,
+									className: "inline-flex min-h-[38px] items-center justify-center gap-2 rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-1.5 text-xs font-bold text-[var(--lk-accent)] hover:border-[var(--lk-accent)] disabled:opacity-60 cursor-pointer",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+										className: `h-3.5 w-3.5 ${modelsRefreshing ? "animate-spin" : ""}`,
+										"aria-hidden": "true"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: modelsRefreshing ? t.settingsRefreshingModelsBtn : t.settingsRefreshModelsBtn })]
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+								id: "settings-ai-model-select",
+								dir: "ltr",
+								value: selectedModel,
+								onChange: (e) => handleSelectModel(e.target.value),
+								className: "w-full min-h-[46px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2.5 text-sm font-semibold text-[var(--lk-text)] ltr-isolate focus:border-[var(--lk-accent)] focus:outline-none",
+								children: models.map((model) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+									value: model.id,
+									children: [
+										model.displayName,
+										" (",
+										model.id,
+										")"
+									]
+								}, model.id))
+							}),
+							modelsStatusMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								role: "status",
+								className: `flex items-center gap-2 rounded-[var(--lk-radius-btn)] border px-3 py-2 text-xs font-semibold ${modelsSource === "live" ? "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-700/60 dark:bg-emerald-950/40 dark:text-emerald-200" : "border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-muted)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, {
+									className: "h-4 w-4 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: modelsStatusMsg })]
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "border-t border-[var(--lk-border)] pt-4 flex flex-wrap items-center justify-between gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Activity, {
+								className: "h-4 w-4 shrink-0 text-[var(--lk-accent)]",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-bold text-[var(--lk-text)]",
+								children: t.settingsUsageTitle
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex flex-wrap items-center gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "text-sm font-bold text-[var(--lk-accent)]",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [t.settingsUsageRequestsLabel, " "] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "font-mono-tabular",
+									children: monthlyUsage.count
+								})]
+							}), monthlyUsage.count > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: handleResetMonthlyUsage,
+								className: "inline-flex min-h-[34px] items-center gap-1.5 rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-2.5 py-1 text-xs font-semibold text-[var(--lk-muted)] hover:border-[var(--lk-accent)] hover:text-[var(--lk-text)] cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+									className: "h-3 w-3",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.settingsUsageResetBtn })]
+							})]
+						})]
+					})
+				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "lk-card p-5 sm:p-6 space-y-4",
@@ -35850,6 +36206,18 @@ var TRANSLATIONS = {
 		settingsApiOfflineMsg: "لا يوجد اتصال بالإنترنت حالياً.",
 		settingsApiInvalidUrlMsg: "يرجى إدخال رابط يبدأ بـ https:// أو http:// أو تركه فارغاً.",
 		settingsApiSecurityNote: "حماية وأمان: تبقى مفاتيح API السرية محفوظة على الخادم فقط ولا تُخزَّن أبداً في واجهة التطبيق.",
+		settingsAiModelSectionTitle: "إعدادات الذكاء الاصطناعي والنماذج",
+		settingsAiModelLabel: "نموذج الذكاء الاصطناعي",
+		settingsRefreshModelsBtn: "تحديث النماذج",
+		settingsRefreshingModelsBtn: "جارٍ التحديث...",
+		settingsModelsRefreshedLive: "تم تحديث قائمة النماذج المتاحة بنجاح.",
+		settingsModelsRefreshedCached: "تم عرض النماذج المحفوظة (تحقق من الاتصال لتحديث القائمة المباشرة).",
+		settingsUsageTitle: "عداد الاستخدام الشهري (على هذا الجهاز)",
+		settingsUsageRequestsLabel: "الطلبات هذا الشهر:",
+		settingsUsageResetBtn: "تصفير العداد",
+		settingsServerKeyStatusLabel: "حالة خدمة الذكاء الاصطناعي:",
+		settingsServerKeyReadyNote: "مفعّلة وجاهزة عبر إعدادات الخادم (Secrets).",
+		settingsServerKeyMissingNote: "مفتاح الخدمة غير مضبوط على الخادم بعد — يُدار عبر Secrets في إعدادات الخادم.",
 		homeQuickStartHint: "اختر النشاط الذي تريد البدء به الآن",
 		homeReviewSummary: "مراجعة ذكية متباعدة لترسيخ كلمات هذا المستوى.",
 		openMenuLabel: "فتح القائمة الجانبية",
@@ -36206,6 +36574,18 @@ var TRANSLATIONS = {
 		settingsApiOfflineMsg: "Vous êtes actuellement hors ligne.",
 		settingsApiInvalidUrlMsg: "Veuillez saisir une URL valide commençant par https:// ou http://.",
 		settingsApiSecurityNote: "Sécurité : les clés API secrètes restent uniquement sur le serveur.",
+		settingsAiModelSectionTitle: "Modèle d’IA et suivi mensuel",
+		settingsAiModelLabel: "Modèle d’IA",
+		settingsRefreshModelsBtn: "Actualiser les modèles",
+		settingsRefreshingModelsBtn: "Actualisation...",
+		settingsModelsRefreshedLive: "Liste des modèles disponibles actualisée.",
+		settingsModelsRefreshedCached: "Modèles enregistrés affichés (connectez-vous pour actualiser la liste).",
+		settingsUsageTitle: "Compteur d’utilisation mensuel (sur cet appareil)",
+		settingsUsageRequestsLabel: "Requêtes ce mois-ci :",
+		settingsUsageResetBtn: "Réinitialiser",
+		settingsServerKeyStatusLabel: "État du service IA :",
+		settingsServerKeyReadyNote: "Actif et configuré via les Secrets du serveur.",
+		settingsServerKeyMissingNote: "Clé serveur non configurée — gérée via les Secrets du serveur.",
 		homeQuickStartHint: "Choisissez votre activité pour commencer",
 		homeReviewSummary: "Révision espacée intelligente pour mémoriser durablement.",
 		openMenuLabel: "Ouvrir le menu latéral",
@@ -36562,6 +36942,18 @@ var TRANSLATIONS = {
 		settingsApiOfflineMsg: "You are currently offline.",
 		settingsApiInvalidUrlMsg: "Please enter a valid URL starting with https:// or http://, or leave empty.",
 		settingsApiSecurityNote: "Security: secret API keys stay strictly on the server and are never entered in client UI.",
+		settingsAiModelSectionTitle: "AI Model & Monthly Usage",
+		settingsAiModelLabel: "AI Model",
+		settingsRefreshModelsBtn: "Refresh Models",
+		settingsRefreshingModelsBtn: "Refreshing...",
+		settingsModelsRefreshedLive: "Available models list refreshed.",
+		settingsModelsRefreshedCached: "Showing saved models (connect to refresh the live list).",
+		settingsUsageTitle: "Monthly Usage Counter (this device)",
+		settingsUsageRequestsLabel: "Requests this month:",
+		settingsUsageResetBtn: "Reset",
+		settingsServerKeyStatusLabel: "AI Service Status:",
+		settingsServerKeyReadyNote: "Active and configured via server Secrets.",
+		settingsServerKeyMissingNote: "Server key not configured yet — managed via server Secrets.",
 		homeQuickStartHint: "Pick an activity to jump right in",
 		homeReviewSummary: "Smart spaced-repetition flashcards to lock in level words.",
 		openMenuLabel: "Open navigation menu",

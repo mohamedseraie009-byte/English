@@ -14,6 +14,62 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT) || 3000;
 const CONFIGURED_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
 
+export interface AiModelOption {
+  id: string;
+  displayName: string;
+}
+
+const CURATED_TEXT_VISION_MODELS: AiModelOption[] = [
+  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash' },
+  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite' },
+];
+
+const BLOCKED_MODEL_PATTERNS = [
+  /^gemini-1\./i,
+  /^gemini-2\.0/i,
+  /^gemini-pro$/i,
+  /^gemini-4-(carbon|neon|argon)$/i,
+  /-(image|tts|transcribe|live|embedding|translate)/i,
+  /^(veo|imagen|lyria|genie|aqa|text-embedding|embedding|gemini-decision|gemini-omni|gemini-nano-banana|gemini-3-pro-image|gemini-3\.1-flash-lite-image)/i,
+];
+
+function stripModelsPrefix(name: string): string {
+  return name.replace(/^models\//i, '').trim();
+}
+
+function isAllowedTextVisionModel(rawId: string): boolean {
+  const id = stripModelsPrefix(rawId);
+  if (!id || !/^gemini-[a-z0-9._-]+$/i.test(id)) return false;
+  if (BLOCKED_MODEL_PATTERNS.some((re) => re.test(id))) return false;
+  return /^gemini-(2\.5|3|4)/i.test(id) && !/pro/i.test(id);
+}
+
+function formatModelDisplayName(id: string, apiDisplayName?: string): string {
+  const curated = CURATED_TEXT_VISION_MODELS.find((m) => m.id === id);
+  if (curated) return curated.displayName;
+  if (apiDisplayName && apiDisplayName.trim()) return apiDisplayName.trim();
+  return id
+    .split('-')
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : part))
+    .join(' ');
+}
+
+function resolveRequestedModel(rawModel: unknown): string {
+  if (typeof rawModel !== 'string') return CONFIGURED_MODEL;
+  const cleaned = stripModelsPrefix(rawModel);
+  if (cleaned === CONFIGURED_MODEL || isAllowedTextVisionModel(cleaned)) {
+    return cleaned;
+  }
+  return CONFIGURED_MODEL;
+}
+
+function buildThinkingConfig(modelId: string, level: ThinkingLevel) {
+  if (/^gemini-(3|4)/i.test(modelId)) {
+    return { thinkingConfig: { thinkingLevel: level } };
+  }
+  return {};
+}
+
 const VALID_LEVELS = new Set<LevelId>([
   '3ap',
   '4ap',
@@ -83,6 +139,59 @@ async function startServer() {
     res.json({
       ok: true,
       model: CONFIGURED_MODEL,
+      aiConfigured: Boolean(ai),
+    });
+  });
+
+  app.get('/api/models', async (_req: Request, res: Response) => {
+    const ai = getGeminiClient();
+    const modelMap = new Map<string, AiModelOption>();
+
+    for (const item of CURATED_TEXT_VISION_MODELS) {
+      modelMap.set(item.id, item);
+    }
+    if (!modelMap.has(CONFIGURED_MODEL)) {
+      modelMap.set(CONFIGURED_MODEL, {
+        id: CONFIGURED_MODEL,
+        displayName: formatModelDisplayName(CONFIGURED_MODEL),
+      });
+    }
+
+    let source: 'live' | 'curated' = 'curated';
+    if (ai) {
+      try {
+        const pager = await ai.models.list({ config: { pageSize: 50 } });
+        let count = 0;
+        for await (const m of pager) {
+          count += 1;
+          const rawName = typeof m.name === 'string' ? stripModelsPrefix(m.name) : '';
+          const actions = Array.isArray(m.supportedActions) ? m.supportedActions : [];
+          const supportsGenerate =
+            actions.length === 0 || actions.includes('generateContent');
+          if (rawName && supportsGenerate && isAllowedTextVisionModel(rawName)) {
+            if (!modelMap.has(rawName)) {
+              modelMap.set(rawName, {
+                id: rawName,
+                displayName: formatModelDisplayName(
+                  rawName,
+                  typeof m.displayName === 'string' ? m.displayName : undefined
+                ),
+              });
+            }
+          }
+          if (count >= 50) break;
+        }
+        source = 'live';
+      } catch {
+        source = 'curated';
+      }
+    }
+
+    res.json({
+      ok: true,
+      models: Array.from(modelMap.values()),
+      defaultModel: CONFIGURED_MODEL,
+      source,
       aiConfigured: Boolean(ai),
     });
   });
@@ -157,12 +266,13 @@ RESPONSE FORMAT (JSON ONLY):
         },
       ];
 
+      const activeModel = resolveRequestedModel(req.body?.model);
       const response = await ai.models.generateContent({
-        model: CONFIGURED_MODEL,
+        model: activeModel,
         contents,
         config: {
           systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          ...buildThinkingConfig(activeModel, ThinkingLevel.LOW),
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
@@ -195,7 +305,7 @@ RESPONSE FORMAT (JSON ONLY):
         suggestedReplies: Array.isArray(parsed.suggestedReplies)
           ? parsed.suggestedReplies.filter((s: unknown): s is string => typeof s === 'string').slice(0, 3)
           : [],
-        model: CONFIGURED_MODEL,
+        model: activeModel,
       });
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : 'Failed to generate tutor reply.';
@@ -279,8 +389,9 @@ Return JSON where:
 - score: integer 1-5 reflecting effort and accuracy (or 3 if description was brief).`;
       }
 
+      const activeModel = resolveRequestedModel(req.body?.model);
       const response = await ai.models.generateContent({
-        model: CONFIGURED_MODEL,
+        model: activeModel,
         contents: {
           parts: [
             { inlineData: { mimeType, data: imageBase64 } },
@@ -289,7 +400,7 @@ Return JSON where:
         },
         config: {
           systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
+          ...buildThinkingConfig(activeModel, ThinkingLevel.LOW),
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
@@ -390,8 +501,9 @@ Return JSON with:
 - arabicNote: very brief friendly Arabic note explaining what creative details were added
 - svgArtwork: complete self-contained SVG markup (viewBox="0 0 560 360") with rich colors, gradients, and creative details.`;
 
+      const activeModel = resolveRequestedModel(req.body?.model);
       const response = await ai.models.generateContent({
-        model: CONFIGURED_MODEL,
+        model: activeModel,
         contents: {
           parts: [
             { inlineData: { mimeType, data: imageBase64 } },
@@ -400,7 +512,7 @@ Return JSON with:
         },
         config: {
           systemInstruction,
-          thinkingConfig: { thinkingLevel: ThinkingLevel.MEDIUM },
+          ...buildThinkingConfig(activeModel, ThinkingLevel.MEDIUM),
           responseMimeType: 'application/json',
           responseSchema: {
             type: Type.OBJECT,
