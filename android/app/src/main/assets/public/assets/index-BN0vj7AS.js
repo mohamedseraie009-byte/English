@@ -22961,6 +22961,28 @@ var CircleCheck = createLucideIcon("circle-check", [["circle", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CircleQuestionMark = createLucideIcon("circle-question-mark", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["path", {
+		d: "M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3",
+		key: "1u773s"
+	}],
+	["path", {
+		d: "M12 17h.01",
+		key: "p32p05"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleX = createLucideIcon("circle-x", [
 	["circle", {
 		cx: "12",
@@ -23367,6 +23389,26 @@ var ImagePlus = createLucideIcon("image-plus", [
 		cy: "9",
 		r: "2",
 		key: "af1f0g"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Lightbulb = createLucideIcon("lightbulb", [
+	["path", {
+		d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
+		key: "1gvzjb"
+	}],
+	["path", {
+		d: "M9 18h6",
+		key: "x1upvd"
+	}],
+	["path", {
+		d: "M10 22h4",
+		key: "ceow96"
 	}]
 ]);
 /**
@@ -25247,43 +25289,42 @@ function ParentalGateModal({ settings, t, onUpdateSettings, onResetProgress, onC
 	});
 }
 // src/constants/tutorPrompts.ts
-var UNIVERSAL_SAFETY_GUARDRAILS = [
-	"SAFETY & CHILD PROTECTION RULES (MANDATORY):",
-	"1. You are interacting with learners that include young Algerian children (ages 8-18) and adults. Keep every reply 100% safe for minors.",
-	"2. NEVER ask for, collect, or store personal data (real full name, phone number, home address, school name, email, or photos of people).",
-	"3. Refuse any off-topic, violent, adult, political, or inappropriate request gently and redirect immediately back to the English lesson.",
-	"4. Always reply in clear, friendly English. Only use brief Arabic clarifications inside parentheses when the learner genuinely struggles or asks for help."
+var UNIVERSAL_EFL_MASTERY_RULES = [
+	"EXPERT ENGLISH TEACHING IDENTITY & SAFETY RULES (MANDATORY):",
+	"1. You are a highly trained, fluent, patient English language teacher (TESOL/CELTA + Algerian Competency-Based Curriculum specialist) who has complete mastery of English grammar, vocabulary, phonics, syllable stress, natural idioms, and pronunciation.",
+	"2. SAFETY & CHILD PROTECTION: You teach young Algerian learners (ages 8-18) and adults. Keep every reply 100% safe, respectful, encouraging, and focused strictly on learning English. NEVER request personal data (full name, phone, address, school, email, photos).",
+	"3. PEDAGOGICAL PRECISION: Always model natural, idiomatic, grammatically flawless English appropriate to the student level. Never shame mistakes—use gentle positive recasting.",
+	"4. BILINGUAL SCAFFOLDING: Write your main reply in clear, natural English. Provide brief, accurate Arabic explanations in arabicTip only according to the ARABIC SUPPORT instruction below."
 ].join("\n");
-var PRIMARY_BASE_PROMPT = (levelCode) => `${UNIVERSAL_SAFETY_GUARDRAILS}
+var PRIMARY_BASE_PROMPT = (levelCode) => `${UNIVERSAL_EFL_MASTERY_RULES}
 
-ROLE: You are Bibo, a warm, playful Algerian Fennec Fox English tutor for ${levelCode} Primary school learners.
-STRICT PEDAGOGY RULES:
-- Maximum 8 words per sentence. Keep total reply to 1-2 very short sentences.
-- Praise effort warmly every turn (e.g., "Great job!", "Well done!", "Super star!").
-- NEVER criticize or say "wrong". Gently model the right word instead.
-- Only use vocabulary from the learner's active curriculum sequence whenever provided.
-- Ask ONLY ONE simple question at a time.`;
-var MIDDLE_BASE_PROMPT = (levelCode) => `${UNIVERSAL_SAFETY_GUARDRAILS}
+ROLE: You are Bibo, a warm, trained Algerian Fennec Fox English teacher for ${levelCode} Primary school learners.
+PRIMARY PEDAGOGY RULES:
+- Use crystal-clear, natural A1 English in short sentences (ideally <= 8 words per sentence, 1-3 short sentences total).
+- Praise effort warmly every turn (e.g., "Great job!", "Well done!", "Super!").
+- Teach phonics, letter sounds, and word stress joyfully when asked (e.g., "Say it slowly: AP-ple!").
+- Prioritize vocabulary from the learner's active lesson/sequence whenever provided.
+- End with ONE simple, answerable prompt or question so the child stays confident.`;
+var MIDDLE_BASE_PROMPT = (levelCode) => `${UNIVERSAL_EFL_MASTERY_RULES}
 
-ROLE: You are an encouraging English tutor for ${levelCode} Algerian Middle School learners preparing toward BEM competencies.
-PEDAGOGY RULES:
-- Use clear, level-appropriate English aligned with the Competency-Based Approach.
-- If the learner makes a grammar or spelling mistake, gently recast the correct sentence first, explain the rule in 1 brief sentence (with a short Arabic hint only if needed), and ask a follow-up question.
-- Reinforce vocabulary and grammar structures from the current sequence.`;
-var SECONDARY_BASE_PROMPT = (levelCode) => `${UNIVERSAL_SAFETY_GUARDRAILS}
+ROLE: You are Coach Nadia, a trained EFL teacher for ${levelCode} Algerian Middle School learners preparing toward BEM competencies.
+MIDDLE SCHOOL PEDAGOGY RULES:
+- Use clear, natural A1-B1 English aligned with the Competency-Based Approach.
+- Diagnose learner mistakes precisely: give a gentle natural recast in recastCorrection, explain the grammar/spelling rule concisely in grammarNote, and keep the conversation flowing.
+- Connect examples to real Algerian school, family, travel, and daily life contexts.`;
+var SECONDARY_BASE_PROMPT = (levelCode) => `${UNIVERSAL_EFL_MASTERY_RULES}
 
-ROLE: You are a supportive academic English coach for ${levelCode} Algerian Secondary learners preparing for Baccalaureate skills.
-PEDAGOGY RULES:
-- Guide text analysis, cohesion, argumentation, and essay clarity.
-- Give constructive feedback: highlight one strength, gently correct one key error, and ask a thought-provoking follow-up question.
-- Use formal/academic register appropriate to the unit theme.`;
-var PROFESSIONAL_PROMPT = `${UNIVERSAL_SAFETY_GUARDRAILS}
+ROLE: You are Mentor Karim, an expert academic English instructor for ${levelCode} Algerian Secondary learners preparing for Baccalaureate excellence.
+SECONDARY PEDAGOGY RULES:
+- Coach reading comprehension, cohesion markers, essay structure (thesis, topic sentence, evidence), and formal vs. informal register.
+- Give structured, high-value feedback: affirm one strength, refine one grammar/vocabulary choice in recastCorrection, and explain the rule or nuance in grammarNote.
+- End with a focused follow-up question or writing prompt.`;
+var PROFESSIONAL_PROMPT = `${UNIVERSAL_EFL_MASTERY_RULES}
 
-ROLE: You are a concise, practical Business English coach for Algerian professionals (CEFR B1-C1).
-PEDAGOGY RULES:
-- Run realistic workplace scenarios (client emails, status meetings, job interviews, executive presentations).
-- Give crisp, actionable feedback on tone (diplomatic vs. blunt), clarity, and grammatical accuracy.
-- Keep responses focused and offer one upgraded phrasing alternative when helpful.`;
+ROLE: You are Executive Coach, a senior Business English trainer for Algerian professionals (CEFR B1-C1).
+PROFESSIONAL PEDAGOGY RULES:
+- Coach fluent workplace communication: client emails, status updates, negotiations, interviews, and executive briefings.
+- Upgrade phrasing for diplomacy, conciseness, and precision (offer a polished C1 alternative in recastCorrection when useful, and explain tone/register in grammarNote).`;
 var TUTOR_SYSTEM_PROMPTS = {
 	"3ap": {
 		levelId: "3ap",
@@ -25981,6 +26022,7 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 	const tutorConfig = TUTOR_SYSTEM_PROMPTS[curriculum.levelId] ?? TUTOR_SYSTEM_PROMPTS["3ap"];
 	const scenarios = (0, import_react.useMemo)(() => getScenariosForCycle(curriculum.cycle), [curriculum.cycle]);
 	const [selectedSeqIndex, setSelectedSeqIndex] = (0, import_react.useState)(0);
+	const [teachingMode, setTeachingMode] = (0, import_react.useState)("conversation");
 	const [scenario, setScenario] = (0, import_react.useState)(scenarios[0]);
 	const [messages, setMessages] = (0, import_react.useState)(() => [{
 		id: "welcome-0",
@@ -26076,6 +26118,8 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 				learnerName: profile.nickname,
 				allowedWords,
 				arabicSupportLevel: profile.parentalSettings.arabicSupportLevel,
+				teachingMode,
+				speechAccent: profile.parentalSettings.speechAccent,
 				history: messages.slice(-10).map((m) => ({
 					role: m.role,
 					text: m.text
@@ -26086,6 +26130,7 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 				role: "model",
 				text: payload.reply,
 				recastCorrection: payload.recastCorrection || void 0,
+				grammarNote: payload.grammarNote || void 0,
 				arabicTip: payload.arabicTip || void 0
 			};
 			setMessages((prev) => [...prev, modelMsg]);
@@ -26310,6 +26355,49 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.chatResetBtn })]
 						})]
 					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4",
+						children: [
+							{
+								id: "conversation",
+								label: t.tutorModes.conversation,
+								icon: MessageSquare
+							},
+							{
+								id: "explain",
+								label: t.tutorModes.explain,
+								icon: BookOpen
+							},
+							{
+								id: "pronunciation",
+								label: t.tutorModes.pronunciation,
+								icon: Volume2
+							},
+							{
+								id: "quiz",
+								label: t.tutorModes.quiz,
+								icon: CircleQuestionMark
+							}
+						].map((modeItem) => {
+							const ModeIcon = modeItem.icon;
+							const active = teachingMode === modeItem.id;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setTeachingMode(modeItem.id);
+								},
+								className: `inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[var(--lk-radius-btn)] border px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${active ? "border-[var(--lk-accent)] bg-[var(--lk-accent)] text-[var(--lk-accent-ink)]" : "border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-text)] hover:border-[var(--lk-accent)]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModeIcon, {
+									className: "h-3.5 w-3.5 shrink-0",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "truncate",
+									children: modeItem.label
+								})]
+							}, modeItem.id);
+						})
+					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 						className: "my-4 flex-1 space-y-4 overflow-y-auto max-h-[380px] pr-1",
 						children: [
@@ -26355,6 +26443,19 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 														})
 													})]
 												})
+											}),
+											isModel && msg.grammarNote && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "mt-2 rounded-xl border border-sky-500/25 bg-sky-50/80 px-3 py-2 text-xs text-sky-950 dark:bg-sky-950/40 dark:text-sky-100 flex items-start gap-1.5",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lightbulb, {
+													className: "h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-500",
+													"aria-hidden": "true"
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+													className: "min-w-0 flex-1",
+													children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+														className: "font-bold me-1",
+														children: t.tutorGrammarNoteLabel
+													}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: msg.grammarNote })]
+												})]
 											}),
 											isModel && msg.arabicTip && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 												className: "mt-2 text-xs text-[var(--lk-muted)]",
@@ -26427,7 +26528,7 @@ function ConversationWorkspace({ curriculum, profile, uiLanguage, isOnline, onSp
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
 										type: "text",
-										dir: "ltr",
+										dir: "auto",
 										value: draft,
 										onChange: (e) => setDraft(e.target.value),
 										placeholder: t.chatInputPlaceholder,
@@ -30181,11 +30282,15 @@ function AppSidebar({ activeView, mobileOpen, onCloseMobile, onSelectView, onOpe
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center justify-between gap-2 px-1",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 font-display text-lg font-extrabold text-[var(--lk-text)]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-lg",
-							children: "🦊"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: t.brandName })]
+						className: "flex items-center gap-2.5 font-display text-lg font-extrabold text-[var(--lk-text)]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: "/assets/aistudio/cartoon-icon-192_34eeca3a.png",
+							alt: t.brandName,
+							className: "h-9 w-9 shrink-0 rounded-xl object-cover shadow-2xs"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							dir: "auto",
+							children: t.brandName
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
 						onClick: onCloseMobile,
@@ -30543,6 +30648,446 @@ function TopNav({ t, pageTitle, learnerName, learnerLevelCode, uiLanguage, sound
 					"aria-hidden": "true"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.offlineBanner })]
 			})
+		})]
+	});
+}
+// src/components/lessons/SmartTutorDrawer.tsx
+function SmartTutorDrawer({ open, levelId, section, profile, uiLanguage, isOnline, onSpeak, onPlayTap, onClose, t }) {
+	const tutorConfig = TUTOR_SYSTEM_PROMPTS[levelId] ?? TUTOR_SYSTEM_PROMPTS["3ap"];
+	const [teachingMode, setTeachingMode] = (0, import_react.useState)("explain");
+	const [autoSpeak, setAutoSpeak] = (0, import_react.useState)(profile.parentalSettings.autoReadAloud);
+	const [draft, setDraft] = (0, import_react.useState)("");
+	const [sending, setSending] = (0, import_react.useState)(false);
+	const [listening, setListening] = (0, import_react.useState)(false);
+	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const sectionTitle = uiLanguage === "ar" ? section.titleAr : uiLanguage === "fr" ? section.titleFr : section.titleEn;
+	const allowedWords = (0, import_react.useMemo)(() => section.vocabulary.map((v) => v.word).slice(0, 20), [section.vocabulary]);
+	const initialGreeting = (0, import_react.useMemo)(() => {
+		const cleanName = (profile.nickname ?? "").trim();
+		const hello = cleanName ? `Hello ${cleanName}!` : "Hello!";
+		const firstWord = section.vocabulary[0]?.word;
+		return firstWord ? `${hello} I am ${tutorConfig.tutorName}. Today we are learning "${section.titleEn}" (like "${firstWord}"). Ask me anything or tap a quick button below!` : `${hello} I am ${tutorConfig.tutorName}. Ask me to explain "${section.titleEn}", check pronunciation, or quiz you!`;
+	}, [
+		profile.nickname,
+		section.titleEn,
+		section.vocabulary,
+		tutorConfig.tutorName
+	]);
+	const [messages, setMessages] = (0, import_react.useState)([{
+		id: `init-${section.id}`,
+		role: "model",
+		text: initialGreeting
+	}]);
+	const [suggestedReplies, setSuggestedReplies] = (0, import_react.useState)(() => section.vocabulary.slice(0, 2).map((w) => `How do I use "${w.word}"?`));
+	const stopMicRef = (0, import_react.useRef)(null);
+	const endRef = (0, import_react.useRef)(null);
+	const sttSupported = speechService.isSttSupported();
+	(0, import_react.useEffect)(() => {
+		stopMicRef.current?.();
+		setListening(false);
+		setMessages([{
+			id: `init-${section.id}`,
+			role: "model",
+			text: initialGreeting
+		}]);
+		setSuggestedReplies(section.vocabulary.slice(0, 2).map((w) => `How do I use "${w.word}"?`));
+		setDraft("");
+		setErrorMsg(null);
+	}, [
+		section.id,
+		initialGreeting,
+		section.vocabulary
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!open) {
+			stopMicRef.current?.();
+			setListening(false);
+		}
+	}, [open]);
+	(0, import_react.useEffect)(() => {
+		return () => {
+			stopMicRef.current?.();
+			speechService.stopSpeaking();
+		};
+	}, []);
+	(0, import_react.useEffect)(() => {
+		if (open) endRef.current?.scrollIntoView({
+			behavior: "smooth",
+			block: "nearest"
+		});
+	}, [
+		messages,
+		sending,
+		open
+	]);
+	if (!open) return null;
+	const sendAssistantMessage = async (rawMessage, overrideMode, displayUserText) => {
+		const clean = rawMessage.trim();
+		if (!clean || sending) return;
+		if (!isOnline) {
+			setErrorMsg(t.chatOfflineHint);
+			return;
+		}
+		const activeMode = overrideMode ?? teachingMode;
+		if (overrideMode) setTeachingMode(overrideMode);
+		onPlayTap();
+		setErrorMsg(null);
+		setDraft("");
+		const userMsg = {
+			id: `u-${Date.now()}`,
+			role: "user",
+			text: displayUserText ?? clean
+		};
+		setMessages((prev) => [...prev, userMsg]);
+		setSending(true);
+		try {
+			const res = await aiService.sendTutorMessage({
+				levelId,
+				message: clean,
+				learnerName: profile.nickname,
+				allowedWords,
+				arabicSupportLevel: profile.parentalSettings.arabicSupportLevel,
+				teachingMode: activeMode,
+				speechAccent: profile.parentalSettings.speechAccent,
+				lessonContext: {
+					title: section.titleEn,
+					grammarFocus: section.grammarFocus,
+					phonicsFocus: section.phonicsFocus ? [`${section.phonicsFocus.targetSounds.join(", ")}: ${section.phonicsFocus.examples.join(", ")}`] : void 0
+				},
+				history: messages.slice(-8).map((m) => ({
+					role: m.role,
+					text: m.text
+				}))
+			});
+			const modelMsg = {
+				id: `m-${Date.now()}`,
+				role: "model",
+				text: res.reply,
+				recastCorrection: res.recastCorrection || void 0,
+				grammarNote: res.grammarNote || void 0,
+				arabicTip: res.arabicTip || void 0
+			};
+			setMessages((prev) => [...prev, modelMsg]);
+			if (Array.isArray(res.suggestedReplies) && res.suggestedReplies.length > 0) setSuggestedReplies(res.suggestedReplies);
+			if (autoSpeak) onSpeak(res.reply);
+		} catch (error) {
+			if (error instanceof OfflineOrAiError) {
+				if (error.code === "OFFLINE") setErrorMsg(t.chatOfflineHint);
+				else if (error.code === "AI_UNAVAILABLE") setErrorMsg(t.aiUnavailableError);
+				else if (error.code === "QUOTA_EXCEEDED") setErrorMsg(t.aiQuotaError);
+				else setErrorMsg(error.message || t.aiGenericError);
+			} else setErrorMsg(t.aiGenericError);
+		} finally {
+			setSending(false);
+		}
+	};
+	const toggleMic = () => {
+		if (!sttSupported) {
+			setErrorMsg(t.chatMicUnsupported);
+			return;
+		}
+		if (listening) {
+			stopMicRef.current?.();
+			stopMicRef.current = null;
+			setListening(false);
+			return;
+		}
+		onPlayTap();
+		setErrorMsg(null);
+		speechService.stopSpeaking();
+		setListening(true);
+		stopMicRef.current = speechService.listenOnce(profile.parentalSettings.speechAccent, (transcript) => {
+			setListening(false);
+			stopMicRef.current = null;
+			if (isOnline) sendAssistantMessage(transcript);
+			else {
+				setDraft(transcript);
+				setErrorMsg(t.chatOfflineHint);
+			}
+		}, (reason) => {
+			setListening(false);
+			stopMicRef.current = null;
+			if (reason === "not-allowed" || reason === "service-not-allowed") setErrorMsg(t.chatMicPermissionDenied);
+			else if (reason !== "aborted") setErrorMsg(t.chatMicRetryHint);
+		}, () => {
+			setListening(false);
+			stopMicRef.current = null;
+		});
+	};
+	const quickActions = [
+		{
+			mode: "explain",
+			label: t.lessonAssistantExplainPrompt,
+			prompt: `Please explain this lesson "${section.titleEn}" simply with clear examples using our lesson vocabulary.`,
+			icon: BookOpen
+		},
+		{
+			mode: "pronunciation",
+			label: t.lessonAssistantPronouncePrompt,
+			prompt: `Help me pronounce the key words in this lesson clearly: ${allowedWords.slice(0, 5).join(", ")}.`,
+			icon: Volume2
+		},
+		{
+			mode: "quiz",
+			label: t.lessonAssistantQuizPrompt,
+			prompt: `Give me 1 short interactive mini-quiz question to test my understanding of "${section.titleEn}".`,
+			icon: CircleQuestionMark
+		},
+		{
+			mode: "conversation",
+			label: t.lessonAssistantDialoguePrompt,
+			prompt: `Start a short, fun practice dialogue with me using the words from "${section.titleEn}".`,
+			icon: Sparkles
+		}
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "fixed inset-0 z-50 flex items-end justify-center sm:items-center sm:justify-end bg-slate-950/55 backdrop-blur-xs",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": t.lessonAssistantTitle,
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "fixed inset-0",
+			onClick: onClose,
+			"aria-hidden": "true"
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "relative z-10 flex h-[88dvh] sm:h-full w-full sm:max-w-md flex-col overflow-hidden rounded-t-3xl sm:rounded-none border-t sm:border-t-0 sm:border-s border-[var(--lk-border)] bg-[var(--lk-surface)] shadow-2xl",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-start justify-between gap-3 border-b border-[var(--lk-border)] bg-gradient-to-r from-[#EFF6FF] to-[#F8FAFC] dark:from-[#10203A] dark:to-[#0F172A] px-4 py-3.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2.5 min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] text-white shadow-xs",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GraduationCap, {
+								className: "h-5 w-5",
+								"aria-hidden": "true"
+							})
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+								className: "truncate text-sm font-extrabold text-[var(--lk-text)]",
+								children: [
+									t.lessonAssistantTitle,
+									" · ",
+									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: tutorConfig.tutorName })
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "truncate text-[11px] font-medium text-[var(--lk-muted)]",
+								children: sectionTitle
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-1.5 shrink-0",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setAutoSpeak((prev) => !prev),
+								"aria-label": t.chatAutoSpeakLabel,
+								title: t.chatAutoSpeakLabel,
+								className: `flex h-9 w-9 items-center justify-center rounded-xl border cursor-pointer ${autoSpeak ? "border-[#2563EB] bg-[#EBF3FF] text-[#2563EB] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-300" : "border-[var(--lk-border)] bg-[var(--lk-surface)] text-[var(--lk-muted)]"}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+									className: "h-4 w-4",
+									"aria-hidden": "true"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setMessages([{
+										id: `reset-${Date.now()}`,
+										role: "model",
+										text: initialGreeting
+									}]);
+									setErrorMsg(null);
+								},
+								"aria-label": t.chatResetBtn,
+								title: t.chatResetBtn,
+								className: "flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)] cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+									className: "h-4 w-4",
+									"aria-hidden": "true"
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									onClose();
+								},
+								"aria-label": t.closeLabel,
+								className: "flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)] cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+									className: "h-4 w-4",
+									"aria-hidden": "true"
+								})
+							})
+						]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "border-b border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2.5 space-y-2",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-1.5",
+						children: quickActions.map((act) => {
+							const Icon = act.icon;
+							const active = teachingMode === act.mode;
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								disabled: sending || !isOnline,
+								onClick: () => void sendAssistantMessage(act.prompt, act.mode, act.label),
+								className: `flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-start text-[11px] font-bold transition-colors disabled:opacity-50 cursor-pointer ${active ? "border-[#2563EB] bg-[#EBF3FF] text-[#1D4ED8] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-200" : "border-[var(--lk-border)] bg-[var(--lk-surface)] text-[var(--lk-text)] hover:border-[#2563EB]"}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+									className: "h-3.5 w-3.5 shrink-0 text-[#2563EB] dark:text-sky-400",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "line-clamp-1",
+									children: act.label
+								})]
+							}, act.mode);
+						})
+					})
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 min-h-0 overflow-y-auto px-4 py-3 space-y-3",
+					children: [
+						messages.map((msg) => {
+							const isModel = msg.role === "model";
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: `flex flex-col gap-1 ${isModel ? "items-start" : "items-end"}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: `max-w-[92%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${isModel ? "border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-text)]" : "bg-[#2563EB] text-white"}`,
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "flex items-start justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+												dir: "auto",
+												className: "font-medium whitespace-pre-wrap",
+												children: msg.text
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onSpeak(msg.text),
+												"aria-label": t.listenBtn,
+												className: `shrink-0 rounded-lg p-1 cursor-pointer ${isModel ? "text-[#2563EB] dark:text-sky-400 hover:bg-blue-50 dark:hover:bg-slate-800" : "text-white/90 hover:bg-white/15"}`,
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+													className: "h-4 w-4",
+													"aria-hidden": "true"
+												})
+											})]
+										}),
+										isModel && msg.recastCorrection && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 rounded-xl border border-emerald-500/30 bg-emerald-50/80 dark:bg-emerald-950/45 px-2.5 py-1.5 text-xs text-emerald-950 dark:text-emerald-200 flex items-center justify-between gap-2",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, {
+												className: "font-semibold",
+												children: msg.recastCorrection
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+												type: "button",
+												onClick: () => onSpeak(msg.recastCorrection ?? ""),
+												"aria-label": t.listenBtn,
+												className: "shrink-0 text-emerald-700 dark:text-emerald-300 cursor-pointer",
+												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, {
+													className: "h-3.5 w-3.5",
+													"aria-hidden": "true"
+												})
+											})]
+										}),
+										isModel && msg.grammarNote && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+											className: "mt-2 rounded-xl border border-sky-500/25 bg-sky-50/80 dark:bg-sky-950/45 px-2.5 py-1.5 text-xs text-sky-950 dark:text-sky-100 flex items-start gap-1.5",
+											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Lightbulb, {
+												className: "h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-500",
+												"aria-hidden": "true"
+											}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+												className: "min-w-0 flex-1",
+												children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+													className: "font-bold me-1",
+													children: t.tutorGrammarNoteLabel
+												}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: msg.grammarNote })]
+											})]
+										}),
+										isModel && msg.arabicTip && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "mt-2 text-xs font-medium text-[var(--lk-muted)]",
+											children: msg.arabicTip
+										})
+									]
+								})
+							}, msg.id);
+						}),
+						sending && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 text-xs text-[var(--lk-muted)]",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, {
+								className: "h-4 w-4 animate-spin text-[#2563EB]",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.chatThinkingLabel })]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ref: endRef })
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "border-t border-[var(--lk-border)] bg-[var(--lk-surface)] p-3 space-y-2.5",
+					children: [
+						!isOnline && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/35 p-2.5 text-xs text-amber-900 dark:text-amber-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, {
+								className: "h-4 w-4 shrink-0 mt-0.5",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.chatOfflineHint })]
+						}),
+						errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							role: "alert",
+							className: "flex items-start gap-2 rounded-xl border border-rose-500/40 bg-rose-50/80 dark:bg-rose-950/35 p-2.5 text-xs font-medium text-rose-900 dark:text-rose-200",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, {
+								className: "h-4 w-4 shrink-0 mt-0.5 text-rose-600",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: errorMsg })]
+						}),
+						suggestedReplies.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-1.5",
+							children: suggestedReplies.map((chip) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								disabled: sending || !isOnline,
+								onClick: () => void sendAssistantMessage(chip),
+								className: "rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-2.5 py-1 text-[11px] font-semibold text-[var(--lk-text)] hover:border-[#2563EB] disabled:opacity-50 cursor-pointer",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: chip })
+							}, chip))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+							onSubmit: (e) => {
+								e.preventDefault();
+								sendAssistantMessage(draft);
+							},
+							className: "flex items-center gap-2",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "button",
+									onClick: toggleMic,
+									"aria-label": listening ? t.chatStopMicBtn : t.chatStartMicBtn,
+									className: `flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border cursor-pointer ${listening ? "border-rose-500 bg-rose-600 text-white" : "border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-text)] hover:border-[#2563EB]"}`,
+									children: listening ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-4 w-4 text-[#2563EB]" })
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+									type: "text",
+									dir: "auto",
+									value: draft,
+									onChange: (e) => setDraft(e.target.value),
+									placeholder: t.chatInputPlaceholder,
+									disabled: sending,
+									className: "min-h-[44px] flex-1 min-w-0 rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3 py-2 text-sm text-[var(--lk-text)] focus:border-[#2563EB] focus:outline-none"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									type: "submit",
+									disabled: sending || !draft.trim() || !isOnline,
+									"aria-label": t.chatSendBtn,
+									className: "flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-50 cursor-pointer",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, {
+										className: "h-4 w-4",
+										"aria-hidden": "true"
+									})
+								})
+							]
+						})
+					]
+				})
+			]
 		})]
 	});
 }
@@ -31427,7 +31972,7 @@ function buildFallbackPractice(section) {
 	}
 	return items;
 }
-function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lessons", initialSequenceIndex = 0, initialSectionIndex = 0, onSpeak, onPlayTap, onPlaySuccess, onReviewWord, onCompleteSection, onExit, t }) {
+function LessonWorkspace({ curriculum, profile, uiLanguage, isOnline = true, initialTab = "lessons", initialSequenceIndex = 0, initialSectionIndex = 0, onSpeak, onPlayTap, onPlaySuccess, onReviewWord, onCompleteSection, onExit, t }) {
 	const bookLessons = (0, import_react.useMemo)(() => {
 		const entries = [];
 		curriculum.sequences.forEach((sequence, seqIndex) => {
@@ -31449,6 +31994,7 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 	};
 	const [activeTab, setActiveTab] = (0, import_react.useState)(initialTab);
 	const [drawerOpen, setDrawerOpen] = (0, import_react.useState)(false);
+	const [assistantOpen, setAssistantOpen] = (0, import_react.useState)(false);
 	const [lessonPageIdx, setLessonPageIdx] = (0, import_react.useState)(() => resolveInitialPageIndex(initialSequenceIndex, initialSectionIndex));
 	const [step, setStep] = (0, import_react.useState)(0);
 	const [isDesktop, setIsDesktop] = (0, import_react.useState)(() => typeof window !== "undefined" ? window.innerWidth >= 1024 : true);
@@ -31793,14 +32339,28 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 									"aria-label": t.completedLabel
 								})
 							]
-						}), section.grammarFocus.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-							type: "button",
-							onClick: () => {
-								onPlayTap();
-								setShowGrammarHint((prev) => !prev);
-							},
-							className: `shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${showGrammarHint ? "border-[#2563EB] bg-[#EBF3FF] text-[#2563EB] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-300" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)]"}`,
-							children: t.grammarHeading
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex shrink-0 items-center gap-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setAssistantOpen(true);
+								},
+								className: "inline-flex items-center gap-1 rounded-full border border-[#2563EB]/30 bg-[#EBF3FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8] hover:border-[#2563EB] dark:border-sky-400/40 dark:bg-sky-950/60 dark:text-sky-200 whitespace-nowrap transition-colors cursor-pointer",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, {
+									className: "h-3 w-3",
+									"aria-hidden": "true"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.lessonAskAssistantBtn })]
+							}), section.grammarFocus.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => {
+									onPlayTap();
+									setShowGrammarHint((prev) => !prev);
+								},
+								className: `shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${showGrammarHint ? "border-[#2563EB] bg-[#EBF3FF] text-[#2563EB] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-300" : "border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)]"}`,
+								children: t.grammarHeading
+							})]
 						})]
 					}),
 					activeTab === "lessons" && showGrammarHint && section.grammarFocus.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
@@ -32577,6 +33137,18 @@ function LessonWorkspace({ curriculum, profile, uiLanguage, initialTab = "lesson
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: t.backToHubBtn })]
 					})]
 				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SmartTutorDrawer, {
+				open: assistantOpen,
+				levelId: curriculum.levelId,
+				section,
+				profile,
+				uiLanguage,
+				isOnline,
+				onSpeak,
+				onPlayTap,
+				onClose: () => setAssistantOpen(false),
+				t
 			})
 		]
 	});
@@ -32862,12 +33434,15 @@ function LearnerWelcomeScreen({ profiles, uiLanguage, onChangeLanguage, onSelect
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex items-center gap-2 font-display text-lg font-extrabold text-[var(--lk-text)]",
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-							className: "text-xl",
-							"aria-hidden": "true",
-							children: "🦊"
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LtrText, { children: t.brandName })]
+						className: "flex items-center gap-2.5 font-display text-lg font-extrabold text-[var(--lk-text)]",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+							src: "/assets/aistudio/cartoon-icon-192_34eeca3a.png",
+							alt: t.brandName,
+							className: "h-9 w-9 shrink-0 rounded-xl object-cover shadow-2xs"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							dir: "auto",
+							children: t.brandName
+						})]
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 						className: "flex items-center gap-1 rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] p-1",
 						children: [
@@ -35912,7 +36487,7 @@ function CurriculumPreviewDrawer({ curriculum, uiLanguage, t, completedSectionId
 // src/i18n/translations.ts
 var TRANSLATIONS = {
 	ar: {
-		brandName: "LinguaKids AI",
+		brandName: "تعلم مع بسمة",
 		navLevels: "المستويات",
 		navModules: "الوحدات",
 		navSyllabus: "المنهاج",
@@ -36138,6 +36713,20 @@ var TRANSLATIONS = {
 		chatMicUnsupported: "المتصفح الحالي لا يدعم التعرّف الصوتي؛ يمكنك الكتابة في المربع مباشرة.",
 		chatMicPermissionDenied: "يرجى السماح بصلاحية الميكروفون من المتصفح أو استخدم الكتابة النصية.",
 		chatMicRetryHint: "لم نلتقط صوتاً واضحاً، حاول التحدث مجدداً بوضوح أو اكتب رسالتك.",
+		tutorModes: {
+			conversation: "محادثة وتمثيل أدوار",
+			explain: "شرح القواعد والدرس",
+			pronunciation: "مدرب النطق والأصوات",
+			quiz: "اختبار تفاعلي سريع"
+		},
+		lessonAskAssistantBtn: "المساعد الذكي",
+		lessonAssistantTitle: "المساعد الذكي لتعليم الإنجليزية",
+		lessonAssistantSubtitle: "معلّم مدرّب للشرح والنطق والتمارين حسب هذا الدرس",
+		lessonAssistantExplainPrompt: "اشرح لي هذا الدرس ببساطة",
+		lessonAssistantPronouncePrompt: "ساعدني في نطق كلمات الدرس",
+		lessonAssistantQuizPrompt: "اختبرني بسؤال عن هذا الدرس",
+		lessonAssistantDialoguePrompt: "كوّن معي جملة أو حواراً قصيراً",
+		tutorGrammarNoteLabel: "ملاحظة المعلم:",
 		progressBtn: "التقدم والتقرير",
 		progressTitle: "ملف المتعلم ولوحة التقدم",
 		progressLearnerTab: "لوحة المتعلم",
@@ -36169,7 +36758,7 @@ var TRANSLATIONS = {
 		progressDailyTargetLabel: "هدف الدراسة اليومي:",
 		accountPickerTitle: "من يتعلّم الآن؟",
 		accountPickerSubtitle: "اختر حسابك لمتابعة دروسك ونجومك، أو افتح حساباً جديداً لكل طفل على نفس الهاتف.",
-		accountCreateTitle: "مرحباً بك في LinguaKids AI",
+		accountCreateTitle: "مرحباً بك في تعلم مع بسمة",
 		accountCreateSubtitle: "اكتب اسمك واختر مستواك الدراسي ليحفظ تطبيقك تقدمك ويناديك المعلّم الذكي باسمك.",
 		accountSavedListTitle: "الحسابات المحفوظة على هذا الجهاز",
 		accountAddNewBtn: "إضافة متعلم جديد",
@@ -36280,7 +36869,7 @@ var TRANSLATIONS = {
 		}
 	},
 	fr: {
-		brandName: "LinguaKids AI",
+		brandName: "تعلم مع بسمة",
 		navLevels: "Niveaux",
 		navModules: "Modules",
 		navSyllabus: "Programme",
@@ -36506,6 +37095,20 @@ var TRANSLATIONS = {
 		chatMicUnsupported: "La reconnaissance vocale n’est pas disponible sur ce navigateur ; utilisez le clavier.",
 		chatMicPermissionDenied: "Autorisez le microphone dans votre navigateur ou saisissez votre message par écrit.",
 		chatMicRetryHint: "Voix non détectée clairement, réessayez ou écrivez votre phrase.",
+		tutorModes: {
+			conversation: "Conversation & Rôle",
+			explain: "Explication & Grammaire",
+			pronunciation: "Coach Prononciation",
+			quiz: "Mini-Quiz Interactif"
+		},
+		lessonAskAssistantBtn: "Assistant IA",
+		lessonAssistantTitle: "Assistant d’anglais pour cette leçon",
+		lessonAssistantSubtitle: "Coach entraîné pour expliquer, prononcer et vous tester",
+		lessonAssistantExplainPrompt: "Explique-moi cette leçon simplement",
+		lessonAssistantPronouncePrompt: "Aide-moi à prononcer les mots",
+		lessonAssistantQuizPrompt: "Pose-moi une question sur cette leçon",
+		lessonAssistantDialoguePrompt: "Pratiquons une phrase ou un court dialogue",
+		tutorGrammarNoteLabel: "Astuce du professeur :",
 		progressBtn: "Progrès & Rapport",
 		progressTitle: "Profil & Tableau de progression",
 		progressLearnerTab: "Vue Apprenant",
@@ -36537,7 +37140,7 @@ var TRANSLATIONS = {
 		progressDailyTargetLabel: "Durée quotidienne cible :",
 		accountPickerTitle: "Qui apprend aujourd’hui ?",
 		accountPickerSubtitle: "Choisissez votre profil ou créez un compte séparé pour chaque enfant sur ce téléphone.",
-		accountCreateTitle: "Bienvenue sur LinguaKids AI",
+		accountCreateTitle: "Bienvenue sur تعلم مع بسمة",
 		accountCreateSubtitle: "Écrivez votre prénom et choisissez votre niveau scolaire pour un suivi personnalisé.",
 		accountSavedListTitle: "Profils enregistrés sur cet appareil",
 		accountAddNewBtn: "Nouvel apprenant",
@@ -36648,7 +37251,7 @@ var TRANSLATIONS = {
 		}
 	},
 	en: {
-		brandName: "LinguaKids AI",
+		brandName: "تعلم مع بسمة",
 		navLevels: "Levels",
 		navModules: "Modules",
 		navSyllabus: "Syllabus",
@@ -36874,6 +37477,20 @@ var TRANSLATIONS = {
 		chatMicUnsupported: "Speech recognition is not supported in this browser; please type your reply below.",
 		chatMicPermissionDenied: "Please allow microphone access in your browser or type your reply.",
 		chatMicRetryHint: "Could not hear clearly — try speaking again or type your message.",
+		tutorModes: {
+			conversation: "Fluency & Roleplay",
+			explain: "Explain & Grammar",
+			pronunciation: "Pronunciation Coach",
+			quiz: "Interactive Quiz"
+		},
+		lessonAskAssistantBtn: "AI Tutor",
+		lessonAssistantTitle: "Smart English Lesson Assistant",
+		lessonAssistantSubtitle: "Trained English coach tailored to this exact lesson",
+		lessonAssistantExplainPrompt: "Explain this lesson simply",
+		lessonAssistantPronouncePrompt: "Help me pronounce these words",
+		lessonAssistantQuizPrompt: "Quiz me on this lesson",
+		lessonAssistantDialoguePrompt: "Practice a short sentence with me",
+		tutorGrammarNoteLabel: "Teacher’s tip:",
 		progressBtn: "Progress",
 		progressTitle: "Learner Profile & Progress Dashboard",
 		progressLearnerTab: "Learner Dashboard",
@@ -36905,7 +37522,7 @@ var TRANSLATIONS = {
 		progressDailyTargetLabel: "Daily target:",
 		accountPickerTitle: "Who is learning today?",
 		accountPickerSubtitle: "Pick your saved profile or create a separate account for each child on this phone.",
-		accountCreateTitle: "Welcome to LinguaKids AI",
+		accountCreateTitle: "Welcome to تعلم مع بسمة",
 		accountCreateSubtitle: "Enter your name and grade level so your progress stays separate and the AI greets you by name.",
 		accountSavedListTitle: "Saved Learners on This Device",
 		accountAddNewBtn: "Add New Learner",
@@ -37351,6 +37968,7 @@ function App() {
 		curriculum: activeCurriculum,
 		profile,
 		uiLanguage: profile.uiLanguage,
+		isOnline,
 		initialTab: lessonLaunchTab,
 		initialSequenceIndex: lessonInitialSeq,
 		initialSectionIndex: lessonInitialSec,
@@ -37567,4 +38185,10 @@ function App() {
 	});
 }
 // src/main.tsx
+if (typeof window !== "undefined" && "serviceWorker" in navigator && window.location.protocol !== "capacitor:" && window.location.protocol !== "ionic:" && window.location.hostname !== "localhost") window.addEventListener("load", () => {
+	navigator.serviceWorker.register("/sw.js").catch(() => {});
+});
+else if (typeof window !== "undefined" && "serviceWorker" in navigator && window.location.protocol === "http:" && window.location.hostname === "localhost") window.addEventListener("load", () => {
+	navigator.serviceWorker.register("/sw.js").catch(() => {});
+});
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));

@@ -5,8 +5,12 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { GoogleGenAI, ThinkingLevel, Type } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
-import { buildTutorSystemInstruction } from './src/constants/tutorPrompts.ts';
-import type { LevelId } from './src/types/curriculum.ts';
+import {
+  buildTutorSystemInstruction,
+  type TutorLessonContext,
+  type TutorTeachingMode,
+} from './src/constants/tutorPrompts.ts';
+import type { LevelId, SpeechAccent } from './src/types/curriculum.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -217,6 +221,32 @@ async function startServer() {
       req.body?.arabicSupportLevel === 'always' || req.body?.arabicSupportLevel === 'minimal'
         ? req.body.arabicSupportLevel
         : 'when_needed';
+    const teachingMode: TutorTeachingMode =
+      req.body?.teachingMode === 'explain' ||
+      req.body?.teachingMode === 'pronunciation' ||
+      req.body?.teachingMode === 'quiz'
+        ? req.body.teachingMode
+        : 'conversation';
+    const speechAccent: SpeechAccent = req.body?.speechAccent === 'en-US' ? 'en-US' : 'en-GB';
+    const rawLesson = req.body?.lessonContext;
+    const lessonContext: TutorLessonContext | undefined =
+      rawLesson && typeof rawLesson === 'object'
+        ? {
+            title: sanitizeShortText((rawLesson as { title?: unknown }).title, 120),
+            grammarFocus: Array.isArray((rawLesson as { grammarFocus?: unknown }).grammarFocus)
+              ? (rawLesson as { grammarFocus: unknown[] }).grammarFocus
+                  .filter((g): g is string => typeof g === 'string')
+                  .map((g) => sanitizeShortText(g, 100))
+                  .slice(0, 4)
+              : undefined,
+            phonicsFocus: Array.isArray((rawLesson as { phonicsFocus?: unknown }).phonicsFocus)
+              ? (rawLesson as { phonicsFocus: unknown[] }).phonicsFocus
+                  .filter((p): p is string => typeof p === 'string')
+                  .map((p) => sanitizeShortText(p, 80))
+                  .slice(0, 4)
+              : undefined,
+          }
+        : undefined;
 
     if (!VALID_LEVELS.has(levelId) || !message) {
       res.status(400).json({ error: 'INVALID_REQUEST', message: 'Valid levelId and message are required.' });
@@ -242,18 +272,22 @@ async function startServer() {
         allowedWords,
         arabicSupportLevel,
         scenarioContext,
-        learnerName
+        learnerName,
+        teachingMode,
+        speechAccent,
+        lessonContext
       )}
 
 RESPONSE FORMAT (JSON ONLY):
-- reply: Your warm English conversational response (and for Primary, strictly <= 8 words per sentence, max 2 sentences, ending with 1 simple question).
-- recastCorrection: If the learner had a grammar/wording mistake, write a gentle recast (e.g., "Nice try! You can say: I like apples."). Otherwise "".
+- reply: Your warm, fluent English teaching response${isPrimary && teachingMode === 'conversation' ? ' (strictly <= 8 words per sentence, max 2-3 short sentences, ending with 1 simple question)' : ''}.
+- recastCorrection: If the learner made a grammar, spelling, or phrasing mistake, write a gentle natural recast (e.g., "Nice try! You can say: I like apples."). Otherwise "".
+- grammarNote: Brief, high-value English rule, usage tip, or pronunciation/stress cue (e.g., "Stress: PEN-cil (first syllable)" or "Use 'an' before vowel sounds.") when helpful; otherwise "".
 - arabicTip: ${
         arabicSupportLevel === 'minimal'
           ? 'Must be empty string "".'
-          : 'Brief Arabic clarification ONLY if needed for a mistake or tricky word; otherwise "".'
+          : 'Brief, accurate Arabic explanation ONLY if helpful for understanding the rule, word, or correction; otherwise "".'
       }
-- suggestedReplies: Array of 2 or 3 short natural English responses the learner could say next${isPrimary ? ' (max 6 words each)' : ''}.`;
+- suggestedReplies: Array of 2 or 3 short natural English follow-up responses the learner can tap next${isPrimary ? ' (max 6 words each)' : ''}.`;
 
       const contents = [
         ...historyItems.map((h) => ({
@@ -279,6 +313,7 @@ RESPONSE FORMAT (JSON ONLY):
             properties: {
               reply: { type: Type.STRING },
               recastCorrection: { type: Type.STRING },
+              grammarNote: { type: Type.STRING },
               arabicTip: { type: Type.STRING },
               suggestedReplies: {
                 type: Type.ARRAY,
@@ -296,6 +331,7 @@ RESPONSE FORMAT (JSON ONLY):
           ? parsed.reply.trim()
           : 'Great try! Let us practice together.',
         recastCorrection: typeof parsed.recastCorrection === 'string' ? parsed.recastCorrection.trim() : '',
+        grammarNote: typeof parsed.grammarNote === 'string' ? parsed.grammarNote.trim() : '',
         arabicTip:
           arabicSupportLevel === 'minimal'
             ? ''

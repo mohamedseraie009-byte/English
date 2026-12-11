@@ -103,11 +103,13 @@ export function LearnerWelcomeScreen({
       {/* Top Language Bar */}
       <header className="border-b border-[var(--lk-border)] bg-[var(--lk-surface)]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2 font-display text-lg font-extrabold text-[var(--lk-text)]">
-            <span className="text-xl" aria-hidden="true">
-              🦊
-            </span>
-            <LtrText>{t.brandName}</LtrText>
+          <div className="flex items-center gap-2.5 font-display text-lg font-extrabold text-[var(--lk-text)]">
+            <img
+              src="/assets/aistudio/cartoon-icon-192_34eeca3a.png"
+              alt={t.brandName}
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-2xs"
+            />
+            <span dir="auto">{t.brandName}</span>
           </div>
 
           <div className="flex items-center gap-1 rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] p-1">

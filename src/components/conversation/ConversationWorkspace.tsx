@@ -1,7 +1,11 @@
 import {
   AlertCircle,
   ArrowLeft,
+  BookOpen,
+  HelpCircle,
+  Lightbulb,
   Loader2,
+  MessageSquare,
   Mic,
   MicOff,
   RotateCcw,
@@ -12,7 +16,10 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { TUTOR_SYSTEM_PROMPTS } from '../../constants/tutorPrompts';
+import {
+  TUTOR_SYSTEM_PROMPTS,
+  type TutorTeachingMode,
+} from '../../constants/tutorPrompts';
 import type { TranslationDictionary } from '../../i18n/translations';
 import { aiService, OfflineOrAiError } from '../../services/aiService';
 import { speechService } from '../../services/speechService';
@@ -26,6 +33,7 @@ interface ChatMessage {
   role: 'user' | 'model';
   text: string;
   recastCorrection?: string;
+  grammarNote?: string;
   arabicTip?: string;
 }
 
@@ -70,6 +78,7 @@ export function ConversationWorkspace({
   const scenarios = useMemo(() => getScenariosForCycle(curriculum.cycle), [curriculum.cycle]);
 
   const [selectedSeqIndex, setSelectedSeqIndex] = useState(0);
+  const [teachingMode, setTeachingMode] = useState<TutorTeachingMode>('conversation');
   const [scenario, setScenario] = useState<RoleplayScenario>(scenarios[0]);
   const [messages, setMessages] = useState<ChatMessage[]>(() => [
     {
@@ -177,6 +186,8 @@ export function ConversationWorkspace({
         learnerName: profile.nickname,
         allowedWords,
         arabicSupportLevel: profile.parentalSettings.arabicSupportLevel,
+        teachingMode,
+        speechAccent: profile.parentalSettings.speechAccent,
         history: messages.slice(-10).map((m) => ({
           role: m.role,
           text: m.text,
@@ -188,6 +199,7 @@ export function ConversationWorkspace({
         role: 'model',
         text: payload.reply,
         recastCorrection: payload.recastCorrection || undefined,
+        grammarNote: payload.grammarNote || undefined,
         arabicTip: payload.arabicTip || undefined,
       };
 
@@ -432,6 +444,39 @@ export function ConversationWorkspace({
             </button>
           </div>
 
+          {/* Smart English Teaching Modes Bar */}
+          <div className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+            {(
+              [
+                { id: 'conversation', label: t.tutorModes.conversation, icon: MessageSquare },
+                { id: 'explain', label: t.tutorModes.explain, icon: BookOpen },
+                { id: 'pronunciation', label: t.tutorModes.pronunciation, icon: Volume2 },
+                { id: 'quiz', label: t.tutorModes.quiz, icon: HelpCircle },
+              ] as Array<{ id: TutorTeachingMode; label: string; icon: typeof MessageSquare }>
+            ).map((modeItem) => {
+              const ModeIcon = modeItem.icon;
+              const active = teachingMode === modeItem.id;
+              return (
+                <button
+                  key={modeItem.id}
+                  type="button"
+                  onClick={() => {
+                    onPlayTap();
+                    setTeachingMode(modeItem.id);
+                  }}
+                  className={`inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-[var(--lk-radius-btn)] border px-2.5 py-1.5 text-[11px] font-bold transition-colors cursor-pointer ${
+                    active
+                      ? 'border-[var(--lk-accent)] bg-[var(--lk-accent)] text-[var(--lk-accent-ink)]'
+                      : 'border-[var(--lk-border)] bg-[var(--lk-surface-alt)] text-[var(--lk-text)] hover:border-[var(--lk-accent)]'
+                  }`}
+                >
+                  <ModeIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span className="truncate">{modeItem.label}</span>
+                </button>
+              );
+            })}
+          </div>
+
           {/* Messages */}
           <div className="my-4 flex-1 space-y-4 overflow-y-auto max-h-[380px] pr-1">
             {messages.map((msg) => {
@@ -478,6 +523,16 @@ export function ConversationWorkspace({
                           >
                             <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
                           </button>
+                        </div>
+                      </div>
+                    )}
+
+                    {isModel && msg.grammarNote && (
+                      <div className="mt-2 rounded-xl border border-sky-500/25 bg-sky-50/80 px-3 py-2 text-xs text-sky-950 dark:bg-sky-950/40 dark:text-sky-100 flex items-start gap-1.5">
+                        <Lightbulb className="h-3.5 w-3.5 shrink-0 mt-0.5 text-amber-500" aria-hidden="true" />
+                        <div className="min-w-0 flex-1">
+                          <span className="font-bold me-1">{t.tutorGrammarNoteLabel}</span>
+                          <LtrText>{msg.grammarNote}</LtrText>
                         </div>
                       </div>
                     )}
@@ -571,7 +626,7 @@ export function ConversationWorkspace({
 
               <input
                 type="text"
-                dir="ltr"
+                dir="auto"
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 placeholder={t.chatInputPlaceholder}

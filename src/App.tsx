@@ -219,6 +219,7 @@ export default function App() {
         curriculum={activeCurriculum}
         profile={profile}
         uiLanguage={profile.uiLanguage}
+        isOnline={isOnline}
         initialTab={lessonLaunchTab}
         initialSequenceIndex={lessonInitialSeq}
         initialSectionIndex={lessonInitialSec}

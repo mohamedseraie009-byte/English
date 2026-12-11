@@ -1,4 +1,5 @@
-import type { LevelId } from '../types/curriculum';
+import type { TutorLessonContext, TutorTeachingMode } from '../constants/tutorPrompts';
+import type { LevelId, SpeechAccent } from '../types/curriculum';
 
 export interface TutorChatRequest {
   levelId: LevelId;
@@ -7,12 +8,16 @@ export interface TutorChatRequest {
   learnerName?: string;
   allowedWords?: string[];
   arabicSupportLevel?: 'always' | 'when_needed' | 'minimal';
+  teachingMode?: TutorTeachingMode;
+  speechAccent?: SpeechAccent;
+  lessonContext?: TutorLessonContext;
   history?: Array<{ role: 'user' | 'model'; text: string }>;
 }
 
 export interface TutorChatResponse {
   reply: string;
   recastCorrection?: string;
+  grammarNote?: string;
   arabicTip?: string;
   suggestedReplies?: string[];
   model?: string;

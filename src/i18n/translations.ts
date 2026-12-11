@@ -207,6 +207,20 @@ export interface TranslationDictionary {
   chatMicUnsupported: string;
   chatMicPermissionDenied: string;
   chatMicRetryHint: string;
+  tutorModes: {
+    conversation: string;
+    explain: string;
+    pronunciation: string;
+    quiz: string;
+  };
+  lessonAskAssistantBtn: string;
+  lessonAssistantTitle: string;
+  lessonAssistantSubtitle: string;
+  lessonAssistantExplainPrompt: string;
+  lessonAssistantPronouncePrompt: string;
+  lessonAssistantQuizPrompt: string;
+  lessonAssistantDialoguePrompt: string;
+  tutorGrammarNoteLabel: string;
   progressBtn: string;
   progressTitle: string;
   progressLearnerTab: string;
@@ -351,7 +365,7 @@ export interface TranslationDictionary {
 
 export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
   ar: {
-    brandName: 'LinguaKids AI',
+    brandName: 'تعلم مع بسمة',
     navLevels: 'المستويات',
     navModules: 'الوحدات',
     navSyllabus: 'المنهاج',
@@ -579,6 +593,20 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     chatMicUnsupported: 'المتصفح الحالي لا يدعم التعرّف الصوتي؛ يمكنك الكتابة في المربع مباشرة.',
     chatMicPermissionDenied: 'يرجى السماح بصلاحية الميكروفون من المتصفح أو استخدم الكتابة النصية.',
     chatMicRetryHint: 'لم نلتقط صوتاً واضحاً، حاول التحدث مجدداً بوضوح أو اكتب رسالتك.',
+    tutorModes: {
+      conversation: 'محادثة وتمثيل أدوار',
+      explain: 'شرح القواعد والدرس',
+      pronunciation: 'مدرب النطق والأصوات',
+      quiz: 'اختبار تفاعلي سريع',
+    },
+    lessonAskAssistantBtn: 'المساعد الذكي',
+    lessonAssistantTitle: 'المساعد الذكي لتعليم الإنجليزية',
+    lessonAssistantSubtitle: 'معلّم مدرّب للشرح والنطق والتمارين حسب هذا الدرس',
+    lessonAssistantExplainPrompt: 'اشرح لي هذا الدرس ببساطة',
+    lessonAssistantPronouncePrompt: 'ساعدني في نطق كلمات الدرس',
+    lessonAssistantQuizPrompt: 'اختبرني بسؤال عن هذا الدرس',
+    lessonAssistantDialoguePrompt: 'كوّن معي جملة أو حواراً قصيراً',
+    tutorGrammarNoteLabel: 'ملاحظة المعلم:',
     progressBtn: 'التقدم والتقرير',
     progressTitle: 'ملف المتعلم ولوحة التقدم',
     progressLearnerTab: 'لوحة المتعلم',
@@ -610,7 +638,7 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     progressDailyTargetLabel: 'هدف الدراسة اليومي:',
     accountPickerTitle: 'من يتعلّم الآن؟',
     accountPickerSubtitle: 'اختر حسابك لمتابعة دروسك ونجومك، أو افتح حساباً جديداً لكل طفل على نفس الهاتف.',
-    accountCreateTitle: 'مرحباً بك في LinguaKids AI',
+    accountCreateTitle: 'مرحباً بك في تعلم مع بسمة',
     accountCreateSubtitle: 'اكتب اسمك واختر مستواك الدراسي ليحفظ تطبيقك تقدمك ويناديك المعلّم الذكي باسمك.',
     accountSavedListTitle: 'الحسابات المحفوظة على هذا الجهاز',
     accountAddNewBtn: 'إضافة متعلم جديد',
@@ -721,7 +749,7 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     },
   },
   fr: {
-    brandName: 'LinguaKids AI',
+    brandName: 'تعلم مع بسمة',
     navLevels: 'Niveaux',
     navModules: 'Modules',
     navSyllabus: 'Programme',
@@ -949,6 +977,20 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     chatMicUnsupported: 'La reconnaissance vocale n’est pas disponible sur ce navigateur ; utilisez le clavier.',
     chatMicPermissionDenied: 'Autorisez le microphone dans votre navigateur ou saisissez votre message par écrit.',
     chatMicRetryHint: 'Voix non détectée clairement, réessayez ou écrivez votre phrase.',
+    tutorModes: {
+      conversation: 'Conversation & Rôle',
+      explain: 'Explication & Grammaire',
+      pronunciation: 'Coach Prononciation',
+      quiz: 'Mini-Quiz Interactif',
+    },
+    lessonAskAssistantBtn: 'Assistant IA',
+    lessonAssistantTitle: 'Assistant d’anglais pour cette leçon',
+    lessonAssistantSubtitle: 'Coach entraîné pour expliquer, prononcer et vous tester',
+    lessonAssistantExplainPrompt: 'Explique-moi cette leçon simplement',
+    lessonAssistantPronouncePrompt: 'Aide-moi à prononcer les mots',
+    lessonAssistantQuizPrompt: 'Pose-moi une question sur cette leçon',
+    lessonAssistantDialoguePrompt: 'Pratiquons une phrase ou un court dialogue',
+    tutorGrammarNoteLabel: 'Astuce du professeur :',
     progressBtn: 'Progrès & Rapport',
     progressTitle: 'Profil & Tableau de progression',
     progressLearnerTab: 'Vue Apprenant',
@@ -980,7 +1022,7 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     progressDailyTargetLabel: 'Durée quotidienne cible :',
     accountPickerTitle: 'Qui apprend aujourd’hui ?',
     accountPickerSubtitle: 'Choisissez votre profil ou créez un compte séparé pour chaque enfant sur ce téléphone.',
-    accountCreateTitle: 'Bienvenue sur LinguaKids AI',
+    accountCreateTitle: 'Bienvenue sur تعلم مع بسمة',
     accountCreateSubtitle: 'Écrivez votre prénom et choisissez votre niveau scolaire pour un suivi personnalisé.',
     accountSavedListTitle: 'Profils enregistrés sur cet appareil',
     accountAddNewBtn: 'Nouvel apprenant',
@@ -1091,7 +1133,7 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     },
   },
   en: {
-    brandName: 'LinguaKids AI',
+    brandName: 'تعلم مع بسمة',
     navLevels: 'Levels',
     navModules: 'Modules',
     navSyllabus: 'Syllabus',
@@ -1319,6 +1361,20 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     chatMicUnsupported: 'Speech recognition is not supported in this browser; please type your reply below.',
     chatMicPermissionDenied: 'Please allow microphone access in your browser or type your reply.',
     chatMicRetryHint: 'Could not hear clearly — try speaking again or type your message.',
+    tutorModes: {
+      conversation: 'Fluency & Roleplay',
+      explain: 'Explain & Grammar',
+      pronunciation: 'Pronunciation Coach',
+      quiz: 'Interactive Quiz',
+    },
+    lessonAskAssistantBtn: 'AI Tutor',
+    lessonAssistantTitle: 'Smart English Lesson Assistant',
+    lessonAssistantSubtitle: 'Trained English coach tailored to this exact lesson',
+    lessonAssistantExplainPrompt: 'Explain this lesson simply',
+    lessonAssistantPronouncePrompt: 'Help me pronounce these words',
+    lessonAssistantQuizPrompt: 'Quiz me on this lesson',
+    lessonAssistantDialoguePrompt: 'Practice a short sentence with me',
+    tutorGrammarNoteLabel: 'Teacher’s tip:',
     progressBtn: 'Progress',
     progressTitle: 'Learner Profile & Progress Dashboard',
     progressLearnerTab: 'Learner Dashboard',
@@ -1350,7 +1406,7 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     progressDailyTargetLabel: 'Daily target:',
     accountPickerTitle: 'Who is learning today?',
     accountPickerSubtitle: 'Pick your saved profile or create a separate account for each child on this phone.',
-    accountCreateTitle: 'Welcome to LinguaKids AI',
+    accountCreateTitle: 'Welcome to تعلم مع بسمة',
     accountCreateSubtitle: 'Enter your name and grade level so your progress stays separate and the AI greets you by name.',
     accountSavedListTitle: 'Saved Learners on This Device',
     accountAddNewBtn: 'Add New Learner',

@@ -28,6 +28,7 @@ import type {
 } from '../../types/curriculum';
 import type { LearnerProfile, SectionExitFeedback } from '../../types/learner';
 import { LtrText } from '../common/LtrText';
+import { SmartTutorDrawer } from './SmartTutorDrawer';
 import { SpacedRepetitionReview } from './SpacedRepetitionReview';
 import { VocabularyFlashcardDeck } from './VocabularyFlashcardDeck';
 
@@ -35,6 +36,7 @@ interface LessonWorkspaceProps {
   curriculum: LevelCurriculum;
   profile: LearnerProfile;
   uiLanguage: UiLanguage;
+  isOnline?: boolean;
   initialTab?: 'lessons' | 'review';
   initialSequenceIndex?: number;
   initialSectionIndex?: number;
@@ -101,6 +103,7 @@ export function LessonWorkspace({
   curriculum,
   profile,
   uiLanguage,
+  isOnline = true,
   initialTab = 'lessons',
   initialSequenceIndex = 0,
   initialSectionIndex = 0,
@@ -137,6 +140,7 @@ export function LessonWorkspace({
 
   const [activeTab, setActiveTab] = useState<'lessons' | 'review'>(initialTab);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const [lessonPageIdx, setLessonPageIdx] = useState(() =>
     resolveInitialPageIndex(initialSequenceIndex, initialSectionIndex)
   );
@@ -583,22 +587,36 @@ export function LessonWorkspace({
               )}
             </div>
 
-            {section.grammarFocus.length > 0 && (
+            <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => {
                   onPlayTap();
-                  setShowGrammarHint((prev) => !prev);
+                  setAssistantOpen(true);
                 }}
-                className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
-                  showGrammarHint
-                    ? 'border-[#2563EB] bg-[#EBF3FF] text-[#2563EB] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-300'
-                    : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)]'
-                }`}
+                className="inline-flex items-center gap-1 rounded-full border border-[#2563EB]/30 bg-[#EBF3FF] px-2.5 py-0.5 text-[11px] font-bold text-[#1D4ED8] hover:border-[#2563EB] dark:border-sky-400/40 dark:bg-sky-950/60 dark:text-sky-200 whitespace-nowrap transition-colors cursor-pointer"
               >
-                {t.grammarHeading}
+                <Sparkles className="h-3 w-3" aria-hidden="true" />
+                <span>{t.lessonAskAssistantBtn}</span>
               </button>
-            )}
+
+              {section.grammarFocus.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onPlayTap();
+                    setShowGrammarHint((prev) => !prev);
+                  }}
+                  className={`shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                    showGrammarHint
+                      ? 'border-[#2563EB] bg-[#EBF3FF] text-[#2563EB] dark:border-sky-400 dark:bg-sky-950/60 dark:text-sky-300'
+                      : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[var(--lk-surface)] text-[var(--lk-muted)] hover:text-[var(--lk-text)]'
+                  }`}
+                >
+                  {t.grammarHeading}
+                </button>
+              )}
+            </div>
           </div>
         )}
 
@@ -1484,6 +1502,18 @@ export function LessonWorkspace({
           </aside>
         </div>
       )}
+      <SmartTutorDrawer
+        open={assistantOpen}
+        levelId={curriculum.levelId}
+        section={section}
+        profile={profile}
+        uiLanguage={uiLanguage}
+        isOnline={isOnline}
+        onSpeak={onSpeak}
+        onPlayTap={onPlayTap}
+        onClose={() => setAssistantOpen(false)}
+        t={t}
+      />
     </div>
   );
 }

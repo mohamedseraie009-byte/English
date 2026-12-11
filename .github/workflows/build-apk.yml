@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   build-android-apk:
-    name: Build LinguaKids AI APK
+    name: Build تعلم مع بسمة APK
     runs-on: ubuntu-latest
 
     steps:
@@ -72,14 +72,14 @@ jobs:
       - name: Package APK with clean filename
         run: |
           mkdir -p release-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/LinguaKids-AI.apk
-          ls -lh release-apk/LinguaKids-AI.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/Taalam-Maa-Basma.apk
+          ls -lh release-apk/Taalam-Maa-Basma.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: LinguaKids-AI-APK
-          path: release-apk/LinguaKids-AI.apk
+          name: Taalam-Maa-Basma-APK
+          path: release-apk/Taalam-Maa-Basma.apk
           if-no-files-found: error
           retention-days: 30
 
@@ -87,4 +87,4 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: release-apk/LinguaKids-AI.apk
+          files: release-apk/Taalam-Maa-Basma.apk

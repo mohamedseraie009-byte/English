@@ -81,11 +81,13 @@ export function AppSidebar({
       <div className="space-y-4">
         {/* Brand + Mobile Close */}
         <div className="flex items-center justify-between gap-2 px-1">
-          <div className="flex items-center gap-2 font-display text-lg font-extrabold text-[var(--lk-text)]">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--lk-accent-soft)] text-lg">
-              🦊
-            </span>
-            <LtrText>{t.brandName}</LtrText>
+          <div className="flex items-center gap-2.5 font-display text-lg font-extrabold text-[var(--lk-text)]">
+            <img
+              src="/assets/aistudio/cartoon-icon-192_34eeca3a.png"
+              alt={t.brandName}
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-2xs"
+            />
+            <span dir="auto">{t.brandName}</span>
           </div>
           <button
             type="button"
