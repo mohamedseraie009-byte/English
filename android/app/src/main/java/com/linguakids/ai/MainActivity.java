@@ -1,7 +1,9 @@
 package com.linguakids.ai;
 
+import android.media.AudioManager;
 import android.os.Bundle;
 import android.view.View;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.OnBackPressedCallback;
 import androidx.core.graphics.Insets;
@@ -10,9 +12,20 @@ import androidx.core.view.WindowInsetsCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+    private NativeSpeechBridge speechBridge;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setVolumeControlStream(AudioManager.STREAM_MUSIC);
+
+        WebView webView = getBridge() != null ? getBridge().getWebView() : null;
+        if (webView != null) {
+            WebSettings settings = webView.getSettings();
+            settings.setMediaPlaybackRequiresUserGesture(false);
+            speechBridge = new NativeSpeechBridge(this, webView);
+            webView.addJavascriptInterface(speechBridge, "AndroidSpeechBridge");
+        }
 
         View rootView = findViewById(android.R.id.content);
         if (rootView != null) {
@@ -28,9 +41,9 @@ public class MainActivity extends BridgeActivity {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
-                WebView webView = getBridge() != null ? getBridge().getWebView() : null;
-                if (webView != null && webView.canGoBack()) {
-                    webView.goBack();
+                WebView currentWebView = getBridge() != null ? getBridge().getWebView() : null;
+                if (currentWebView != null && currentWebView.canGoBack()) {
+                    currentWebView.goBack();
                 } else {
                     setEnabled(false);
                     getOnBackPressedDispatcher().onBackPressed();
@@ -38,5 +51,14 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         });
+    }
+
+    @Override
+    public void onDestroy() {
+        if (speechBridge != null) {
+            speechBridge.destroy();
+            speechBridge = null;
+        }
+        super.onDestroy();
     }
 }
