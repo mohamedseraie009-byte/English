@@ -21,20 +21,33 @@ const CONFIGURED_MODEL = process.env.GEMINI_MODEL || 'gemini-4-hydrogen';
 export interface AiModelOption {
   id: string;
   displayName: string;
+  tier: 'free' | 'paid';
 }
 
 const CURATED_TEXT_VISION_MODELS: AiModelOption[] = [
-  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash' },
-  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite' },
+  // Free-tier compatible models (Flash & Flash-Lite)
+  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash', tier: 'free' },
+  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite', tier: 'free' },
+  { id: 'gemini-3.8-flash', displayName: 'Gemini 3.8 Flash', tier: 'free' },
+  { id: 'gemini-3.7-flash', displayName: 'Gemini 3.7 Flash', tier: 'free' },
+  { id: 'gemini-3.6-flash', displayName: 'Gemini 3.6 Flash', tier: 'free' },
+  { id: 'gemini-3.5-flash', displayName: 'Gemini 3.5 Flash', tier: 'free' },
+  { id: 'gemini-3.1-flash-lite', displayName: 'Gemini 3.1 Flash Lite', tier: 'free' },
+  { id: 'gemini-2.5-flash', displayName: 'Gemini 2.5 Flash', tier: 'free' },
+  { id: 'gemini-2.5-flash-lite', displayName: 'Gemini 2.5 Flash-Lite', tier: 'free' },
+  // Paid-tier reasoning & flagship models
+  { id: 'gemini-4-neon', displayName: 'Gemini 4 Pro (Neon)', tier: 'paid' },
+  { id: 'gemini-4-carbon', displayName: 'Gemini 4 Carbon', tier: 'paid' },
+  { id: 'gemini-4-argon', displayName: 'Gemini 4 Argon', tier: 'paid' },
+  { id: 'gemini-2.5-pro', displayName: 'Gemini 2.5 Pro', tier: 'paid' },
 ];
 
 const BLOCKED_MODEL_PATTERNS = [
   /^gemini-1\./i,
   /^gemini-2\.0/i,
   /^gemini-pro$/i,
-  /^gemini-4-(carbon|neon|argon)$/i,
   /-(image|tts|transcribe|live|embedding|translate)/i,
-  /^(veo|imagen|lyria|genie|aqa|text-embedding|embedding|gemini-decision|gemini-omni|gemini-nano-banana|gemini-3-pro-image|gemini-3\.1-flash-lite-image)/i,
+  /^(veo|imagen|lyria|genie|aqa|text-embedding|embedding|gemini-decision|gemini-omni|gemini-nano-banana|antigravity|deep-research)/i,
 ];
 
 function stripModelsPrefix(name: string): string {
@@ -45,7 +58,14 @@ function isAllowedTextVisionModel(rawId: string): boolean {
   const id = stripModelsPrefix(rawId);
   if (!id || !/^gemini-[a-z0-9._-]+$/i.test(id)) return false;
   if (BLOCKED_MODEL_PATTERNS.some((re) => re.test(id))) return false;
-  return /^gemini-(2\.5|3|4)/i.test(id) && !/pro/i.test(id);
+  return /^gemini-(2\.5|3|4)/i.test(id);
+}
+
+function inferModelTier(id: string): 'free' | 'paid' {
+  const curated = CURATED_TEXT_VISION_MODELS.find((m) => m.id === id);
+  if (curated) return curated.tier;
+  if (/(pro|neon|carbon|argon|ultra)/i.test(id)) return 'paid';
+  return 'free';
 }
 
 function formatModelDisplayName(id: string, apiDisplayName?: string): string {
@@ -146,13 +166,14 @@ async function startServer() {
       modelMap.set(CONFIGURED_MODEL, {
         id: CONFIGURED_MODEL,
         displayName: formatModelDisplayName(CONFIGURED_MODEL),
+        tier: inferModelTier(CONFIGURED_MODEL),
       });
     }
 
     let source: 'live' | 'curated' = 'curated';
     if (ai) {
       try {
-        const pager = await ai.models.list({ config: { pageSize: 50 } });
+        const pager = await ai.models.list({ config: { pageSize: 100 } });
         let count = 0;
         for await (const m of pager) {
           count += 1;
@@ -168,10 +189,11 @@ async function startServer() {
                   rawName,
                   typeof m.displayName === 'string' ? m.displayName : undefined
                 ),
+                tier: inferModelTier(rawName),
               });
             }
           }
-          if (count >= 50) break;
+          if (count >= 100) break;
         }
         source = 'live';
       } catch {

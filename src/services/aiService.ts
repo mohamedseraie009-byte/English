@@ -67,6 +67,7 @@ export interface ServerHealthStatus {
 export interface AiModelOption {
   id: string;
   displayName: string;
+  tier?: 'free' | 'paid';
 }
 
 export interface ModelsListResponse {
@@ -107,9 +108,47 @@ const MONTHLY_USAGE_STORAGE_KEY = 'linguakids_monthly_ai_usage';
 
 export const DEFAULT_AI_MODEL = 'gemini-4-hydrogen';
 export const FALLBACK_AI_MODELS: AiModelOption[] = [
-  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash' },
-  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite' },
+  // Free tier (Flash & Flash-Lite)
+  { id: 'gemini-4-hydrogen', displayName: 'Gemini 4 Flash', tier: 'free' },
+  { id: 'gemini-3.5-flash-lite', displayName: 'Gemini 3.5 Flash Lite', tier: 'free' },
+  { id: 'gemini-3.8-flash', displayName: 'Gemini 3.8 Flash', tier: 'free' },
+  { id: 'gemini-3.7-flash', displayName: 'Gemini 3.7 Flash', tier: 'free' },
+  { id: 'gemini-3.6-flash', displayName: 'Gemini 3.6 Flash', tier: 'free' },
+  { id: 'gemini-3.5-flash', displayName: 'Gemini 3.5 Flash', tier: 'free' },
+  { id: 'gemini-3.1-flash-lite', displayName: 'Gemini 3.1 Flash Lite', tier: 'free' },
+  { id: 'gemini-2.5-flash', displayName: 'Gemini 2.5 Flash', tier: 'free' },
+  { id: 'gemini-2.5-flash-lite', displayName: 'Gemini 2.5 Flash-Lite', tier: 'free' },
+  // Paid tier (Pro & Advanced Reasoning)
+  { id: 'gemini-4-neon', displayName: 'Gemini 4 Pro (Neon)', tier: 'paid' },
+  { id: 'gemini-4-carbon', displayName: 'Gemini 4 Carbon', tier: 'paid' },
+  { id: 'gemini-4-argon', displayName: 'Gemini 4 Argon', tier: 'paid' },
+  { id: 'gemini-2.5-pro', displayName: 'Gemini 2.5 Pro', tier: 'paid' },
 ];
+
+export function inferClientModelTier(model: AiModelOption): 'free' | 'paid' {
+  if (model.tier === 'free' || model.tier === 'paid') return model.tier;
+  const known = FALLBACK_AI_MODELS.find((m) => m.id === model.id);
+  if (known?.tier) return known.tier;
+  return /(pro|neon|carbon|argon|ultra)/i.test(model.id) ? 'paid' : 'free';
+}
+
+export function mergeWithKnownModels(models: AiModelOption[]): AiModelOption[] {
+  const byId = new Map<string, AiModelOption>();
+  for (const base of FALLBACK_AI_MODELS) {
+    byId.set(base.id, base);
+  }
+  for (const item of models) {
+    if (!item || typeof item.id !== 'string' || !item.id.trim()) continue;
+    const cleanId = item.id.trim();
+    const existing = byId.get(cleanId);
+    byId.set(cleanId, {
+      id: cleanId,
+      displayName: item.displayName?.trim() || existing?.displayName || cleanId,
+      tier: item.tier === 'free' || item.tier === 'paid' ? item.tier : existing?.tier ?? inferClientModelTier(item),
+    });
+  }
+  return Array.from(byId.values());
+}
 
 export function getCurrentMonthKey(): string {
   const now = new Date();
@@ -154,7 +193,7 @@ export function getStoredCachedModels(): AiModelOption[] {
           typeof (m as { id?: unknown }).id === 'string' &&
           typeof (m as { displayName?: unknown }).displayName === 'string'
       );
-      if (valid.length > 0) return valid;
+      if (valid.length > 0) return mergeWithKnownModels(valid);
     }
   } catch {
     // Ignore parse errors
@@ -165,7 +204,7 @@ export function getStoredCachedModels(): AiModelOption[] {
 function saveCachedModels(models: AiModelOption[]): void {
   if (typeof window === 'undefined' || models.length === 0) return;
   try {
-    window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(models));
+    window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(mergeWithKnownModels(models)));
   } catch {
     // Ignore storage restrictions
   }
@@ -425,7 +464,10 @@ export const aiService = {
         };
       }
       saveCachedModels(data.models);
-      return data as ModelsListResponse;
+      return {
+        ...(data as ModelsListResponse),
+        models: mergeWithKnownModels(data.models),
+      };
     } catch {
       return {
         ok: false,

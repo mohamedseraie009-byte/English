@@ -300,6 +300,11 @@ export interface TranslationDictionary {
   settingsRefreshingModelsBtn: string;
   settingsModelsRefreshedLive: string;
   settingsModelsRefreshedCached: string;
+  settingsModelGroupFree: string;
+  settingsModelGroupPaid: string;
+  settingsModelTierFreeTag: string;
+  settingsModelTierPaidTag: string;
+  settingsModelTierHint: string;
   settingsUsageTitle: string;
   settingsUsageRequestsLabel: string;
   settingsUsageResetBtn: string;
@@ -691,6 +696,11 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsRefreshingModelsBtn: 'جارٍ التحديث...',
     settingsModelsRefreshedLive: 'تم تحديث قائمة النماذج المتاحة بنجاح.',
     settingsModelsRefreshedCached: 'تم عرض النماذج المحفوظة (تحقق من الاتصال لتحديث القائمة المباشرة).',
+    settingsModelGroupFree: 'النماذج المجانية والسريعة (Free)',
+    settingsModelGroupPaid: 'النماذج المدفوعة المتقدمة (Paid)',
+    settingsModelTierFreeTag: 'مجاني',
+    settingsModelTierPaidTag: 'مدفوع',
+    settingsModelTierHint: 'تعمل نماذج Flash المجانية مع المفاتيح المجانية والمدفوعة، بينما تتطلب نماذج Pro / Carbon / Argon / Neon مفتاح Gemini مدفوعاً مفعّل الفوترة على الخادم.',
     settingsUsageTitle: 'عداد الاستخدام الشهري (على هذا الجهاز)',
     settingsUsageRequestsLabel: 'الطلبات هذا الشهر:',
     settingsUsageResetBtn: 'تصفير العداد',
@@ -1080,6 +1090,11 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsRefreshingModelsBtn: 'Actualisation...',
     settingsModelsRefreshedLive: 'Liste des modèles disponibles actualisée.',
     settingsModelsRefreshedCached: 'Modèles enregistrés affichés (connectez-vous pour actualiser la liste).',
+    settingsModelGroupFree: 'Modèles gratuits et rapides (Free)',
+    settingsModelGroupPaid: 'Modèles payants avancés (Paid)',
+    settingsModelTierFreeTag: 'Gratuit',
+    settingsModelTierPaidTag: 'Payant',
+    settingsModelTierHint: 'Les modèles Flash fonctionnent avec une clé gratuite ou payante ; les modèles Pro / Carbon / Argon / Neon nécessitent une clé Gemini facturée sur le serveur.',
     settingsUsageTitle: 'Compteur d’utilisation mensuel (sur cet appareil)',
     settingsUsageRequestsLabel: 'Requêtes ce mois-ci :',
     settingsUsageResetBtn: 'Réinitialiser',
@@ -1469,6 +1484,11 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsRefreshingModelsBtn: 'Refreshing...',
     settingsModelsRefreshedLive: 'Available models list refreshed.',
     settingsModelsRefreshedCached: 'Showing saved models (connect to refresh the live list).',
+    settingsModelGroupFree: 'Free & Fast Models (Free)',
+    settingsModelGroupPaid: 'Paid Reasoning & Pro Models (Paid)',
+    settingsModelTierFreeTag: 'Free',
+    settingsModelTierPaidTag: 'Paid',
+    settingsModelTierHint: 'Flash models work on free and paid keys, while Pro / Carbon / Argon / Neon models require a billing-enabled paid Gemini API key on the server.',
     settingsUsageTitle: 'Monthly Usage Counter (this device)',
     settingsUsageRequestsLabel: 'Requests this month:',
     settingsUsageResetBtn: 'Reset',

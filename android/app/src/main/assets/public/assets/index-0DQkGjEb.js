@@ -25420,13 +25420,94 @@ var SELECTED_MODEL_STORAGE_KEY = "linguakids_selected_model";
 var CACHED_MODELS_STORAGE_KEY = "linguakids_cached_models";
 var MONTHLY_USAGE_STORAGE_KEY = "linguakids_monthly_ai_usage";
 var DEFAULT_AI_MODEL = "gemini-4-hydrogen";
-var FALLBACK_AI_MODELS = [{
-	id: "gemini-4-hydrogen",
-	displayName: "Gemini 4 Flash"
-}, {
-	id: "gemini-3.5-flash-lite",
-	displayName: "Gemini 3.5 Flash Lite"
-}];
+var FALLBACK_AI_MODELS = [
+	{
+		id: "gemini-4-hydrogen",
+		displayName: "Gemini 4 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.5-flash-lite",
+		displayName: "Gemini 3.5 Flash Lite",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.8-flash",
+		displayName: "Gemini 3.8 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.7-flash",
+		displayName: "Gemini 3.7 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.6-flash",
+		displayName: "Gemini 3.6 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.5-flash",
+		displayName: "Gemini 3.5 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-3.1-flash-lite",
+		displayName: "Gemini 3.1 Flash Lite",
+		tier: "free"
+	},
+	{
+		id: "gemini-2.5-flash",
+		displayName: "Gemini 2.5 Flash",
+		tier: "free"
+	},
+	{
+		id: "gemini-2.5-flash-lite",
+		displayName: "Gemini 2.5 Flash-Lite",
+		tier: "free"
+	},
+	{
+		id: "gemini-4-neon",
+		displayName: "Gemini 4 Pro (Neon)",
+		tier: "paid"
+	},
+	{
+		id: "gemini-4-carbon",
+		displayName: "Gemini 4 Carbon",
+		tier: "paid"
+	},
+	{
+		id: "gemini-4-argon",
+		displayName: "Gemini 4 Argon",
+		tier: "paid"
+	},
+	{
+		id: "gemini-2.5-pro",
+		displayName: "Gemini 2.5 Pro",
+		tier: "paid"
+	}
+];
+function inferClientModelTier(model) {
+	if (model.tier === "free" || model.tier === "paid") return model.tier;
+	const known = FALLBACK_AI_MODELS.find((m) => m.id === model.id);
+	if (known?.tier) return known.tier;
+	return /(pro|neon|carbon|argon|ultra)/i.test(model.id) ? "paid" : "free";
+}
+function mergeWithKnownModels(models) {
+	const byId = /* @__PURE__ */ new Map();
+	for (const base of FALLBACK_AI_MODELS) byId.set(base.id, base);
+	for (const item of models) {
+		if (!item || typeof item.id !== "string" || !item.id.trim()) continue;
+		const cleanId = item.id.trim();
+		const existing = byId.get(cleanId);
+		byId.set(cleanId, {
+			id: cleanId,
+			displayName: item.displayName?.trim() || existing?.displayName || cleanId,
+			tier: item.tier === "free" || item.tier === "paid" ? item.tier : existing?.tier ?? inferClientModelTier(item)
+		});
+	}
+	return Array.from(byId.values());
+}
 function getCurrentMonthKey() {
 	const now = /* @__PURE__ */ new Date();
 	return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
@@ -25454,7 +25535,7 @@ function getStoredCachedModels() {
 		const parsed = JSON.parse(raw);
 		if (Array.isArray(parsed) && parsed.length > 0) {
 			const valid = parsed.filter((m) => Boolean(m) && typeof m === "object" && typeof m.id === "string" && typeof m.displayName === "string");
-			if (valid.length > 0) return valid;
+			if (valid.length > 0) return mergeWithKnownModels(valid);
 		}
 	} catch {}
 	return FALLBACK_AI_MODELS;
@@ -25462,7 +25543,7 @@ function getStoredCachedModels() {
 function saveCachedModels(models) {
 	if (typeof window === "undefined" || models.length === 0) return;
 	try {
-		window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(models));
+		window.localStorage.setItem(CACHED_MODELS_STORAGE_KEY, JSON.stringify(mergeWithKnownModels(models)));
 	} catch {}
 }
 function getMonthlyAiUsage() {
@@ -25674,7 +25755,10 @@ var aiService = {
 				aiConfigured: false
 			};
 			saveCachedModels(data.models);
-			return data;
+			return {
+				...data,
+				models: mergeWithKnownModels(data.models)
+			};
 		} catch {
 			return {
 				ok: false,
@@ -36178,21 +36262,43 @@ function SettingsWorkspace({ profile, uiLanguage, onSelectCycle, onSelectLevel, 
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: modelsRefreshing ? t.settingsRefreshingModelsBtn : t.settingsRefreshModelsBtn })]
 								})]
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
 								id: "settings-ai-model-select",
 								dir: "ltr",
 								value: selectedModel,
 								onChange: (e) => handleSelectModel(e.target.value),
 								className: "w-full min-h-[46px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2.5 text-sm font-semibold text-[var(--lk-text)] ltr-isolate focus:border-[var(--lk-accent)] focus:outline-none",
-								children: models.map((model) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
-									value: model.id,
-									children: [
-										model.displayName,
-										" (",
-										model.id,
-										")"
-									]
-								}, model.id))
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
+									label: t.settingsModelGroupFree,
+									children: models.filter((model) => inferClientModelTier(model) === "free").map((model) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+										value: model.id,
+										children: [
+											model.displayName,
+											" [",
+											t.settingsModelTierFreeTag,
+											"] (",
+											model.id,
+											")"
+										]
+									}, model.id))
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("optgroup", {
+									label: t.settingsModelGroupPaid,
+									children: models.filter((model) => inferClientModelTier(model) === "paid").map((model) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("option", {
+										value: model.id,
+										children: [
+											model.displayName,
+											" [",
+											t.settingsModelTierPaidTag,
+											"] (",
+											model.id,
+											")"
+										]
+									}, model.id))
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-[11px] font-medium leading-relaxed text-[var(--lk-muted)]",
+								children: t.settingsModelTierHint
 							}),
 							modelsStatusMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 								role: "status",
@@ -36991,6 +37097,11 @@ var TRANSLATIONS = {
 		settingsRefreshingModelsBtn: "جارٍ التحديث...",
 		settingsModelsRefreshedLive: "تم تحديث قائمة النماذج المتاحة بنجاح.",
 		settingsModelsRefreshedCached: "تم عرض النماذج المحفوظة (تحقق من الاتصال لتحديث القائمة المباشرة).",
+		settingsModelGroupFree: "النماذج المجانية والسريعة (Free)",
+		settingsModelGroupPaid: "النماذج المدفوعة المتقدمة (Paid)",
+		settingsModelTierFreeTag: "مجاني",
+		settingsModelTierPaidTag: "مدفوع",
+		settingsModelTierHint: "تعمل نماذج Flash المجانية مع المفاتيح المجانية والمدفوعة، بينما تتطلب نماذج Pro / Carbon / Argon / Neon مفتاح Gemini مدفوعاً مفعّل الفوترة على الخادم.",
 		settingsUsageTitle: "عداد الاستخدام الشهري (على هذا الجهاز)",
 		settingsUsageRequestsLabel: "الطلبات هذا الشهر:",
 		settingsUsageResetBtn: "تصفير العداد",
@@ -37378,6 +37489,11 @@ var TRANSLATIONS = {
 		settingsRefreshingModelsBtn: "Actualisation...",
 		settingsModelsRefreshedLive: "Liste des modèles disponibles actualisée.",
 		settingsModelsRefreshedCached: "Modèles enregistrés affichés (connectez-vous pour actualiser la liste).",
+		settingsModelGroupFree: "Modèles gratuits et rapides (Free)",
+		settingsModelGroupPaid: "Modèles payants avancés (Paid)",
+		settingsModelTierFreeTag: "Gratuit",
+		settingsModelTierPaidTag: "Payant",
+		settingsModelTierHint: "Les modèles Flash fonctionnent avec une clé gratuite ou payante ; les modèles Pro / Carbon / Argon / Neon nécessitent une clé Gemini facturée sur le serveur.",
 		settingsUsageTitle: "Compteur d’utilisation mensuel (sur cet appareil)",
 		settingsUsageRequestsLabel: "Requêtes ce mois-ci :",
 		settingsUsageResetBtn: "Réinitialiser",
@@ -37765,6 +37881,11 @@ var TRANSLATIONS = {
 		settingsRefreshingModelsBtn: "Refreshing...",
 		settingsModelsRefreshedLive: "Available models list refreshed.",
 		settingsModelsRefreshedCached: "Showing saved models (connect to refresh the live list).",
+		settingsModelGroupFree: "Free & Fast Models (Free)",
+		settingsModelGroupPaid: "Paid Reasoning & Pro Models (Paid)",
+		settingsModelTierFreeTag: "Free",
+		settingsModelTierPaidTag: "Paid",
+		settingsModelTierHint: "Flash models work on free and paid keys, while Pro / Carbon / Argon / Neon models require a billing-enabled paid Gemini API key on the server.",
 		settingsUsageTitle: "Monthly Usage Counter (this device)",
 		settingsUsageRequestsLabel: "Requests this month:",
 		settingsUsageResetBtn: "Reset",

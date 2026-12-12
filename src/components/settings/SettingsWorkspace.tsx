@@ -24,6 +24,7 @@ import {
   getStoredApiBaseUrl,
   getStoredCachedModels,
   getStoredSelectedModel,
+  inferClientModelTier,
   resetMonthlyAiUsage,
   setStoredApiBaseUrl,
   setStoredSelectedModel,
@@ -490,12 +491,29 @@ export function SettingsWorkspace({
             onChange={(e) => handleSelectModel(e.target.value)}
             className="w-full min-h-[46px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2.5 text-sm font-semibold text-[var(--lk-text)] ltr-isolate focus:border-[var(--lk-accent)] focus:outline-none"
           >
-            {models.map((model) => (
-              <option key={model.id} value={model.id}>
-                {model.displayName} ({model.id})
-              </option>
-            ))}
+            <optgroup label={t.settingsModelGroupFree}>
+              {models
+                .filter((model) => inferClientModelTier(model) === 'free')
+                .map((model) => (
+                  <option key={model.id} value={model.id}>
+                    {model.displayName} [{t.settingsModelTierFreeTag}] ({model.id})
+                  </option>
+                ))}
+            </optgroup>
+            <optgroup label={t.settingsModelGroupPaid}>
+              {models
+                .filter((model) => inferClientModelTier(model) === 'paid')
+                .map((model) => (
+                  <option key={model.id} value={model.id}>
+                    {model.displayName} [{t.settingsModelTierPaidTag}] ({model.id})
+                  </option>
+                ))}
+            </optgroup>
           </select>
+
+          <p className="text-[11px] font-medium leading-relaxed text-[var(--lk-muted)]">
+            {t.settingsModelTierHint}
+          </p>
 
           {modelsStatusMsg && (
             <div
