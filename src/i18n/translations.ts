@@ -311,6 +311,13 @@ export interface TranslationDictionary {
   settingsServerKeyStatusLabel: string;
   settingsServerKeyReadyNote: string;
   settingsServerKeyMissingNote: string;
+  settingsAiEngineModeLabel: string;
+  settingsAiEngineModes: {
+    auto: string;
+    local_free: string;
+    cloud: string;
+  };
+  settingsBuiltInFreeReadyNote: string;
   homeQuickStartHint: string;
   homeReviewSummary: string;
   openMenuLabel: string;
@@ -707,6 +714,13 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsServerKeyStatusLabel: 'حالة خدمة الذكاء الاصطناعي:',
     settingsServerKeyReadyNote: 'مفعّلة وجاهزة عبر إعدادات الخادم (Secrets).',
     settingsServerKeyMissingNote: 'مفتاح الخدمة غير مضبوط على الخادم بعد — يُدار عبر Secrets في إعدادات الخادم.',
+    settingsAiEngineModeLabel: 'وضع تشغيل الذكاء الاصطناعي في التطبيق:',
+    settingsAiEngineModes: {
+      auto: 'تلقائي (المجاني المدمج في APK + الخادم السحابي عند الربط)',
+      local_free: 'الذكاء الاصطناعي المجاني المدمج دائماً (يعمل بدون خادم)',
+      cloud: 'الخادم السحابي فقط (يتطلب رابط خادم API)',
+    },
+    settingsBuiltInFreeReadyNote: 'الذكاء الاصطناعي المجاني المدمج مفعّل ويعمل مباشرة على جهازك!',
     homeQuickStartHint: 'اختر النشاط الذي تريد البدء به الآن',
     homeReviewSummary: 'مراجعة ذكية متباعدة لترسيخ كلمات هذا المستوى.',
     openMenuLabel: 'فتح القائمة الجانبية',
@@ -1101,6 +1115,13 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsServerKeyStatusLabel: 'État du service IA :',
     settingsServerKeyReadyNote: 'Actif et configuré via les Secrets du serveur.',
     settingsServerKeyMissingNote: 'Clé serveur non configurée — gérée via les Secrets du serveur.',
+    settingsAiEngineModeLabel: 'Mode du moteur IA :',
+    settingsAiEngineModes: {
+      auto: 'Automatique (IA gratuite intégrée dans l’APK + serveur cloud si relié)',
+      local_free: 'IA gratuite intégrée uniquement (sans serveur)',
+      cloud: 'Serveur Gemini cloud uniquement (nécessite une URL API)',
+    },
+    settingsBuiltInFreeReadyNote: 'IA gratuite intégrée active et prête directement sur votre appareil !',
     homeQuickStartHint: 'Choisissez votre activité pour commencer',
     homeReviewSummary: 'Révision espacée intelligente pour mémoriser durablement.',
     openMenuLabel: 'Ouvrir le menu latéral',
@@ -1495,6 +1516,13 @@ export const TRANSLATIONS: Record<UiLanguage, TranslationDictionary> = {
     settingsServerKeyStatusLabel: 'AI Service Status:',
     settingsServerKeyReadyNote: 'Active and configured via server Secrets.',
     settingsServerKeyMissingNote: 'Server key not configured yet — managed via server Secrets.',
+    settingsAiEngineModeLabel: 'AI Engine Mode:',
+    settingsAiEngineModes: {
+      auto: 'Auto (Built-in Free AI in APK + Cloud Server if linked)',
+      local_free: 'Built-in Free AI Only (runs directly on device)',
+      cloud: 'Cloud Gemini Server Only (requires API server URL)',
+    },
+    settingsBuiltInFreeReadyNote: 'Built-in Free AI is active and ready directly on your device!',
     homeQuickStartHint: 'Pick an activity to jump right in',
     homeReviewSummary: 'Smart spaced-repetition flashcards to lock in level words.',
     openMenuLabel: 'Open navigation menu',

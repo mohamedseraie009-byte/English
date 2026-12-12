@@ -20,7 +20,7 @@ import {
   type TutorTeachingMode,
 } from '../../constants/tutorPrompts';
 import type { TranslationDictionary } from '../../i18n/translations';
-import { aiService, OfflineOrAiError } from '../../services/aiService';
+import { aiService, canRunAiAnytime, OfflineOrAiError } from '../../services/aiService';
 import { speechService } from '../../services/speechService';
 import type {
   CurriculumSection,
@@ -110,6 +110,7 @@ export function SmartTutorDrawer({
   const stopMicRef = useRef<(() => void) | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
   const sttSupported = speechService.isSttSupported();
+  const aiReady = canRunAiAnytime(isOnline);
 
   // Reset conversation cleanly when changing lesson section
   useEffect(() => {
@@ -160,7 +161,7 @@ export function SmartTutorDrawer({
     const clean = rawMessage.trim();
     if (!clean || sending) return;
 
-    if (!isOnline) {
+    if (!aiReady) {
       setErrorActionSettings(false);
       setErrorMsg(t.chatOfflineHint);
       return;
@@ -275,7 +276,7 @@ export function SmartTutorDrawer({
       (transcript) => {
         setListening(false);
         stopMicRef.current = null;
-        if (isOnline) {
+        if (canRunAiAnytime(isOnline)) {
           void sendAssistantMessage(transcript);
         } else {
           setDraft(transcript);
@@ -409,7 +410,7 @@ export function SmartTutorDrawer({
                 <button
                   key={act.mode}
                   type="button"
-                  disabled={sending || !isOnline}
+                  disabled={sending || !aiReady}
                   onClick={() => void sendAssistantMessage(act.prompt, act.mode, act.label)}
                   className={`flex items-center gap-1.5 rounded-xl border px-2.5 py-2 text-start text-[11px] font-bold transition-colors disabled:opacity-50 cursor-pointer ${
                     active
@@ -507,7 +508,7 @@ export function SmartTutorDrawer({
 
         {/* Footer Controls */}
         <div className="border-t border-[var(--lk-border)] bg-[var(--lk-surface)] p-3 space-y-2.5">
-          {!isOnline && (
+          {!aiReady && (
             <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-50/80 dark:bg-amber-950/35 p-2.5 text-xs text-amber-900 dark:text-amber-200">
               <WifiOff className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
               <span>{t.chatOfflineHint}</span>
@@ -545,7 +546,7 @@ export function SmartTutorDrawer({
                 <button
                   key={chip}
                   type="button"
-                  disabled={sending || !isOnline}
+                  disabled={sending || !aiReady}
                   onClick={() => void sendAssistantMessage(chip)}
                   className="rounded-xl border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-2.5 py-1 text-[11px] font-semibold text-[var(--lk-text)] hover:border-[#2563EB] disabled:opacity-50 cursor-pointer"
                 >
@@ -587,7 +588,7 @@ export function SmartTutorDrawer({
 
             <button
               type="submit"
-              disabled={sending || !draft.trim() || !isOnline}
+              disabled={sending || !draft.trim() || !aiReady}
               aria-label={t.chatSendBtn}
               className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-50 cursor-pointer"
             >

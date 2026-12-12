@@ -21,13 +21,17 @@ import { LEVELS } from '../../constants/levels';
 import {
   aiService,
   getMonthlyAiUsage,
+  getStoredAiEngineMode,
   getStoredApiBaseUrl,
   getStoredCachedModels,
   getStoredSelectedModel,
   inferClientModelTier,
+  isUsingBuiltInFreeAi,
   resetMonthlyAiUsage,
+  setStoredAiEngineMode,
   setStoredApiBaseUrl,
   setStoredSelectedModel,
+  type AiEngineMode,
   type AiModelOption,
   type MonthlyAiUsage,
 } from '../../services/aiService';
@@ -67,6 +71,7 @@ export function SettingsWorkspace({
   const [apiTestStatus, setApiTestStatus] = useState<'idle' | 'connected' | 'error'>('idle');
   const [apiTestMessage, setApiTestMessage] = useState('');
 
+  const [aiEngineMode, setAiEngineMode] = useState<AiEngineMode>(() => getStoredAiEngineMode());
   const [models, setModels] = useState<AiModelOption[]>(() => getStoredCachedModels());
   const [selectedModel, setSelectedModel] = useState<string>(() => getStoredSelectedModel());
   const [modelsRefreshing, setModelsRefreshing] = useState(false);
@@ -74,6 +79,7 @@ export function SettingsWorkspace({
   const [modelsSource, setModelsSource] = useState<'idle' | 'live' | 'cached'>('idle');
   const [serverAiReady, setServerAiReady] = useState<boolean | null>(null);
   const [monthlyUsage, setMonthlyUsage] = useState<MonthlyAiUsage>(() => getMonthlyAiUsage());
+  const builtInFreeActive = isUsingBuiltInFreeAi();
 
   const refreshModelsList = useCallback(
     async (showStatusFeedback: boolean) => {
@@ -129,6 +135,11 @@ export function SettingsWorkspace({
     onPlayTap();
     const persisted = setStoredSelectedModel(modelId);
     setSelectedModel(persisted);
+  };
+
+  const handleSelectAiEngineMode = (nextMode: AiEngineMode) => {
+    onPlayTap();
+    setAiEngineMode(setStoredAiEngineMode(nextMode));
   };
 
   const handleResetMonthlyUsage = () => {
@@ -439,24 +450,46 @@ export function SettingsWorkspace({
               <h2 className="text-base font-extrabold text-[var(--lk-text)] sm:text-lg">
                 {t.settingsAiModelSectionTitle}
               </h2>
-              {serverAiReady !== null && (
-                <p className="text-xs text-[var(--lk-muted)]">
-                  <span className="font-semibold text-[var(--lk-text)]">
-                    {t.settingsServerKeyStatusLabel}{' '}
-                  </span>
-                  <span
-                    className={
-                      serverAiReady
-                        ? 'text-emerald-700 dark:text-emerald-300 font-semibold'
-                        : 'text-amber-700 dark:text-amber-300 font-semibold'
-                    }
-                  >
-                    {serverAiReady ? t.settingsServerKeyReadyNote : t.settingsServerKeyMissingNote}
-                  </span>
-                </p>
-              )}
+              <p className="text-xs text-[var(--lk-muted)]">
+                <span className="font-semibold text-[var(--lk-text)]">
+                  {t.settingsServerKeyStatusLabel}{' '}
+                </span>
+                <span
+                  className={
+                    builtInFreeActive || serverAiReady
+                      ? 'text-emerald-700 dark:text-emerald-300 font-semibold'
+                      : 'text-amber-700 dark:text-amber-300 font-semibold'
+                  }
+                >
+                  {builtInFreeActive
+                    ? t.settingsBuiltInFreeReadyNote
+                    : serverAiReady
+                      ? t.settingsServerKeyReadyNote
+                      : t.settingsServerKeyMissingNote}
+                </span>
+              </p>
             </div>
           </div>
+        </div>
+
+        {/* AI Engine Mode Selector (Free Built-in APK AI vs Cloud Server) */}
+        <div className="space-y-1.5">
+          <label
+            htmlFor="settings-ai-engine-mode"
+            className="block text-xs font-semibold text-[var(--lk-muted)]"
+          >
+            {t.settingsAiEngineModeLabel}
+          </label>
+          <select
+            id="settings-ai-engine-mode"
+            value={aiEngineMode}
+            onChange={(e) => handleSelectAiEngineMode(e.target.value as AiEngineMode)}
+            className="w-full min-h-[42px] rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3.5 py-2 text-xs font-bold text-[var(--lk-text)] focus:border-[var(--lk-accent)] focus:outline-none"
+          >
+            <option value="auto">{t.settingsAiEngineModes.auto}</option>
+            <option value="local_free">{t.settingsAiEngineModes.local_free}</option>
+            <option value="cloud">{t.settingsAiEngineModes.cloud}</option>
+          </select>
         </div>
 
         {/* AI Model Header + Refresh Button + Dropdown */}

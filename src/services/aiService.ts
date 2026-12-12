@@ -1,5 +1,10 @@
 import type { TutorLessonContext, TutorTeachingMode } from '../constants/tutorPrompts';
 import type { LevelId, SpeechAccent } from '../types/curriculum';
+import {
+  analyzeLocalDrawing,
+  enhanceLocalDrawing,
+  generateLocalTutorReply,
+} from './localFreeAiEngine';
 
 export interface TutorChatRequest {
   levelId: LevelId;
@@ -100,8 +105,11 @@ export class OfflineOrAiError extends Error {
   }
 }
 
+export type AiEngineMode = 'auto' | 'local_free' | 'cloud';
+
 const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
 const API_BASE_STORAGE_KEY = 'linguakids_api_base_url';
+const AI_ENGINE_MODE_STORAGE_KEY = 'linguakids_ai_engine_mode';
 const SELECTED_MODEL_STORAGE_KEY = 'linguakids_selected_model';
 const CACHED_MODELS_STORAGE_KEY = 'linguakids_cached_models';
 const MONTHLY_USAGE_STORAGE_KEY = 'linguakids_monthly_ai_usage';
@@ -155,6 +163,28 @@ export function getCurrentMonthKey(): string {
   const y = now.getFullYear();
   const m = String(now.getMonth() + 1).padStart(2, '0');
   return `${y}-${m}`;
+}
+
+export function getStoredAiEngineMode(): AiEngineMode {
+  if (typeof window === 'undefined') return 'auto';
+  try {
+    const val = window.localStorage.getItem(AI_ENGINE_MODE_STORAGE_KEY)?.trim();
+    if (val === 'local_free' || val === 'cloud' || val === 'auto') return val;
+  } catch {
+    // Ignore storage errors
+  }
+  return 'auto';
+}
+
+export function setStoredAiEngineMode(mode: AiEngineMode): AiEngineMode {
+  if (typeof window !== 'undefined') {
+    try {
+      window.localStorage.setItem(AI_ENGINE_MODE_STORAGE_KEY, mode);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+  return mode;
 }
 
 export function getStoredSelectedModel(): string {
@@ -367,6 +397,23 @@ export function isNativeWebViewWithoutApiBase(): boolean {
   return isCapacitorOrigin;
 }
 
+export function isUsingBuiltInFreeAi(isOnline?: boolean): boolean {
+  const mode = getStoredAiEngineMode();
+  if (mode === 'local_free') return true;
+  if (mode === 'cloud') return false;
+  const onlineNow =
+    typeof isOnline === 'boolean'
+      ? isOnline
+      : typeof navigator === 'undefined'
+        ? true
+        : navigator.onLine;
+  return !onlineNow || isNativeWebViewWithoutApiBase();
+}
+
+export function canRunAiAnytime(isOnline?: boolean): boolean {
+  return getStoredAiEngineMode() !== 'cloud' || Boolean(isOnline);
+}
+
 async function fetchWithTimeout(
   url: string,
   init: RequestInit = {},
@@ -480,7 +527,16 @@ export const aiService = {
   },
 
   async sendTutorMessage(payload: TutorChatRequest): Promise<TutorChatResponse> {
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    const mode = getStoredAiEngineMode();
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+
+    if (mode === 'local_free' || (mode === 'auto' && (offline || isNativeWebViewWithoutApiBase()))) {
+      const localRes = await generateLocalTutorReply(payload);
+      incrementMonthlyAiUsage();
+      return localRes;
+    }
+
+    if (offline) {
       throw new OfflineOrAiError(
         'OFFLINE',
         'You are currently offline. AI tutor chat resumes automatically when you reconnect.'
@@ -508,6 +564,11 @@ export const aiService = {
         28000
       );
     } catch {
+      if (mode === 'auto') {
+        const fallbackRes = await generateLocalTutorReply(payload);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         'NETWORK_ERROR',
         'Could not reach the AI server. Check your internet connection or server URL in Settings.'
@@ -516,6 +577,11 @@ export const aiService = {
 
     const data = await readJsonPayload<TutorChatResponse>(res);
     if (!data) {
+      if (mode === 'auto') {
+        const fallbackRes = await generateLocalTutorReply(payload);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
         'AI server response was invalid or unreachable.'
@@ -523,8 +589,14 @@ export const aiService = {
     }
 
     if (!res.ok) {
+      const errCode = classifyErrorCode(res.status, data?.error);
+      if (mode === 'auto' && (errCode === 'AI_UNAVAILABLE' || errCode === 'QUOTA_EXCEEDED' || res.status >= 500)) {
+        const fallbackRes = await generateLocalTutorReply(payload);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
-        classifyErrorCode(res.status, data?.error),
+        errCode,
         typeof data?.message === 'string' ? data.message : 'Unable to reach AI tutor right now.'
       );
     }
@@ -534,7 +606,16 @@ export const aiService = {
   },
 
   async analyzeDrawing(params: VisionAnalyzeRequest): Promise<VisionAnalyzeResponse> {
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    const mode = getStoredAiEngineMode();
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+
+    if (mode === 'local_free' || (mode === 'auto' && (offline || isNativeWebViewWithoutApiBase()))) {
+      const localRes = await analyzeLocalDrawing(params);
+      incrementMonthlyAiUsage();
+      return localRes;
+    }
+
+    if (offline) {
       throw new OfflineOrAiError(
         'OFFLINE',
         'You are offline. Drawing canvas still works locally, and AI recognition needs an internet connection.'
@@ -562,6 +643,11 @@ export const aiService = {
         28000
       );
     } catch {
+      if (mode === 'auto') {
+        const fallbackRes = await analyzeLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         'NETWORK_ERROR',
         'Could not reach the AI server. Check your internet connection or server URL in Settings.'
@@ -570,6 +656,11 @@ export const aiService = {
 
     const data = await readJsonPayload<VisionAnalyzeResponse>(res);
     if (!data) {
+      if (mode === 'auto') {
+        const fallbackRes = await analyzeLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
         'AI drawing recognition server was unreachable.'
@@ -577,8 +668,14 @@ export const aiService = {
     }
 
     if (!res.ok) {
+      const errCode = classifyErrorCode(res.status, data?.error);
+      if (mode === 'auto' && (errCode === 'AI_UNAVAILABLE' || errCode === 'QUOTA_EXCEEDED' || res.status >= 500)) {
+        const fallbackRes = await analyzeLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
-        classifyErrorCode(res.status, data?.error),
+        errCode,
         typeof data?.message === 'string' ? data.message : 'Unable to analyze image right now.'
       );
     }
@@ -588,7 +685,16 @@ export const aiService = {
   },
 
   async enhanceDrawing(params: VisionEnhanceRequest): Promise<VisionEnhanceResponse> {
-    if (typeof navigator !== 'undefined' && !navigator.onLine) {
+    const mode = getStoredAiEngineMode();
+    const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+
+    if (mode === 'local_free' || (mode === 'auto' && (offline || isNativeWebViewWithoutApiBase()))) {
+      const localRes = await enhanceLocalDrawing(params);
+      incrementMonthlyAiUsage();
+      return localRes;
+    }
+
+    if (offline) {
       throw new OfflineOrAiError(
         'OFFLINE',
         'You are offline. Drawing canvas still works locally, and AI creative redraw needs an internet connection.'
@@ -616,6 +722,11 @@ export const aiService = {
         28000
       );
     } catch {
+      if (mode === 'auto') {
+        const fallbackRes = await enhanceLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         'NETWORK_ERROR',
         'Could not reach the AI server. Check your internet connection or server URL in Settings.'
@@ -624,6 +735,11 @@ export const aiService = {
 
     const data = await readJsonPayload<VisionEnhanceResponse>(res);
     if (!data) {
+      if (mode === 'auto') {
+        const fallbackRes = await enhanceLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
         res.status === 503 ? 'AI_UNAVAILABLE' : 'NETWORK_ERROR',
         'AI creative redraw server was unreachable.'
@@ -631,8 +747,14 @@ export const aiService = {
     }
 
     if (!res.ok) {
+      const errCode = classifyErrorCode(res.status, data?.error);
+      if (mode === 'auto' && (errCode === 'AI_UNAVAILABLE' || errCode === 'QUOTA_EXCEEDED' || res.status >= 500)) {
+        const fallbackRes = await enhanceLocalDrawing(params);
+        incrementMonthlyAiUsage();
+        return fallbackRes;
+      }
       throw new OfflineOrAiError(
-        classifyErrorCode(res.status, data?.error),
+        errCode,
         typeof data?.message === 'string' ? data.message : 'Unable to creatively redraw right now.'
       );
     }

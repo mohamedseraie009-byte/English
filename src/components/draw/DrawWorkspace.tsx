@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TranslationDictionary } from '../../i18n/translations';
 import {
   aiService,
+  canRunAiAnytime,
   OfflineOrAiError,
   type VisionAnalyzeResponse,
   type VisionEnhanceResponse,
@@ -61,6 +62,7 @@ export function DrawWorkspace({
 }: DrawWorkspaceProps) {
   const isPrimary = curriculum.cycle === 'primary';
   const defaultMode: CreativeModeId = isPrimary ? 'guided_color' : 'free_draw';
+  const aiReady = canRunAiAnytime(isOnline);
 
   const [mode, setMode] = useState<CreativeModeId>(defaultMode);
   const [challengeIdx, setChallengeIdx] = useState(0);
@@ -185,7 +187,7 @@ export function DrawWorkspace({
 
   const runVisionAnalysis = useCallback(
     async (autoTriggered = false) => {
-      if (!isOnline) {
+      if (!aiReady) {
         if (!autoTriggered) setErrorMsg(t.drawAiOfflineHint);
         return;
       }
@@ -289,10 +291,10 @@ export function DrawWorkspace({
     },
     [
       activeChallenge.instructionEn,
+      aiReady,
       clearAutoTimers,
       curriculum.levelId,
       descriptionText,
-      isOnline,
       mode,
       onPlaySuccess,
       onPlayTap,
@@ -312,7 +314,7 @@ export function DrawWorkspace({
   );
 
   const handleCreativeEnhance = async () => {
-    if (!isOnline) {
+    if (!aiReady) {
       setErrorMsg(t.drawAiOfflineHint);
       return;
     }
@@ -422,7 +424,7 @@ export function DrawWorkspace({
 
   const handleStrokeEnd = useCallback(
     (hasContent: boolean) => {
-      if (mode !== 'free_draw' || !autoRecognize || !isOnline || !hasContent) return;
+      if (mode !== 'free_draw' || !autoRecognize || !aiReady || !hasContent) return;
       strokeVersionRef.current += 1;
       if (indicatorTimerRef.current !== null) window.clearTimeout(indicatorTimerRef.current);
       if (autoTimerRef.current !== null) window.clearTimeout(autoTimerRef.current);
@@ -440,7 +442,7 @@ export function DrawWorkspace({
         }
       }, 1500);
     },
-    [autoRecognize, isOnline, mode, runVisionAnalysis]
+    [aiReady, autoRecognize, mode, runVisionAnalysis]
   );
 
   const handleCanvasCleared = useCallback(() => {
@@ -492,7 +494,7 @@ export function DrawWorkspace({
 
           <button
             type="button"
-            disabled={enhancing || analyzing || !isOnline}
+            disabled={enhancing || analyzing || !aiReady}
             onClick={handleCreativeEnhance}
             title={t.drawEnhanceAiBtn}
             className="inline-flex h-7 items-center gap-1 rounded-full bg-gradient-to-r from-violet-600 to-fuchsia-600 px-2.5 text-[11px] font-extrabold text-white shadow-2xs hover:brightness-105 disabled:opacity-45 whitespace-nowrap cursor-pointer"
@@ -507,7 +509,7 @@ export function DrawWorkspace({
 
           <button
             type="button"
-            disabled={analyzing || enhancing || !isOnline}
+            disabled={analyzing || enhancing || !aiReady}
             onClick={() => void runVisionAnalysis(false)}
             title={t.drawIdentifyAiBtn}
             aria-label={t.drawIdentifyAiBtn}
@@ -543,7 +545,7 @@ export function DrawWorkspace({
           </button>
           <button
             type="button"
-            disabled={analyzing || !isOnline}
+            disabled={analyzing || !aiReady}
             onClick={() => void runVisionAnalysis(false)}
             title={t.drawAskBiboBtn}
             aria-label={t.drawAskBiboBtn}
@@ -714,7 +716,7 @@ export function DrawWorkspace({
         enhancedResult ||
         aiResult ||
         localCheckState !== 'idle' ||
-        !isOnline) && (
+        !aiReady) && (
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-[var(--lk-surface)] px-3 py-1.5 text-xs shadow-2xs">
           {(pendingAutoAnalyze || analyzing || enhancing) && (
             <div role="status" className="flex items-center gap-2 font-bold text-[var(--lk-accent)]">
@@ -857,7 +859,7 @@ export function DrawWorkspace({
             </div>
           )}
 
-          {!isOnline && !errorMsg && (
+          {!aiReady && !errorMsg && (
             <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-medium">
               <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>{t.drawAiOfflineHint}</span>
@@ -947,7 +949,7 @@ export function DrawWorkspace({
 
                 <button
                   type="button"
-                  disabled={analyzing || !isOnline}
+                  disabled={analyzing || !aiReady}
                   onClick={() => void runVisionAnalysis(false)}
                   className="lk-btn-primary inline-flex w-full items-center justify-center gap-2 px-4 py-2.5 text-sm font-bold disabled:opacity-50 cursor-pointer"
                 >

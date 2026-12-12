@@ -21,7 +21,7 @@ import {
   type TutorTeachingMode,
 } from '../../constants/tutorPrompts';
 import type { TranslationDictionary } from '../../i18n/translations';
-import { aiService, OfflineOrAiError } from '../../services/aiService';
+import { aiService, canRunAiAnytime, OfflineOrAiError } from '../../services/aiService';
 import { speechService } from '../../services/speechService';
 import type { LevelCurriculum, UiLanguage } from '../../types/curriculum';
 import type { LearnerProfile } from '../../types/learner';
@@ -101,6 +101,7 @@ export function ConversationWorkspace({
   const stopMicRef = useRef<(() => void) | null>(null);
   const chatEndRef = useRef<HTMLDivElement | null>(null);
   const sttSupported = speechService.isSttSupported();
+  const aiReady = canRunAiAnytime(isOnline);
 
   // Reset scenario cleanly when level or active profile changes
   useEffect(() => {
@@ -165,7 +166,7 @@ export function ConversationWorkspace({
     const text = rawText.trim();
     if (!text || sending) return;
 
-    if (!isOnline) {
+    if (!aiReady) {
       setErrorActionSettings(false);
       setErrorMsg(t.chatOfflineHint);
       return;
@@ -279,7 +280,7 @@ export function ConversationWorkspace({
       (transcript) => {
         setListening(false);
         stopMicRef.current = null;
-        if (isOnline) {
+        if (canRunAiAnytime(isOnline)) {
           void sendMessageText(transcript);
         } else {
           setDraft(transcript);
@@ -574,7 +575,7 @@ export function ConversationWorkspace({
 
           {/* Offline / Error / Mic Alerts */}
           <div className="space-y-3">
-            {!isOnline && (
+            {!aiReady && (
               <div className="flex items-start gap-2 rounded-[var(--lk-radius-btn)] border border-amber-500/30 bg-amber-50/70 p-3 text-xs text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
                 <WifiOff className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{t.chatOfflineHint}</span>
@@ -615,7 +616,7 @@ export function ConversationWorkspace({
                   <button
                     key={reply}
                     type="button"
-                    disabled={sending || !isOnline}
+                    disabled={sending || !aiReady}
                     onClick={() => void sendMessageText(reply)}
                     className="rounded-[var(--lk-radius-btn)] border border-[var(--lk-border)] bg-[var(--lk-surface-alt)] px-3 py-1.5 text-xs font-medium text-[var(--lk-text)] hover:border-[var(--lk-accent)] hover:bg-[var(--lk-accent-soft)] disabled:opacity-50 cursor-pointer"
                   >
@@ -668,7 +669,7 @@ export function ConversationWorkspace({
 
               <button
                 type="submit"
-                disabled={sending || !draft.trim() || !isOnline}
+                disabled={sending || !draft.trim() || !aiReady}
                 className="lk-btn-primary inline-flex min-h-[46px] items-center gap-2 px-5 py-2 text-sm font-bold disabled:opacity-50 cursor-pointer"
               >
                 <Send className="h-4 w-4" aria-hidden="true" />
