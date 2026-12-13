@@ -69,8 +69,8 @@ export function DrawWorkspace({
   const [sceneIdx, setSceneIdx] = useState(0);
   const [descriptionText, setDescriptionText] = useState('');
 
-  // True full-screen drawing workspace by default; optional compact card mode if toggled
-  const [isFullscreen, setIsFullscreen] = useState(true);
+  // Start in normal workspace view with a one-tap true fullscreen toggle ("ملء الشاشة")
+  const [isFullscreen, setIsFullscreen] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const [autoRecognize, setAutoRecognize] = useState(true);
@@ -580,12 +580,13 @@ export function DrawWorkspace({
     <section
       className={
         isFullscreen
-          ? 'fixed inset-0 z-40 flex flex-col gap-1.5 bg-[#F8FAFC] dark:bg-[var(--lk-canvas)] p-2 sm:p-3 overflow-hidden'
-          : 'mx-auto flex h-[calc(100dvh-16px)] max-w-5xl flex-col gap-2 px-3 py-2 sm:px-5'
+          ? 'fixed inset-0 z-50 flex flex-col gap-1.5 bg-[#F8FAFC] dark:bg-[var(--lk-canvas)] p-2 sm:p-3 overflow-hidden'
+          : 'mx-auto flex h-[calc(100dvh-136px)] lg:h-[calc(100dvh-76px)] min-h-[380px] max-w-5xl flex-col gap-2 px-2.5 py-2 sm:px-5'
       }
     >
-      {/* Ultra-Slim Single-Row Top Header */}
-      <header className="flex shrink-0 items-center justify-between gap-2 px-0.5">
+      {/* Slim Top Header (hidden in true fullscreen to maximize drawing paper) */}
+      {!isFullscreen && (
+        <header className="flex shrink-0 items-center justify-between gap-2 px-0.5">
         <div className="flex min-w-0 items-center gap-1.5">
           <button
             type="button"
@@ -678,6 +679,7 @@ export function DrawWorkspace({
           <Star className="h-3.5 w-3.5 fill-[#F59E0B] text-[#F59E0B]" aria-hidden="true" />
         </div>
       </header>
+      )}
 
       {/* Compact Guided Prompt Sub-chip on mobile/all */}
       {mode === 'guided_color' && (
@@ -708,168 +710,8 @@ export function DrawWorkspace({
         </div>
       )}
 
-      {/* Slim Non-blocking Status / Recognition Pill */}
-      {(pendingAutoAnalyze ||
-        analyzing ||
-        enhancing ||
-        errorMsg ||
-        enhancedResult ||
-        aiResult ||
-        localCheckState !== 'idle' ||
-        !aiReady) && (
-        <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-[var(--lk-surface)] px-3 py-1.5 text-xs shadow-2xs">
-          {(pendingAutoAnalyze || analyzing || enhancing) && (
-            <div role="status" className="flex items-center gap-2 font-bold text-[var(--lk-accent)]">
-              <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
-              <span>
-                {enhancing
-                  ? t.drawEnhancingBtn
-                  : analyzing
-                    ? t.drawAnalyzingBtn
-                    : t.drawAutoWaitingHint}
-              </span>
-            </div>
-          )}
-
-          {!pendingAutoAnalyze && !analyzing && !enhancing && enhancedResult && (
-            <div className="flex w-full flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-1.5 font-bold text-violet-800 dark:text-violet-200">
-                <Wand2 className="h-3.5 w-3.5 shrink-0 text-violet-600" aria-hidden="true" />
-                <LtrText className="truncate font-extrabold">{enhancedResult.title}</LtrText>
-                {rewardBanner && (
-                  <span className="font-mono-tabular text-[11px] text-amber-600 dark:text-amber-300">
-                    +{rewardBanner.stars}★
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => onSpeak(enhancedResult.englishSentence)}
-                  className="inline-flex h-6 items-center gap-1 rounded-full bg-violet-100 dark:bg-violet-900/50 px-2 text-[11px] font-bold text-violet-700 dark:text-violet-200 cursor-pointer"
-                >
-                  <Volume2 className="h-3 w-3" aria-hidden="true" />
-                  <span>{t.listenBtn}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    canvasBoardRef.current?.undo();
-                    setEnhancedResult(null);
-                  }}
-                  className="inline-flex h-6 items-center gap-1 rounded-full border border-slate-200 dark:border-slate-700 px-2 text-[11px] font-bold text-[var(--lk-text)] cursor-pointer"
-                >
-                  <Undo2 className="h-3 w-3" aria-hidden="true" />
-                  <span>{t.gameUndoBtn}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setEnhancedResult(null)}
-                  aria-label={t.closeLabel}
-                  className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--lk-muted)] cursor-pointer"
-                >
-                  <X className="h-3 w-3" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {!pendingAutoAnalyze && !analyzing && !enhancing && !enhancedResult && aiResult && (
-            <div className="flex w-full flex-wrap items-center justify-between gap-2">
-              <div className="flex min-w-0 items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-200">
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
-                <LtrText className="font-extrabold">{aiResult.identifiedWord}</LtrText>
-                <span className="hidden sm:inline truncate text-[var(--lk-muted)] font-medium">
-                  · {aiResult.simpleSentence}
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => onSpeak(`${aiResult.identifiedWord}. ${aiResult.simpleSentence}`)}
-                  className="inline-flex h-6 items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-200 cursor-pointer"
-                >
-                  <Volume2 className="h-3 w-3" aria-hidden="true" />
-                  <span>{t.listenBtn}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setSheetOpen(true)}
-                  className="inline-flex h-6 items-center rounded-full border border-slate-200 dark:border-slate-700 px-2 text-[11px] font-bold text-[var(--lk-text)] cursor-pointer"
-                >
-                  +
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAiResult(null)}
-                  aria-label={t.closeLabel}
-                  className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--lk-muted)] cursor-pointer"
-                >
-                  <X className="h-3 w-3" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {localCheckState === 'passed' && !aiResult && (
-            <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.correctFeedback}</span>
-            </div>
-          )}
-
-          {localCheckState === 'retry' && !aiResult && (
-            <div className="flex items-center gap-1.5 font-semibold text-amber-700 dark:text-amber-300">
-              <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.drawTryColorHint}</span>
-            </div>
-          )}
-
-          {errorMsg && (
-            <div role="alert" className="flex w-full flex-wrap items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold">
-              <span className="flex items-center gap-1.5 min-w-0 flex-1">
-                <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>{errorMsg}</span>
-              </span>
-              <div className="flex items-center gap-1.5 shrink-0">
-                {errorActionSettings && onOpenSettings && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onPlayTap();
-                      onOpenSettings();
-                    }}
-                    className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer"
-                  >
-                    {t.aiOpenSettingsBtn}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setErrorMsg(null);
-                    setErrorActionSettings(false);
-                  }}
-                  aria-label={t.closeLabel}
-                  className="flex h-5 w-5 items-center justify-center rounded-full cursor-pointer"
-                >
-                  <X className="h-3 w-3" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {!aiReady && !errorMsg && (
-            <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-medium">
-              <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-              <span>{t.drawAiOfflineHint}</span>
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Full-Screen Drawing Canvas Stage */}
-      <div className="flex flex-1 min-h-0 flex-col">
+      {/* Full-Screen Drawing Canvas Stage + Non-shifting Floating Status Pill */}
+      <div className="relative flex flex-1 min-h-0 flex-col">
         <DrawCanvasBoard
           ref={canvasBoardRef}
           uiLanguage={uiLanguage}
@@ -889,11 +731,172 @@ export function DrawWorkspace({
           onCanvasCleared={handleCanvasCleared}
           t={t}
         />
+
+        {(pendingAutoAnalyze ||
+          analyzing ||
+          enhancing ||
+          errorMsg ||
+          enhancedResult ||
+          aiResult ||
+          localCheckState !== 'idle' ||
+          !aiReady) && (
+          <div className="pointer-events-none absolute inset-x-3 bottom-3 z-20 flex justify-center">
+            <div className="pointer-events-auto flex max-w-xl flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200/90 dark:border-slate-700 bg-white/95 dark:bg-[var(--lk-surface)]/95 px-3 py-1.5 text-xs shadow-md backdrop-blur-xs">
+              {(pendingAutoAnalyze || analyzing || enhancing) && (
+                <div role="status" className="flex items-center gap-2 font-bold text-[var(--lk-accent)]">
+                  <Loader2 className="h-3.5 w-3.5 shrink-0 animate-spin" aria-hidden="true" />
+                  <span>
+                    {enhancing
+                      ? t.drawEnhancingBtn
+                      : analyzing
+                        ? t.drawAnalyzingBtn
+                        : t.drawAutoWaitingHint}
+                  </span>
+                </div>
+              )}
+
+              {!pendingAutoAnalyze && !analyzing && !enhancing && enhancedResult && (
+                <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-1.5 font-bold text-violet-800 dark:text-violet-200">
+                    <Wand2 className="h-3.5 w-3.5 shrink-0 text-violet-600" aria-hidden="true" />
+                    <LtrText className="truncate font-extrabold">{enhancedResult.title}</LtrText>
+                    {rewardBanner && (
+                      <span className="font-mono-tabular text-[11px] text-amber-600 dark:text-amber-300">
+                        +{rewardBanner.stars}★
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onSpeak(enhancedResult.englishSentence)}
+                      className="inline-flex h-6 items-center gap-1 rounded-full bg-violet-100 dark:bg-violet-900/50 px-2 text-[11px] font-bold text-violet-700 dark:text-violet-200 cursor-pointer"
+                    >
+                      <Volume2 className="h-3 w-3" aria-hidden="true" />
+                      <span>{t.listenBtn}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        canvasBoardRef.current?.undo();
+                        setEnhancedResult(null);
+                      }}
+                      className="inline-flex h-6 items-center gap-1 rounded-full border border-slate-200 dark:border-slate-700 px-2 text-[11px] font-bold text-[var(--lk-text)] cursor-pointer"
+                    >
+                      <Undo2 className="h-3 w-3" aria-hidden="true" />
+                      <span>{t.gameUndoBtn}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEnhancedResult(null)}
+                      aria-label={t.closeLabel}
+                      className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--lk-muted)] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!pendingAutoAnalyze && !analyzing && !enhancing && !enhancedResult && aiResult && (
+                <div className="flex w-full flex-wrap items-center justify-between gap-2">
+                  <div className="flex min-w-0 items-center gap-1.5 font-bold text-emerald-800 dark:text-emerald-200">
+                    <Sparkles className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                    <LtrText className="font-extrabold">{aiResult.identifiedWord}</LtrText>
+                    <span className="hidden sm:inline truncate text-[var(--lk-muted)] font-medium">
+                      · {aiResult.simpleSentence}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => onSpeak(`${aiResult.identifiedWord}. ${aiResult.simpleSentence}`)}
+                      className="inline-flex h-6 items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-900/50 px-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-200 cursor-pointer"
+                    >
+                      <Volume2 className="h-3 w-3" aria-hidden="true" />
+                      <span>{t.listenBtn}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setSheetOpen(true)}
+                      className="inline-flex h-6 items-center rounded-full border border-slate-200 dark:border-slate-700 px-2 text-[11px] font-bold text-[var(--lk-text)] cursor-pointer"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setAiResult(null)}
+                      aria-label={t.closeLabel}
+                      className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--lk-muted)] cursor-pointer"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {localCheckState === 'passed' && !aiResult && (
+                <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
+                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.correctFeedback}</span>
+                </div>
+              )}
+
+              {localCheckState === 'retry' && !aiResult && (
+                <div className="flex items-center gap-1.5 font-semibold text-amber-700 dark:text-amber-300">
+                  <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.drawTryColorHint}</span>
+                </div>
+              )}
+
+              {errorMsg && (
+                <div role="alert" className="flex w-full flex-wrap items-center justify-between gap-2 text-rose-700 dark:text-rose-300 font-semibold">
+                  <span className="flex items-center gap-1.5 min-w-0 flex-1">
+                    <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                    <span>{errorMsg}</span>
+                  </span>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {errorActionSettings && onOpenSettings && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onPlayTap();
+                          onOpenSettings();
+                        }}
+                        className="rounded-lg bg-rose-600 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-rose-700 cursor-pointer"
+                      >
+                        {t.aiOpenSettingsBtn}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setErrorMsg(null);
+                        setErrorActionSettings(false);
+                      }}
+                      aria-label={t.closeLabel}
+                      className="flex h-5 w-5 items-center justify-center rounded-full cursor-pointer"
+                    >
+                      <X className="h-3 w-3" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {!aiReady && !errorMsg && (
+                <div className="flex items-center gap-1.5 text-amber-700 dark:text-amber-300 font-medium">
+                  <WifiOff className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{t.drawAiOfflineHint}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* On-Demand Floating Sheet for Picture Description & Detailed AI Feedback */}
       {sheetOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-slate-950/45 p-3 backdrop-blur-xs">
+        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/45 p-3 backdrop-blur-xs">
           <div className="lk-card max-h-[85dvh] w-full max-w-lg overflow-y-auto p-5 space-y-4">
             <div className="flex items-center justify-between gap-2 border-b border-[var(--lk-border)] pb-3">
               <h2 className="text-sm font-extrabold text-[var(--lk-text)]">

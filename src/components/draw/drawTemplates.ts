@@ -20,6 +20,7 @@ export const DRAW_COLOR_PALETTE: DrawColorSwatch[] = [
   { id: 'sky', name: 'sky blue', nameAr: 'سماوي', nameFr: 'bleu ciel', hex: '#06b6d4', rgb: [6, 182, 212] },
   { id: 'brown', name: 'brown', nameAr: 'بني', nameFr: 'marron', hex: '#92400e', rgb: [146, 64, 14] },
   { id: 'black', name: 'black', nameAr: 'أسود', nameFr: 'noir', hex: '#1e293b', rgb: [30, 41, 59] },
+  { id: 'white', name: 'white', nameAr: 'أبيض', nameFr: 'blanc', hex: '#ffffff', rgb: [255, 255, 255] },
 ];
 
 export function hexToRgbTuple(hex: string): [number, number, number] {
@@ -168,13 +169,19 @@ export function renderGuidedTemplate(
 ) {
   renderBlankCanvas(ctx, width, height);
   ctx.save();
+
+  // Scale drawings proportionally so guided templates never clip on compact mobile screens
+  const unit = Math.max(0.62, Math.min(1.55, Math.min(width / 320, height / 280)));
+  ctx.translate(width / 2, height / 2);
+  ctx.scale(unit, unit);
+
   ctx.strokeStyle = '#0f172a';
-  ctx.lineWidth = 5;
+  ctx.lineWidth = Math.max(3.5, 5 / Math.sqrt(unit));
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  const cx = width / 2;
-  const cy = height / 2;
+  const cx = 0;
+  const cy = 0;
 
   if (templateId === 'apple') {
     // Apple body
@@ -489,7 +496,8 @@ export function floodFillCanvas(
   ctx: CanvasRenderingContext2D,
   startX: number,
   startY: number,
-  fillHex: string
+  fillHex: string,
+  protectTemplateInk = false
 ): boolean {
   const width = ctx.canvas.width;
   const height = ctx.canvas.height;
@@ -507,23 +515,25 @@ export function floodFillCanvas(
   const startG = data[startIdx + 1];
   const startB = data[startIdx + 2];
 
-  // Do not flood-fill dark outlines or identical colors
-  if (startR < 55 && startG < 55 && startB < 55) return false;
-  if (Math.abs(startR - fillR) < 12 && Math.abs(startG - fillG) < 12 && Math.abs(startB - fillB) < 12) {
+  // Protect dark guided coloring borders (#0f172a) without blocking free-draw recoloring
+  if (protectTemplateInk && startR < 42 && startG < 48 && startB < 66) return false;
+  if (Math.abs(startR - fillR) < 10 && Math.abs(startG - fillG) < 10 && Math.abs(startB - fillB) < 10) {
     return false;
   }
 
-  const tolerance = 48;
-  const visited = new Uint8Array(width * height);
-  const stack = new Int32Array(width * height);
+  const totalPixels = width * height;
+  const tolerance = 52;
+  const visited = new Uint8Array(totalPixels);
+  const filledMask = new Uint8Array(totalPixels);
+  const stack = new Int32Array(totalPixels);
   let stackPtr = 0;
-  stack[stackPtr++] = y0 * width + x0;
+
+  const startPos = y0 * width + x0;
+  visited[startPos] = 1;
+  stack[stackPtr++] = startPos;
 
   while (stackPtr > 0) {
     const pos = stack[--stackPtr];
-    if (visited[pos]) continue;
-    visited[pos] = 1;
-
     const idx = pos * 4;
     const r = data[idx];
     const g = data[idx + 1];
@@ -541,14 +551,55 @@ export function floodFillCanvas(
     data[idx + 1] = fillG;
     data[idx + 2] = fillB;
     data[idx + 3] = 255;
+    filledMask[pos] = 1;
 
     const x = pos % width;
     const y = (pos - x) / width;
 
-    if (x > 0 && !visited[pos - 1]) stack[stackPtr++] = pos - 1;
-    if (x < width - 1 && !visited[pos + 1]) stack[stackPtr++] = pos + 1;
-    if (y > 0 && !visited[pos - width]) stack[stackPtr++] = pos - width;
-    if (y < height - 1 && !visited[pos + width]) stack[stackPtr++] = pos + width;
+    if (x > 0 && !visited[pos - 1]) {
+      visited[pos - 1] = 1;
+      stack[stackPtr++] = pos - 1;
+    }
+    if (x < width - 1 && !visited[pos + 1]) {
+      visited[pos + 1] = 1;
+      stack[stackPtr++] = pos + 1;
+    }
+    if (y > 0 && !visited[pos - width]) {
+      visited[pos - width] = 1;
+      stack[stackPtr++] = pos - width;
+    }
+    if (y < height - 1 && !visited[pos + width]) {
+      visited[pos + width] = 1;
+      stack[stackPtr++] = pos + width;
+    }
+  }
+
+  // Smooth 1px anti-aliased fringe along filled region without overwriting dark template outlines
+  for (let pos = 0; pos < totalPixels; pos++) {
+    if (!filledMask[pos]) continue;
+    const x = pos % width;
+    const y = (pos - x) / width;
+    const neighbors = [
+      x > 0 ? pos - 1 : -1,
+      x < width - 1 ? pos + 1 : -1,
+      y > 0 ? pos - width : -1,
+      y < height - 1 ? pos + width : -1,
+    ];
+    for (const nPos of neighbors) {
+      if (nPos < 0 || filledMask[nPos]) continue;
+      const nIdx = nPos * 4;
+      const nr = data[nIdx];
+      const ng = data[nIdx + 1];
+      const nb = data[nIdx + 2];
+      // Blend only neutral anti-aliased fringe pixels along dark outlines without bleeding into colored neighbors
+      const brightness = (nr + ng + nb) / 3;
+      const chroma = Math.max(nr, ng, nb) - Math.min(nr, ng, nb);
+      if (brightness > 85 && brightness < 238 && chroma < 42) {
+        data[nIdx] = Math.round((nr + fillR * 2) / 3);
+        data[nIdx + 1] = Math.round((ng + fillG * 2) / 3);
+        data[nIdx + 2] = Math.round((nb + fillB * 2) / 3);
+      }
+    }
   }
 
   ctx.putImageData(imgData, 0, 0);
@@ -576,12 +627,12 @@ export function checkTargetColorPresence(
     const g = data[i + 1];
     const b = data[i + 2];
     const isWhite = r > 235 && g > 235 && b > 235;
-    const isDarkOutline = r < 60 && g < 60 && b < 60;
-    if (isWhite || isDarkOutline) continue;
+    const isTemplateOutline = r < 40 && g < 45 && b < 62;
+    if (isWhite || isTemplateOutline) continue;
 
     coloredPixels++;
     const dist = Math.abs(r - tr) + Math.abs(g - tg) + Math.abs(b - tb);
-    if (dist < 130) {
+    if (dist < 145) {
       matchingPixels++;
     }
   }
@@ -589,7 +640,7 @@ export function checkTargetColorPresence(
   if (coloredPixels < 30) return { passed: false, matchPercent: 0 };
   const ratio = matchingPixels / coloredPixels;
   return {
-    passed: matchingPixels >= 45 && ratio >= 0.45,
+    passed: matchingPixels >= 45 && ratio >= 0.42,
     matchPercent: Math.round(ratio * 100),
   };
 }
